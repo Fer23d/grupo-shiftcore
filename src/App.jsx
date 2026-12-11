@@ -54,6 +54,18 @@ const products = [
     description:
       'Uma metrópole 2.5D viva para explorar de carro, moto, helicóptero e caça, com missões, polícia, bombeiros, SAMU e muito mais, direto no navegador.',
     tags: ['Mundo aberto 2.5D', 'Roda no navegador', 'Instalável como app'],
+    about: {
+      lead: 'Metro Crime VI é um jogo de ação em mundo aberto visto de cima, com uma metrópole inteira para explorar. Você escolhe como jogar: seguir missões, trabalhar nos serviços de emergência ou construir seu império.',
+      audience: 'Quem gosta de jogos de mundo aberto e quer jogar rápido, direto no navegador ou instalado como app.',
+      points: [
+        'Cidade de 18000 × 18000 com praia, aeroporto, porto e zona rural',
+        'Carros, motos, lanchas, helicópteros e caça, com clima que muda sozinho',
+        'Plantão na polícia, nos bombeiros ou no SAMU',
+        'Gangues e territórios, assaltos, rachas, imóveis e negócios',
+        'Celular dentro do jogo com mapa, rotas, contatos e aplicativos',
+        'Teclado e mouse, toque no celular ou manete de PS4, PS5 e Xbox',
+      ],
+    },
     href: 'https://fer23d.github.io/metro-crime-vi/',
     cta: 'Jogar agora',
     anchor: '/#metro-crime',
@@ -193,6 +205,18 @@ const games = [
     description:
       'Após a guerra, tudo muda. Governe a nação, tome decisões políticas e econômicas e sobreviva no Vault, acompanhando indicadores, orçamento e apoio do Congresso.',
     tags: ['Estratégia', 'Roda no navegador', 'Partida salva automaticamente'],
+    about: {
+      lead: 'Após a guerra, tudo muda. No LastOffice você governa uma nação em ruínas, toma decisões difíceis e tenta manter o Vault de pé enquanto o mundo lá fora continua hostil.',
+      audience: 'Quem gosta de estratégia, gestão e sobrevivência, em partidas que podem ser retomadas depois.',
+      points: [
+        'Orçamento mensal com controle de Imposto de Renda e IVA',
+        'Congresso de 300 assentos, com negociação de apoio por bancada',
+        'Leis com efeitos mensais sobre os indicadores do país',
+        'Indicadores de PIB, inflação, desemprego, popularidade e caixa',
+        'Vault com estruturas como estufa, e superfície com clima severo',
+        'Partida salva no navegador, sem precisar instalar nada',
+      ],
+    },
     href: 'https://fer23d.github.io/simulador-de-presidente/',
     cta: 'Jogar LastOffice',
     image: lastOfficeCover,
@@ -1306,9 +1330,12 @@ function CatalogPage({ page }) {
             ))}
           </>
         ) : (
-          <div className="products-grid">
+          <div className="product-entries catalog-entries">
             {page.items.map((product, index) => (
-              <ProductCard product={product} index={index} key={product.id} />
+              <div className="product-entry" key={product.id}>
+                <ProductCard product={product} index={index} />
+                <ProductAbout product={product} />
+              </div>
             ))}
           </div>
         )}

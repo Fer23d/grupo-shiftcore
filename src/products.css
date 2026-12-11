@@ -967,7 +967,6 @@
 }
 
 .product-about {
-  --card-accent: var(--accent-blue);
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -1050,4 +1049,23 @@
   .product-entry {
     grid-template-columns: 1fr;
   }
+}
+
+.catalog-entries {
+  display: grid;
+  gap: 28px;
+  margin-top: clamp(48px, 6vw, 80px);
+}
+
+.product-about {
+  --about-accent: var(--card-accent, var(--accent-blue));
+  border-left-color: var(--about-accent);
+}
+
+.product-about-label {
+  color: var(--about-accent);
+}
+
+.product-about-block li::before {
+  background: var(--about-accent);
 }
