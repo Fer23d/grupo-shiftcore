@@ -1,6 +1,13 @@
 import { useEffect, useState } from 'react'
 import vectorCadProduct from './assets/vectorcad-product.png'
+import metroCrimeCity from './assets/metro-crime-city.jpg'
+import metroCrimeIcon from './assets/metro-crime-icon.png'
+import bolsoCover from './assets/bolso-cover.jpg'
+import lastOfficeCover from './assets/lastoffice-cover.jpg'
+import apontamentoCover from './assets/apontamento-horas.jpg'
+import futebolCover from './assets/futebol-analytics.jpg'
 import './App.css'
+import './products.css'
 
 const vectorCadFeatures = [
   'Imagem para vetor',
@@ -8,6 +15,117 @@ const vectorCadFeatures = [
   'Arquivos SVG',
   'Modelo 3D',
   'Processamento assistido',
+]
+
+const products = [
+  {
+    id: 'vetorcad',
+    code: 'Produto 01',
+    name: 'VetorCAD',
+    category: 'Software de engenharia',
+    status: 'Em operação',
+    description:
+      'Transforma imagens e referências técnicas em vetores CAD, arquivos DXF, SVG e modelos 3D dentro de um fluxo profissional.',
+    tags: ['Imagem para vetor', 'DXF e SVG', 'Modelo 3D'],
+    href: 'https://vetorcad.com.br',
+    cta: 'Abrir VetorCAD',
+    anchor: '/#vectorcad',
+    image: vectorCadProduct,
+    imageAlt: 'Tela do VetorCAD convertendo uma imagem técnica em vetores CAD',
+    accent: 'blue',
+  },
+  {
+    id: 'metro-crime',
+    code: 'Produto 02',
+    name: 'Metro Crime VI',
+    category: 'Jogo de ação em mundo aberto',
+    status: 'Disponível para jogar',
+    description:
+      'Uma metrópole 2.5D viva para explorar de carro, moto, helicóptero e caça, com missões, polícia, bombeiros, SAMU e muito mais, direto no navegador.',
+    tags: ['Mundo aberto 2.5D', 'Roda no navegador', 'Instalável como app'],
+    href: 'https://fer23d.github.io/metro-crime-vi/',
+    cta: 'Jogar agora',
+    anchor: '/#metro-crime',
+    image: metroCrimeCity,
+    imageAlt: 'Cruzamento de uma praça no Metro Crime VI visto de cima, com carros e uma missão em destaque',
+    accent: 'pink',
+  },
+]
+
+const metroCrimeHighlights = [
+  { title: 'Cidade aberta', text: 'Mapa de 18000 × 18000 com praia, aeroporto, porto, zona rural e dezenas de bairros.' },
+  { title: 'Terra, mar e ar', text: 'Carros, motos, lanchas, helicópteros e caça, com física de voo e clima que muda sozinho.' },
+  { title: 'Serviços de emergência', text: 'Trabalhe de plantão na polícia, nos bombeiros ou no SAMU e chame reforços pelo celular.' },
+  { title: 'Economia e negócios', text: 'Compre imóveis, abra negócios, faça fretes, aposte em rachas e melhore seus carros.' },
+  { title: 'Celular dentro do jogo', text: 'Mapa interativo com rotas, contatos, SMS, câmera e aplicativos próprios.' },
+  { title: 'Jogue como quiser', text: 'Teclado e mouse, toque no celular ou manete de PS4, PS5 e Xbox, com controles personalizáveis.' },
+]
+
+const solutions = [
+  products[0],
+  {
+    id: 'apontamento-horas',
+    code: 'Solução 02',
+    name: 'Apontamento de Horas',
+    category: 'Gestão corporativa',
+    status: 'Em operação',
+    description:
+      'Plataforma para registrar e acompanhar horas de trabalho, com perfis de Colaborador, Supervisor e Diretoria, saldos, calendário com feriados, solicitações de folga e relatório RDO em PDF.',
+    tags: ['Banco de horas', 'Três perfis de acesso', 'RDO em PDF'],
+    initials: 'AH',
+    image: apontamentoCover,
+    imageAlt: 'Tela de entrada do Apontamento de Horas, com acesso por conta Microsoft corporativa',
+    noLinkLabel: 'Acesso restrito',
+    accent: 'cyan',
+  },
+  {
+    id: 'bolso',
+    code: 'Solução 03',
+    name: 'Bolso',
+    category: 'Finanças pessoais',
+    status: 'Disponível',
+    description:
+      'App para registrar receitas e despesas, consultar gastos por dia, estimar salário líquido e benefícios, simular investimentos e comparar meses, com conta individual para cada pessoa.',
+    tags: ['Receitas e despesas', 'Benefícios', 'Investimentos'],
+    href: 'https://fer23d.github.io/financas-pessoais/',
+    cta: 'Abrir Bolso',
+    image: bolsoCover,
+    imageAlt: 'Painel do Bolso com saldo total e gráfico do fluxo de receitas e despesas do mês',
+    accent: 'green',
+  },
+  {
+    id: 'futebol-analytics',
+    code: 'Solução 04',
+    name: 'Futebol Analytics',
+    category: 'Análise esportiva',
+    status: 'Protótipo funcional',
+    description:
+      'Estatísticas de futebol que combinam rastreamento por vídeo com sensores nos atletas (GPS e frequência cardíaca), gerando replay 2D, mapas de calor e relatórios físicos, técnicos e táticos por jogador.',
+    tags: ['Visão computacional', 'Sensores GPS e FC', 'Relatórios por atleta'],
+    image: futebolCover,
+    imageAlt: 'Painel do jogador no Futebol Analytics com KPIs físicos, mapa de calor e mapa de ações',
+    noLinkLabel: 'Protótipo interno',
+    accent: 'violet',
+  },
+]
+
+const games = [
+  products[1],
+  {
+    id: 'lastoffice',
+    code: 'Jogo 02',
+    name: 'LastOffice',
+    category: 'Estratégia e sobrevivência',
+    status: 'Jogável (MVP)',
+    description:
+      'Após a guerra, tudo muda. Governe a nação, tome decisões políticas e econômicas e sobreviva no Vault, acompanhando indicadores, orçamento e apoio do Congresso.',
+    tags: ['Estratégia', 'Roda no navegador', 'Partida salva automaticamente'],
+    href: 'https://fer23d.github.io/simulador-de-presidente/',
+    cta: 'Jogar LastOffice',
+    image: lastOfficeCover,
+    imageAlt: 'Arte de abertura do LastOffice: um sobrevivente e seu cão diante da porta de um Vault em meio a ruínas ao pôr do sol',
+    accent: 'amber',
+  },
 ]
 
 const buildStages = [
@@ -87,15 +205,57 @@ const searchItems = [
     type: 'Institucional',
   },
   {
-    title: 'Soluções / Produtos',
-    description: 'Software próprio para processos técnicos, produtos digitais e automação.',
+    title: 'Como construímos',
+    description: 'Como a Shiftcore constrói software próprio: do problema técnico ao produto em operação.',
     url: '/#construimos',
     type: 'Institucional',
   },
   {
+    title: 'Soluções',
+    description: 'VetorCAD, Apontamento de Horas, Bolso e Futebol Analytics.',
+    url: '/solucoes',
+    type: 'Página',
+  },
+  {
+    title: 'Jogos',
+    description: 'Metro Crime VI e LastOffice.',
+    url: '/jogos',
+    type: 'Página',
+  },
+  {
+    title: 'Apontamento de Horas',
+    description: 'Plataforma de banco de horas, folgas e RDO em PDF.',
+    url: '/solucoes#apontamento-horas',
+    type: 'Solução',
+  },
+  {
+    title: 'Bolso',
+    description: 'App de finanças pessoais com receitas, despesas, benefícios e investimentos.',
+    url: '/solucoes#bolso',
+    type: 'Solução',
+  },
+  {
+    title: 'Futebol Analytics',
+    description: 'Estatísticas de futebol com rastreamento por vídeo e sensores nos atletas.',
+    url: '/solucoes#futebol-analytics',
+    type: 'Solução',
+  },
+  {
+    title: 'LastOffice',
+    description: 'Jogo de estratégia pós-guerra: governe a nação e sobreviva no Vault.',
+    url: '/jogos#lastoffice',
+    type: 'Jogo',
+  },
+  {
     title: 'VetorCAD',
-    description: 'Produto principal da Shiftcore para vetorização, CAD, SVG, DXF e geração 3D.',
+    description: 'Software de engenharia para vetorização, CAD, SVG, DXF e geração 3D.',
     url: '/#vectorcad',
+    type: 'Produto',
+  },
+  {
+    title: 'Metro Crime VI',
+    description: 'Jogo de ação em mundo aberto 2.5D que roda no navegador e pode ser instalado como app.',
+    url: '/#metro-crime',
     type: 'Produto',
   },
   {
@@ -490,6 +650,7 @@ function LanguageSelector() {
 function Header({ isHome = false }) {
   const [isSearchOpen, setIsSearchOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   const normalizedQuery = searchQuery.trim().toLowerCase()
   const searchResults = normalizedQuery
@@ -515,15 +676,31 @@ function Header({ isHome = false }) {
             {isHome ? <small>Engineering<br />Software<br />Systems</small> : null}
           </a>
 
-          <nav className="top-bar-nav" aria-label="Navegação institucional superior">
+          <nav
+            id="shiftcore-main-nav"
+            className={`top-bar-nav ${isMenuOpen ? 'is-open' : ''}`}
+            aria-label="Navegação institucional superior"
+            onClick={() => setIsMenuOpen(false)}
+          >
             <a href="/#inicio">Home</a>
             <a href="/#sobre">Grupo</a>
-            <a href="/#construimos">Soluções / Produtos</a>
-            <a href="/#vectorcad">VetorCAD</a>
+            <a href="/solucoes">Soluções</a>
+            <a href="/jogos">Jogos</a>
             <a href="/contato">Contato</a>
           </nav>
 
           <div className="top-bar-actions">
+            <button
+              className="menu-toggle"
+              type="button"
+              aria-label={isMenuOpen ? 'Fechar menu' : 'Abrir menu'}
+              aria-expanded={isMenuOpen}
+              aria-controls="shiftcore-main-nav"
+              onClick={() => setIsMenuOpen((currentState) => !currentState)}
+            >
+              <span aria-hidden="true" />
+            </button>
+
             <div className={`search-shell ${isSearchOpen ? 'is-open' : ''}`}>
               <button
                 className="top-search"
@@ -679,17 +856,22 @@ function BlueprintHeroScene() {
         </defs>
 
         <rect className="blueprint-grid" width="1600" height="1000" fill="url(#technical-grid)" />
-        <g className="blueprint-dimensions">
-          <path d="M82 754H1320 M82 784H1320 M130 752V887 M345 752V887 M855 752V887 M1075 752V887 M1320 752V887" />
-          <path d="M130 862H1320 M130 852V872 M345 852V872 M855 852V872 M1075 852V872 M1320 852V872" />
-          <path d="M88 497V750 M78 497H98 M78 750H98 M75 497L88 512 M101 497L88 512 M75 750L88 735 M101 750L88 735" />
-          <path d="M1353 435V622 M1343 435H1363 M1343 622H1363 M1340 435L1353 450 M1366 435L1353 450 M1340 622L1353 607 M1366 622L1353 607" />
-          <path d="M355 754V693 M490 754V693 M675 754V693 M855 754V693 M1075 754V693" strokeDasharray="7 9" />
-        </g>
-        <g className="blueprint-geometry">
+        <g className="blueprint-geometry blueprint-geometry-construction">
           <path className="construction-line arc" d="M215 677A520 520 0 0 1 1100 240" />
           <path className="construction-line axis" d="M705 138V816 M155 562H1315" />
-          <path className="construction-line" d="M270 676H1115 M316 598H1160 M473 440H930" />
+          <path className="construction-line" d="M270 676H1115 M316 598H1160 M473 440H930 M522 511H784 M622 324H686" />
+          <path className="construction-line" d="M317 676L705 138L1122 676 M446 602L705 324L1004 676" />
+          <path className="construction-line centerline" d="M130 750H1450 M655 158V815" />
+        </g>
+        <g className="blueprint-geometry blueprint-geometry-secondary">
+          <path className="vessel-detail" d="M318 693H1121 M353 710H1085 M389 727H1049 M468 676V748 M530 676V748 M592 676V748 M718 676V748 M780 676V748 M842 676V748 M904 676V748" />
+          <path className="vessel-detail" d="M489 676L531 600 M531 600L557 511 M557 511L622 429 M622 429L655 324" />
+          <path className="vessel-detail" d="M920 676L897 600 M897 600L741 511 M741 511L686 429 M686 429L655 324" />
+          <path className="vessel-detail" d="M494 641H1000 M514 657H981 M530 471H769 M568 452H740 M605 392H705" />
+          <path className="vessel-detail" d="M585 601V676 M625 601V676 M665 601V676 M705 601V676 M745 601V676" />
+          <path className="vessel-detail hatch" d="M434 687L471 748 M462 680L499 748 M1001 680L964 748 M1030 687L993 748" />
+        </g>
+        <g className="blueprint-geometry blueprint-geometry-primary">
           <path className="vessel-outline" d="M318 676H1121L1060 748H422L318 676Z" />
           <path className="vessel-outline" d="M446 676L531 600H897L1004 676" />
           <path className="vessel-outline" d="M522 600V511H784V600 M557 511V429H741V511 M622 429V324H686V429" />
@@ -702,20 +884,29 @@ function BlueprintHeroScene() {
           <path className="vessel-detail" d="M655 201V158 M641 184H669 M641 201H669" />
           <path className="vessel-detail" d="M250 676H320 M1120 676H1210 M216 754H423" />
         </g>
+        <g className="blueprint-dimensions">
+          <path d="M82 754H1320 M82 784H1320 M130 752V887 M345 752V887 M855 752V887 M1075 752V887 M1320 752V887" />
+          <path d="M130 862H1320 M130 852V872 M345 852V872 M855 852V872 M1075 852V872 M1320 852V872" />
+          <path d="M88 497V750 M78 497H98 M78 750H98 M75 497L88 512 M101 497L88 512 M75 750L88 735 M101 750L88 735" />
+          <path d="M1353 435V622 M1343 435H1363 M1343 622H1363 M1340 435L1353 450 M1366 435L1353 450 M1340 622L1353 607 M1366 622L1353 607" />
+          <path d="M355 754V693 M490 754V693 M675 754V693 M855 754V693 M1075 754V693" strokeDasharray="7 9" />
+          <path d="M446 602H398V676 M1004 676H1052V602 M522 511H486V600 M784 511H820V600" />
+          <path d="M557 429H522V511 M741 429H776V511 M622 324H588V429 M686 324H720V429" />
+        </g>
+        <g className="blueprint-labels">
+          <text x="170" y="486">X: 1280.00</text><text x="170" y="509">Y: 720.00</text><text x="170" y="532">Z: 0.00</text>
+          <text x="210" y="826">3200</text><text x="535" y="826">6800</text><text x="942" y="826">2400</text><text x="1186" y="826">3100</text>
+          <text x="41" y="632">4200</text><text x="1370" y="536">2800</text><text x="1088" y="395">R 1800</text>
+          <text x="238" y="635">+ DECK_01</text><text x="484" y="586">A-01</text><text x="810" y="586">A-02</text>
+          <text x="560" y="292">CL-01</text><text x="1004" y="657">FRAME_04</text>
+        </g>
         <g className="blueprint-active-path">
-          <path d="M130 750H260V676H446V602H784V510H930V598H1130V435H1288" />
-          <path d="M1288 435H1295V620H1130" />
+          <path d="M130 750H260V676H446V602H784V510H930V598H1130V435H1288V620H1450" />
         </g>
         <g className="blueprint-nodes" filter="url(#active-node)">
           <circle cx="130" cy="750" r="12" /><circle cx="260" cy="676" r="12" />
           <circle cx="446" cy="602" r="12" /><circle cx="784" cy="510" r="12" />
-          <circle cx="1130" cy="620" r="12" /><circle cx="1288" cy="435" r="12" />
-        </g>
-        <g className="blueprint-labels">
-          <text x="170" y="360">X: 1280.00</text><text x="170" y="383">Y: 720.00</text><text x="170" y="406">Z: 0.00</text>
-          <text x="210" y="826">3200</text><text x="535" y="826">6800</text><text x="942" y="826">2400</text><text x="1186" y="826">3100</text>
-          <text x="41" y="632">4200</text><text x="1370" y="536">2800</text><text x="1088" y="395">R 1800</text>
-          <text x="238" y="635">+ DECK_01</text>
+          <circle cx="1130" cy="620" r="12" /><circle cx="1288" cy="435" r="12" /><circle cx="1450" cy="620" r="12" />
         </g>
       </svg>
       <span className="blueprint-scan-line" />
@@ -734,14 +925,25 @@ function BuildHero() {
         <div className="blueprint-hero-copy" data-reveal>
           <span>Grupo Shiftcore</span>
           <h1>Engenharia que se transforma em software proprietário.</h1>
-          <p>O VetorCAD é o primeiro produto construído por esse sistema.</p>
+          <p>VetorCAD e Metro Crime VI são os primeiros produtos construídos por esse sistema.</p>
+          <div className="hero-actions">
+            <a className="hero-action hero-action-primary" href="#produtos">Conhecer o portfólio</a>
+            <a className="hero-action" href="/contato">Falar com a Shiftcore</a>
+          </div>
         </div>
 
-        <a className="blueprint-output" href="#vectorcad" data-reveal>
-          <span>Saída do sistema</span>
-          <strong>VetorCAD</strong>
-          <small>Produto 01 / em operação</small>
-        </a>
+        <div className="blueprint-outputs" data-reveal>
+          <a className="blueprint-output" href="#vectorcad">
+            <span>Saída do sistema</span>
+            <strong>VetorCAD</strong>
+            <small>Produto 01 / em operação</small>
+          </a>
+          <a className="blueprint-output blueprint-output-pink" href="#metro-crime">
+            <span>Saída do sistema</span>
+            <strong>Metro Crime VI</strong>
+            <small>Produto 02 / jogável</small>
+          </a>
+        </div>
 
         <div className="blueprint-hero-status" aria-label="Status do sistema">
           <span>System: Shiftcore</span>
@@ -830,11 +1032,11 @@ function EngineeringTimeline() {
 
 function VetorCADShowcase() {
   return (
-    <section className="vector-build-showcase build-scene" id="vectorcad" data-stage="03">
+    <section className="vector-build-showcase build-scene" id="vectorcad" data-stage="04">
       <div className="container">
         <div className="vector-build-intro" data-reveal>
           <div className="build-scene-index">
-            <span>03</span>
+            <span>04</span>
             <small>Engenharia materializada</small>
           </div>
           <h2>Este é o resultado da nossa engenharia.</h2>
@@ -892,19 +1094,244 @@ function VetorCADShowcase() {
   )
 }
 
+function ProductCard({ product, index = 0 }) {
+  return (
+    <article
+      className={`product-card product-card-${product.accent}`}
+      id={product.id}
+      data-reveal
+      style={{ '--sequence-index': index }}
+    >
+      {product.image ? (
+        <div className="product-card-media">
+          <img src={product.image} alt={product.imageAlt || ''} loading="lazy" decoding="async" />
+        </div>
+      ) : (
+        <div className="product-card-media product-card-art" aria-hidden="true">
+          <span>{product.initials}</span>
+        </div>
+      )}
+      <div className="product-card-body">
+        <div className="product-card-meta">
+          <span>{product.code}</span>
+          <span className={`product-status ${product.href || product.noLinkLabel ? '' : 'is-soon'}`}><i aria-hidden="true" />{product.status}</span>
+        </div>
+        <h3>{product.name}</h3>
+        <small>{product.category}</small>
+        <p>{product.description}</p>
+        <ul className="product-tags">
+          {product.tags.map((tag) => (
+            <li key={tag}>{tag}</li>
+          ))}
+        </ul>
+        <div className="product-card-actions">
+          {product.href ? (
+            <a
+              className="product-cta"
+              href={product.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${product.cta} (abre em nova aba)`}
+            >
+              {product.cta} <span aria-hidden="true">↗</span>
+            </a>
+          ) : (
+            <span className="product-cta product-cta-disabled">{product.noLinkLabel || 'Em breve'}</span>
+          )}
+          {product.anchor ? <a className="product-more" href={product.anchor}>Ver detalhes</a> : null}
+        </div>
+      </div>
+    </article>
+  )
+}
+
+const catalogPages = {
+  '/solucoes': {
+    eyebrow: 'Soluções',
+    title: 'Software que resolve problemas reais.',
+    description:
+      'Ferramentas de engenharia, gestão, finanças e análise criadas pela Shiftcore. Cada solução nasce de um problema concreto e evolui com uso real.',
+    items: solutions,
+    other: { label: 'Ver jogos', href: '/jogos' },
+  },
+  '/jogos': {
+    eyebrow: 'Jogos',
+    title: 'Mundos construídos com a mesma engenharia.',
+    description:
+      'Jogos autorais da Shiftcore, feitos para rodar direto no navegador e no celular, sem complicação.',
+    items: games,
+    other: { label: 'Ver soluções', href: '/solucoes' },
+  },
+}
+
+function CatalogPage({ page }) {
+  return (
+    <section className="catalog-page">
+      <div className="technical-grid" aria-hidden="true" />
+      <div className="container catalog-layout">
+        <div className="catalog-hero" data-reveal>
+          <span className="eyebrow">{page.eyebrow}</span>
+          <h1>{page.title}</h1>
+          <p>{page.description}</p>
+        </div>
+
+        <div className="products-grid">
+          {page.items.map((product, index) => (
+            <ProductCard product={product} index={index} key={product.id} />
+          ))}
+        </div>
+
+        <div className="catalog-footer" data-reveal>
+          <a className="build-link" href="/contato">Falar com a Shiftcore <span aria-hidden="true">→</span></a>
+          <a className="product-more" href={page.other.href}>{page.other.label}</a>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function ProductsOverview() {
+  const groups = [
+    {
+      key: 'solucoes',
+      label: 'Soluções',
+      title: 'Para trabalhar melhor',
+      text: 'Engenharia, gestão, finanças e análise esportiva em software próprio.',
+      items: solutions,
+      href: '/solucoes',
+      cta: 'Ver todas as soluções',
+      accent: 'blue',
+    },
+    {
+      key: 'jogos',
+      label: 'Jogos',
+      title: 'Para jogar',
+      text: 'Jogos autorais que rodam no navegador e no celular.',
+      items: games,
+      href: '/jogos',
+      cta: 'Ver todos os jogos',
+      accent: 'pink',
+    },
+  ]
+
+  return (
+    <section className="products-overview build-scene" id="produtos" data-stage="03">
+      <div className="container">
+        <div className="build-section-heading" data-reveal>
+          <div className="build-scene-index">
+            <span>03</span>
+            <small>Portfólio</small>
+          </div>
+          <h2>Soluções e jogos com o mesmo padrão de engenharia.</h2>
+          <p>
+            A Shiftcore cria software próprio, de ferramentas profissionais a experiências de
+            entretenimento, com a mesma disciplina de produto.
+          </p>
+        </div>
+
+        <div className="category-grid">
+          {groups.map((group, index) => (
+            <article
+              className={`category-card product-card-${group.accent}`}
+              key={group.key}
+              data-reveal
+              style={{ '--sequence-index': index }}
+            >
+              <span className="category-label">{group.label}</span>
+              <h3>{group.title}</h3>
+              <p>{group.text}</p>
+              <ul className="category-list">
+                {group.items.map((item) => (
+                  <li key={item.id}>
+                    <a href={`${group.href}#${item.id}`}>
+                      <strong>{item.name}</strong>
+                      <small>{item.category}</small>
+                      <span className={`category-state ${item.href || item.noLinkLabel ? '' : 'is-soon'}`}>{item.status}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <a className="product-cta" href={group.href}>
+                {group.cta} <span aria-hidden="true">→</span>
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function MetroCrimeShowcase() {
+  const product = products[1]
+
+  return (
+    <section className="metro-showcase build-scene" id="metro-crime" data-stage="05">
+      <div className="container">
+        <div className="vector-build-intro" data-reveal>
+          <div className="build-scene-index">
+            <span>05</span>
+            <small>Entretenimento</small>
+          </div>
+          <h2>Uma cidade inteira, construída com a mesma engenharia.</h2>
+          <p>
+            Metro Crime VI é um jogo de ação em mundo aberto 2.5D que roda direto no navegador,
+            sem instalação, e também pode ser instalado como app no celular ou no PC.
+          </p>
+        </div>
+
+        <div className="metro-stage" data-reveal>
+          <div className="metro-stage-bar">
+            <div>
+              <img className="metro-icon" src={metroCrimeIcon} alt="" width="28" height="28" loading="lazy" />
+              <strong>Metro Crime VI</strong>
+            </div>
+            <span>Produto Shiftcore / Edição Definitiva</span>
+          </div>
+          <div className="metro-stage-screen">
+            <img src={product.image} alt={product.imageAlt} loading="lazy" decoding="async" />
+          </div>
+        </div>
+
+        <ul className="metro-highlights" data-reveal>
+          {metroCrimeHighlights.map((item) => (
+            <li key={item.title}>
+              <strong>{item.title}</strong>
+              <p>{item.text}</p>
+            </li>
+          ))}
+        </ul>
+
+        <div className="vector-build-footer metro-footer" data-reveal>
+          <div>
+            <span>Segundo produto proprietário</span>
+            <strong>Metro Crime VI</strong>
+          </div>
+          <p className="metro-install-note">
+            Abra o link no Chrome ou Edge e toque em <b>Baixar o app</b>. No iPhone, use Compartilhar → Adicionar à Tela de Início.
+          </p>
+          <a className="build-link build-link-external" href={product.href} target="_blank" rel="noopener noreferrer">
+            Jogar agora <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 function FutureArchitecture() {
   return (
-    <section className="build-future build-scene" id="futuro" data-stage="04">
+    <section className="build-future build-scene" id="futuro" data-stage="06">
       <div className="container build-future-layout">
         <div className="build-section-heading" data-reveal>
           <div className="build-scene-index">
-            <span>04</span>
+            <span>06</span>
             <small>Arquitetura futura</small>
           </div>
           <h2>Um núcleo criado para continuar construindo.</h2>
           <p>
-            O VetorCAD inaugura uma arquitetura de produto preparada para receber
-            novas tecnologias quando elas estiverem prontas.
+            VetorCAD e Metro Crime VI inauguram uma arquitetura de produto preparada
+            para receber novas tecnologias quando elas estiverem prontas.
           </p>
         </div>
 
@@ -919,6 +1346,12 @@ function FutureArchitecture() {
             <span>Produto 01</span>
             <strong>VetorCAD</strong>
             <small>Ativo / em operação</small>
+          </div>
+          <div className="future-system-path" aria-hidden="true"><i /><i /><i /></div>
+          <div className="future-system-node future-system-product future-system-product-pink">
+            <span>Produto 02</span>
+            <strong>Metro Crime VI</strong>
+            <small>Ativo / jogável</small>
           </div>
           <div className="future-system-path future-system-path-open" aria-hidden="true"><i /><i /><i /></div>
           <div className="future-system-node future-system-open">
@@ -1172,7 +1605,7 @@ function Footer() {
         <div className="footer-brand">
           <strong>Grupo Shiftcore</strong>
           <span className="footer-divider" aria-hidden="true" />
-          <p>Softwares próprios para engenharia, automação e produtos digitais.</p>
+          <p>Softwares próprios para engenharia, automação, entretenimento e produtos digitais.</p>
         </div>
 
         <div className="footer-columns">
@@ -1181,6 +1614,14 @@ function Footer() {
             <a href="/blog">Blog</a>
             <a href="/#sobre">Sobre</a>
             <a href="/contato">Contato</a>
+          </nav>
+
+          <nav className="footer-column" aria-label="Portfólio">
+            <span>Portfólio</span>
+            <a href="/solucoes">Soluções</a>
+            <a href="/jogos">Jogos</a>
+            <a href="https://vetorcad.com.br" target="_blank" rel="noopener noreferrer">VetorCAD</a>
+            <a href="https://fer23d.github.io/metro-crime-vi/" target="_blank" rel="noopener noreferrer">Metro Crime VI</a>
           </nav>
 
           <nav className="footer-column" aria-label="Links legais">
@@ -1209,7 +1650,8 @@ export default function App() {
   const currentPath = window.location.pathname.replace(/\/$/, '') || '/'
   const legalPage = legalPages[currentPath]
   const isContactPage = currentPath === '/contato'
-  const isHomePage = !isContactPage && !legalPage
+  const catalogPage = catalogPages[currentPath]
+  const isHomePage = !isContactPage && !legalPage && !catalogPage
 
   return (
     <div id="shiftcore-product-focused">
@@ -1217,6 +1659,8 @@ export default function App() {
       <main>
         {isContactPage ? (
           <ContactPage />
+        ) : catalogPage ? (
+          <CatalogPage page={catalogPage} />
         ) : legalPage ? (
           <LegalPage page={legalPage} />
         ) : (
@@ -1224,7 +1668,9 @@ export default function App() {
             <BuildHero />
             <ShiftcoreManifesto />
             <EngineeringTimeline />
+            <ProductsOverview />
             <VetorCADShowcase />
+            <MetroCrimeShowcase />
             <FutureArchitecture />
             <ContactSection />
           </div>
