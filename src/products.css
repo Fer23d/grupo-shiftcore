@@ -792,3 +792,164 @@
   background: #8f9bb0;
   box-shadow: 0 0 0 4px rgba(143, 155, 176, 0.14);
 }
+
+/* ---------- Hero redesenhado: texto limpo à esquerda, desenho à direita ---------- */
+#shiftcore-product-focused .blueprint-hero-scene .blueprint-drawing {
+  position: absolute;
+  top: 0;
+  right: -6%;
+  width: 70%;
+  height: 100%;
+  opacity: 0.8;
+}
+
+#shiftcore-product-focused .blueprint-hero-scene .blueprint-labels,
+#shiftcore-product-focused .blueprint-hero-scene .blueprint-nodes {
+  display: none;
+}
+
+#shiftcore-product-focused .blueprint-hero-scene::after {
+  background:
+    linear-gradient(90deg, #04080d 0%, #04080d 30%, rgba(4, 8, 13, 0.82) 46%, rgba(4, 8, 13, 0) 68%),
+    linear-gradient(to bottom, rgba(2, 6, 10, 0) 55%, rgba(8, 9, 11, 0.85) 100%);
+}
+
+#shiftcore-product-focused .blueprint-metadata {
+  display: none;
+}
+
+#shiftcore-product-focused .blueprint-hero-interface {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 44px;
+  padding: 120px clamp(24px, 6vw, 96px) 90px;
+}
+
+#shiftcore-product-focused .blueprint-hero-copy {
+  position: static;
+  max-width: 640px;
+}
+
+#shiftcore-product-focused .blueprint-hero-copy h1 {
+  max-width: 640px;
+  margin-top: 24px;
+  font-size: clamp(2.4rem, 4.2vw, 3.9rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+#shiftcore-product-focused .blueprint-hero-copy > p {
+  max-width: 520px;
+  margin-top: 22px;
+  color: #b4bfcf;
+  font-family: inherit;
+  font-size: 1.08rem;
+  letter-spacing: 0;
+  line-height: 1.65;
+  text-transform: none;
+}
+
+#shiftcore-product-focused .blueprint-outputs {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+#shiftcore-product-focused .blueprint-outputs .blueprint-output {
+  min-width: 230px;
+  padding: 16px 22px;
+  border: 1px solid rgba(151, 164, 184, 0.22);
+  border-left: 2px solid var(--accent-blue);
+  background: rgba(6, 12, 20, 0.82);
+  backdrop-filter: blur(6px);
+}
+
+#shiftcore-product-focused .blueprint-outputs .blueprint-output-pink {
+  border-left-color: var(--accent-pink);
+}
+
+@media (max-width: 860px) {
+  #shiftcore-product-focused .blueprint-hero-scene .blueprint-drawing {
+    right: -40%;
+    width: 150%;
+    opacity: 0.45;
+  }
+
+  #shiftcore-product-focused .blueprint-hero-scene::after {
+    background: linear-gradient(to bottom, rgba(4, 8, 13, 0.55), rgba(4, 8, 13, 0.9));
+  }
+
+  #shiftcore-product-focused .blueprint-hero-interface {
+    min-height: 0;
+    padding: 110px 18px 70px;
+    gap: 32px;
+  }
+
+  #shiftcore-product-focused .blueprint-outputs {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  #shiftcore-product-focused .blueprint-outputs .blueprint-output {
+    min-width: 0;
+  }
+}
+
+/* ---------- Subdivisões de Soluções ---------- */
+.catalog-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 44px;
+}
+
+.catalog-tabs a {
+  padding: 10px 18px;
+  border: 1px solid rgba(151, 164, 184, 0.3);
+  color: #c3ccda;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: border-color 200ms ease, color 200ms ease, background 200ms ease;
+}
+
+.catalog-tabs a:hover {
+  border-color: var(--accent-blue);
+  background: rgba(88, 144, 255, 0.12);
+  color: #fff;
+}
+
+.catalog-group {
+  scroll-margin-top: 100px;
+  margin-top: clamp(56px, 7vw, 96px);
+}
+
+.catalog-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(232, 237, 244, 0.14);
+}
+
+.catalog-group-head h2 {
+  margin: 0;
+  color: #f6f8fb;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  letter-spacing: -0.01em;
+}
+
+.catalog-group-head p {
+  margin: 0;
+  color: #9aa6b8;
+  font-size: 0.95rem;
+}
+
+.catalog-group .products-grid {
+  margin-top: 28px;
+}

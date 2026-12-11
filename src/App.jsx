@@ -61,6 +61,33 @@ const metroCrimeHighlights = [
   { title: 'Jogue como quiser', text: 'Teclado e mouse, toque no celular ou manete de PS4, PS5 e Xbox, com controles personalizáveis.' },
 ]
 
+const solutionGroups = [
+  {
+    id: 'engenharia',
+    label: 'Engenharia',
+    text: 'Ferramentas técnicas para projetos, desenho e produção.',
+    ids: ['vetorcad'],
+  },
+  {
+    id: 'gestao',
+    label: 'Gestão',
+    text: 'Controle de jornada, equipes e processos corporativos.',
+    ids: ['apontamento-horas'],
+  },
+  {
+    id: 'financeiro',
+    label: 'Financeiro',
+    text: 'Organização de receitas, despesas, benefícios e investimentos.',
+    ids: ['bolso'],
+  },
+  {
+    id: 'esportes',
+    label: 'Esportes',
+    text: 'Análise de desempenho de atletas e equipes com dados reais de jogo.',
+    ids: ['futebol-analytics'],
+  },
+]
+
 const solutions = [
   products[0],
   {
@@ -225,19 +252,19 @@ const searchItems = [
   {
     title: 'Apontamento de Horas',
     description: 'Plataforma de banco de horas, folgas e RDO em PDF.',
-    url: '/solucoes#apontamento-horas',
+    url: '/solucoes#gestao',
     type: 'Solução',
   },
   {
     title: 'Bolso',
     description: 'App de finanças pessoais com receitas, despesas, benefícios e investimentos.',
-    url: '/solucoes#bolso',
+    url: '/solucoes#financeiro',
     type: 'Solução',
   },
   {
     title: 'Futebol Analytics',
     description: 'Estatísticas de futebol com rastreamento por vídeo e sensores nos atletas.',
-    url: '/solucoes#futebol-analytics',
+    url: '/solucoes#esportes',
     type: 'Solução',
   },
   {
@@ -1152,6 +1179,7 @@ const catalogPages = {
     description:
       'Ferramentas de engenharia, gestão, finanças e análise criadas pela Shiftcore. Cada solução nasce de um problema concreto e evolui com uso real.',
     items: solutions,
+    groups: solutionGroups,
     other: { label: 'Ver jogos', href: '/jogos' },
   },
   '/jogos': {
@@ -1175,11 +1203,38 @@ function CatalogPage({ page }) {
           <p>{page.description}</p>
         </div>
 
-        <div className="products-grid">
-          {page.items.map((product, index) => (
-            <ProductCard product={product} index={index} key={product.id} />
-          ))}
-        </div>
+        {page.groups ? (
+          <>
+            <nav className="catalog-tabs" aria-label="Áreas">
+              {page.groups.map((group) => (
+                <a href={`#${group.id}`} key={group.id}>{group.label}</a>
+              ))}
+            </nav>
+
+            {page.groups.map((group) => (
+              <section className="catalog-group" id={group.id} key={group.id} data-reveal>
+                <div className="catalog-group-head">
+                  <h2>{group.label}</h2>
+                  <p>{group.text}</p>
+                </div>
+                <div className="products-grid">
+                  {group.ids
+                    .map((id) => page.items.find((item) => item.id === id))
+                    .filter(Boolean)
+                    .map((product, index) => (
+                      <ProductCard product={product} index={index} key={product.id} />
+                    ))}
+                </div>
+              </section>
+            ))}
+          </>
+        ) : (
+          <div className="products-grid">
+            {page.items.map((product, index) => (
+              <ProductCard product={product} index={index} key={product.id} />
+            ))}
+          </div>
+        )}
 
         <div className="catalog-footer" data-reveal>
           <a className="build-link" href="/contato">Falar com a Shiftcore <span aria-hidden="true">→</span></a>
@@ -1245,7 +1300,7 @@ function ProductsOverview() {
                   <li key={item.id}>
                     <a href={`${group.href}#${item.id}`}>
                       <strong>{item.name}</strong>
-                      <small>{item.category}</small>
+                      <small>{solutionGroups.find((g) => g.ids.includes(item.id))?.label || item.category}</small>
                       <span className={`category-state ${item.href || item.noLinkLabel ? '' : 'is-soon'}`}>{item.status}</span>
                     </a>
                   </li>
