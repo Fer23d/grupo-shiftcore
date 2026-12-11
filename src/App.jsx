@@ -27,6 +27,17 @@ const products = [
     description:
       'Transforma imagens e referências técnicas em vetores CAD, arquivos DXF, SVG e modelos 3D dentro de um fluxo profissional.',
     tags: ['Imagem para vetor', 'DXF e SVG', 'Modelo 3D'],
+    about: {
+      lead: 'Transformar uma imagem em desenho técnico editável costuma significar redesenhar tudo à mão. O VetorCAD faz esse trabalho por contorno e entrega arquivos prontos para CAD, CNC e corte a laser.',
+      audience: 'Projetistas, engenheiros, marcenarias, serralherias e oficinas de corte e gravação.',
+      points: [
+        'Converte PNG, JPG, WEBP, TIF e TIFF em SVG e DXF editáveis',
+        'Contornos nítidos, sem serrilhado, com reconhecimento de linhas, círculos e arcos',
+        'Calibração de escala a partir de uma medida conhecida do desenho',
+        'Ajuste de limpeza e simplificação para cada tipo de imagem',
+        'Fluxo com conta, histórico e planos de uso',
+      ],
+    },
     href: 'https://vetorcad.com.br',
     cta: 'Abrir VetorCAD',
     anchor: '/#vectorcad',
@@ -99,6 +110,18 @@ const solutions = [
     description:
       'Plataforma para registrar e acompanhar horas de trabalho, com perfis de Colaborador, Supervisor e Diretoria, saldos, calendário com feriados, solicitações de folga e relatório RDO em PDF.',
     tags: ['Banco de horas', 'Três perfis de acesso', 'RDO em PDF'],
+    about: {
+      lead: 'Sistema corporativo para registrar e acompanhar a jornada de trabalho. Cada pessoa lança suas horas, e supervisores e diretoria enxergam saldos e solicitações da equipe.',
+      audience: 'Empresas de projeto e engenharia que controlam horas por projeto e atividade.',
+      points: [
+        'Três perfis: Colaborador, Supervisor e Diretoria/Administração',
+        'Apontamentos com saldos por dia, mês, período e total',
+        'Calendário com feriados e eventos corporativos',
+        'Solicitações de folga e de alteração de carga horária',
+        'Importação de Lista de Documentos (Excel) e RDO em PDF',
+        'Acesso por conta Microsoft corporativa e tema claro/escuro',
+      ],
+    },
     initials: 'AH',
     image: apontamentoCover,
     imageAlt: 'Tela de entrada do Apontamento de Horas, com acesso por conta Microsoft corporativa',
@@ -114,6 +137,17 @@ const solutions = [
     description:
       'App para registrar receitas e despesas, consultar gastos por dia, estimar salário líquido e benefícios, simular investimentos e comparar meses, com conta individual para cada pessoa.',
     tags: ['Receitas e despesas', 'Benefícios', 'Investimentos'],
+    about: {
+      lead: 'O Bolso organiza o que entra e o que sai, e ajuda a planejar o que vem depois. Cada pessoa tem sua própria conta, com registros privados.',
+      audience: 'Pessoas que querem clareza sobre o dinheiro do mês sem planilhas complicadas.',
+      points: [
+        'Registro de receitas e despesas, com consulta por dia',
+        'Estimativa de salário líquido e de benefícios',
+        'Simulador de investimentos',
+        'Comparação entre meses e visão geral do saldo',
+        'Modo demonstração com dados fictícios, sem precisar de cadastro',
+      ],
+    },
     href: 'https://fer23d.github.io/financas-pessoais/',
     cta: 'Abrir Bolso',
     image: bolsoCover,
@@ -129,6 +163,18 @@ const solutions = [
     description:
       'Estatísticas de futebol que combinam rastreamento por vídeo com sensores nos atletas (GPS e frequência cardíaca), gerando replay 2D, mapas de calor e relatórios físicos, técnicos e táticos por jogador.',
     tags: ['Visão computacional', 'Sensores GPS e FC', 'Relatórios por atleta'],
+    about: {
+      lead: 'Plataforma de estatísticas que combina rastreamento por vídeo com sensores nos atletas para mostrar, jogador a jogador, quanto correu, onde atuou e como o corpo respondeu.',
+      audience: 'Comissões técnicas, preparadores físicos e clubes de campo, society e futsal.',
+      points: [
+        'Painel do jogador com 12 indicadores comparados à média da posição',
+        'Mapa de calor e mapa de ações (passes, finalizações, desarmes)',
+        'Replay 2D da partida e prancheta tática interativa',
+        'Comparação entre atletas e resumo da equipe',
+        'Cruzamento vídeo × sensor e relatório individual para impressão',
+        'Cadastro de elenco com consentimento LGPD',
+      ],
+    },
     image: futebolCover,
     imageAlt: 'Painel do jogador no Futebol Analytics com KPIs físicos, mapa de calor e mapa de ações',
     noLinkLabel: 'Protótipo interno',
@@ -1172,6 +1218,34 @@ function ProductCard({ product, index = 0 }) {
   )
 }
 
+function ProductAbout({ product }) {
+  if (!product.about) {
+    return null
+  }
+
+  return (
+    <aside className={`product-about product-card-${product.accent}`} aria-label={`Sobre ${product.name}`} data-reveal>
+      <span className="product-about-label">Sobre o projeto</span>
+      <h3>O que é o {product.name}</h3>
+      <p className="product-about-lead">{product.about.lead}</p>
+
+      <div className="product-about-block">
+        <span>Para quem é</span>
+        <p>{product.about.audience}</p>
+      </div>
+
+      <div className="product-about-block">
+        <span>O que ele faz</span>
+        <ul>
+          {product.about.points.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
+      </div>
+    </aside>
+  )
+}
+
 const catalogPages = {
   '/solucoes': {
     eyebrow: 'Soluções',
@@ -1217,12 +1291,15 @@ function CatalogPage({ page }) {
                   <h2>{group.label}</h2>
                   <p>{group.text}</p>
                 </div>
-                <div className="products-grid">
+                <div className="product-entries">
                   {group.ids
                     .map((id) => page.items.find((item) => item.id === id))
                     .filter(Boolean)
                     .map((product, index) => (
-                      <ProductCard product={product} index={index} key={product.id} />
+                      <div className="product-entry" key={product.id}>
+                        <ProductCard product={product} index={index} />
+                        <ProductAbout product={product} />
+                      </div>
                     ))}
                 </div>
               </section>

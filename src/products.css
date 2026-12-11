@@ -953,3 +953,101 @@
 .catalog-group .products-grid {
   margin-top: 28px;
 }
+
+/* ---------- Sobre o projeto (lado direito) ---------- */
+.product-entries {
+  margin-top: 28px;
+}
+
+.product-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.product-about {
+  --card-accent: var(--accent-blue);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: clamp(24px, 3vw, 38px);
+  border: 1px solid rgba(232, 237, 244, 0.14);
+  border-left: 2px solid var(--card-accent);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.008));
+}
+
+.product-about-label {
+  color: var(--card-accent);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.product-about h3 {
+  margin: 0;
+  color: #f6f8fb;
+  font-size: clamp(1.4rem, 2vw, 1.8rem);
+  letter-spacing: -0.01em;
+}
+
+.product-about-lead {
+  margin: 0;
+  color: #c3ccda;
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+.product-about-block {
+  display: grid;
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(232, 237, 244, 0.12);
+}
+
+.product-about-block > span {
+  color: #8f9bb0;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.product-about-block p {
+  margin: 0;
+  color: #aeb8c8;
+  line-height: 1.6;
+}
+
+.product-about-block ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.product-about-block li {
+  position: relative;
+  padding-left: 20px;
+  color: #b4bfcf;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.product-about-block li::before {
+  content: "";
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 8px;
+  height: 2px;
+  background: var(--card-accent);
+}
+
+@media (max-width: 960px) {
+  .product-entry {
+    grid-template-columns: 1fr;
+  }
+}
