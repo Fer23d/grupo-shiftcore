@@ -261,48 +261,48 @@ export const dictionary = {
   "Estratégia e sobrevivência": ["Strategy and survival", "Estrategia y supervivencia"],
 
   // ---------- VetorCAD ----------
-  "Transforma imagens e referências técnicas em vetores CAD, arquivos DXF, SVG e modelos 3D dentro de um fluxo profissional.": [
-    "Turns images and technical references into CAD vectors, DXF and SVG files and 3D models in a professional workflow.",
-    "Transforma imágenes y referencias técnicas en vectores CAD, archivos DXF, SVG y modelos 3D dentro de un flujo profesional.",
+  "Envie uma imagem e receba um desenho vetorial limpo, pronto para abrir no CAD, cortar a laser ou usinar no CNC.": [
+    "Upload an image and get a clean vector drawing, ready to open in CAD, laser cut or machine on a CNC.",
+    "Sube una imagen y recibe un dibujo vectorial limpio, listo para abrir en CAD, cortar con láser o mecanizar en CNC.",
   ],
   "DXF e SVG": ["DXF and SVG", "DXF y SVG"],
   "Tela do VetorCAD convertendo uma imagem técnica em vetores CAD": [
     "VetorCAD screen converting a technical image into CAD vectors",
     "Pantalla de VetorCAD convirtiendo una imagen técnica en vectores CAD",
   ],
-  "Transformar uma imagem em desenho técnico editável costuma significar redesenhar tudo à mão. O VetorCAD faz esse trabalho por contorno e entrega arquivos prontos para CAD, CNC e corte a laser.": [
-    "Turning an image into an editable technical drawing usually means redrawing everything by hand. VetorCAD does that work by tracing contours and delivers files ready for CAD, CNC and laser cutting.",
-    "Convertir una imagen en un dibujo técnico editable suele significar redibujar todo a mano. VetorCAD hace ese trabajo por contornos y entrega archivos listos para CAD, CNC y corte láser.",
+  "Redesenhar uma imagem à mão leva horas e quase sempre perde precisão. O VetorCAD segue os contornos do original, reconhece linhas, círculos e arcos e entrega SVG e DXF editáveis em poucos cliques.": [
+    "Redrawing an image by hand takes hours and almost always loses precision. VetorCAD follows the original's contours, recognizes lines, circles and arcs, and delivers editable SVG and DXF in a few clicks.",
+    "Redibujar una imagen a mano toma horas y casi siempre pierde precisión. VetorCAD sigue los contornos del original, reconoce líneas, círculos y arcos y entrega SVG y DXF editables en pocos clics.",
   ],
-  "Projetistas, engenheiros, marcenarias, serralherias e oficinas de corte e gravação.": [
-    "Designers, engineers, carpentry and metalwork shops, and cutting and engraving workshops.",
-    "Proyectistas, ingenieros, carpinterías, herrerías y talleres de corte y grabado.",
+  "Projetistas, engenheiros, marcenarias, serralherias e oficinas de corte e gravação que precisam levar um desenho da imagem para a máquina.": [
+    "Designers, engineers, carpentry and metalwork shops and cutting and engraving workshops that need to take a drawing from an image to the machine.",
+    "Proyectistas, ingenieros, carpinterías, herrerías y talleres de corte y grabado que necesitan llevar un dibujo de la imagen a la máquina.",
   ],
   "Converte PNG, JPG, WEBP, TIF e TIFF em SVG e DXF editáveis": [
     "Converts PNG, JPG, WEBP, TIF and TIFF into editable SVG and DXF",
     "Convierte PNG, JPG, WEBP, TIF y TIFF en SVG y DXF editables",
   ],
-  "Contornos nítidos, sem serrilhado, com reconhecimento de linhas, círculos e arcos": [
-    "Sharp, smooth contours with recognition of lines, circles and arcs",
-    "Contornos nítidos, sin dientes de sierra, con reconocimiento de líneas, círculos y arcos",
+  "Contornos nítidos e sem serrilhado, com linhas retas alinhadas e reconhecimento de círculos e arcos": [
+    "Sharp contours with no jagged edges, straightened lines and recognition of circles and arcs",
+    "Contornos nítidos y sin dientes de sierra, con líneas rectas alineadas y reconocimiento de círculos y arcos",
   ],
-  "Calibração de escala a partir de uma medida conhecida do desenho": [
-    "Scale calibration from a known measurement in the drawing",
-    "Calibración de escala a partir de una medida conocida del dibujo",
+  "Escala calibrada: informe uma medida conhecida do desenho e o arquivo sai no tamanho real": [
+    "Calibrated scale: enter a known measurement from the drawing and the file comes out at real size",
+    "Escala calibrada: indica una medida conocida del dibujo y el archivo sale en tamaño real",
   ],
-  "Ajuste de limpeza e simplificação para cada tipo de imagem": [
-    "Cleanup and simplification settings for each type of image",
-    "Ajuste de limpieza y simplificación para cada tipo de imagen",
+  "Controles de limpeza e simplificação para cada tipo de imagem": [
+    "Cleanup and simplification controls for each type of image",
+    "Controles de limpieza y simplificación para cada tipo de imagen",
   ],
-  "Fluxo com conta, histórico e planos de uso": [
-    "Workflow with account, history and usage plans",
-    "Flujo con cuenta, historial y planes de uso",
+  "Conta própria, com histórico dos arquivos e planos de uso": [
+    "Your own account, with file history and usage plans",
+    "Cuenta propia, con historial de archivos y planes de uso",
   ],
 
   // ---------- Metro Crime VI ----------
-  "Uma metrópole 2.5D viva para explorar de carro, moto, helicóptero e caça, com missões, polícia, bombeiros, SAMU e muito mais, direto no navegador.": [
-    "A living 2.5D metropolis to explore by car, motorbike, helicopter and fighter jet, with missions, police, firefighters, ambulance service and much more, right in the browser.",
-    "Una metrópolis 2.5D viva para explorar en auto, moto, helicóptero y caza, con misiones, policía, bomberos, SAMU y mucho más, directo en el navegador.",
+  "Uma metrópole 2.5D para explorar de carro, moto, helicóptero e caça. Siga missões, trabalhe de plantão nos serviços de emergência ou construa seu império, direto no navegador.": [
+    "A 2.5D metropolis to explore by car, motorbike, helicopter and fighter jet. Follow missions, work shifts in the emergency services or build your empire, right in the browser.",
+    "Una metrópolis 2.5D para explorar en auto, moto, helicóptero y caza. Sigue misiones, trabaja de guardia en los servicios de emergencia o construye tu imperio, directo en el navegador.",
   ],
   "Mundo aberto 2.5D": ["2.5D open world", "Mundo abierto 2.5D"],
   "Roda no navegador": ["Runs in the browser", "Funciona en el navegador"],
@@ -311,9 +311,9 @@ export const dictionary = {
     "Top-down view of a plaza intersection in Metro Crime VI, with cars and a highlighted mission",
     "Vista aérea del cruce de una plaza en Metro Crime VI, con autos y una misión destacada",
   ],
-  "Metro Crime VI é um jogo de ação em mundo aberto visto de cima, com uma metrópole inteira para explorar. Você escolhe como jogar: seguir missões, trabalhar nos serviços de emergência ou construir seu império.": [
-    "Metro Crime VI is a top-down open-world action game with an entire metropolis to explore. You choose how to play: follow missions, work in the emergency services or build your empire.",
-    "Metro Crime VI es un juego de acción de mundo abierto visto desde arriba, con una metrópolis entera para explorar. Tú eliges cómo jugar: seguir misiones, trabajar en los servicios de emergencia o construir tu imperio.",
+  "Metro Crime VI coloca uma cidade inteira nas suas mãos. Sem instalar nada, você dirige, voa, trabalha de plantão ou monta seus negócios, e pode instalar o jogo como app para jogar em tela cheia.": [
+    "Metro Crime VI puts an entire city in your hands. With nothing to install, you drive, fly, work shifts or build your businesses, and you can install the game as an app to play full screen.",
+    "Metro Crime VI pone una ciudad entera en tus manos. Sin instalar nada, conduces, vuelas, trabajas de guardia o armas tus negocios, y puedes instalar el juego como app para jugar a pantalla completa.",
   ],
   "Quem gosta de jogos de mundo aberto e quer jogar rápido, direto no navegador ou instalado como app.": [
     "Anyone who likes open-world games and wants to play quickly, in the browser or installed as an app.",
@@ -345,9 +345,9 @@ export const dictionary = {
   ],
 
   // ---------- Apontamento de Horas ----------
-  "Plataforma para registrar e acompanhar horas de trabalho, com perfis de Colaborador, Supervisor e Diretoria, saldos, calendário com feriados, solicitações de folga e relatório RDO em PDF.": [
-    "A platform to record and track working hours, with Employee, Supervisor and Director profiles, balances, a calendar with holidays, time-off requests and RDO reports in PDF.",
-    "Plataforma para registrar y seguir las horas de trabajo, con perfiles de Colaborador, Supervisor y Dirección, saldos, calendario con feriados, solicitudes de permiso e informe RDO en PDF.",
+  "Registre as horas de cada projeto e atividade, acompanhe saldos e resolva folgas e ajustes de carga horária em um só lugar.": [
+    "Log the hours of each project and activity, track balances and handle time off and working-hours changes in one place.",
+    "Registra las horas de cada proyecto y actividad, sigue los saldos y resuelve permisos y ajustes de carga horaria en un solo lugar.",
   ],
   "Banco de horas": ["Hours bank", "Banco de horas"],
   "Três perfis de acesso": ["Three access profiles", "Tres perfiles de acceso"],
@@ -356,13 +356,13 @@ export const dictionary = {
     "Sign-in screen of Apontamento de Horas, with corporate Microsoft account access",
     "Pantalla de entrada de Apontamento de Horas, con acceso por cuenta Microsoft corporativa",
   ],
-  "Sistema corporativo para registrar e acompanhar a jornada de trabalho. Cada pessoa lança suas horas, e supervisores e diretoria enxergam saldos e solicitações da equipe.": [
-    "A corporate system to record and track the working day. Each person logs their hours, and supervisors and directors see their team's balances and requests.",
-    "Sistema corporativo para registrar y seguir la jornada de trabajo. Cada persona carga sus horas, y supervisores y dirección ven los saldos y solicitudes del equipo.",
+  "Controlar jornada em planilhas e mensagens gera erro e retrabalho. O Apontamento de Horas reúne lançamentos, saldos, calendário e solicitações em um só sistema, com a visão certa para quem lança, para quem aprova e para quem decide.": [
+    "Tracking working hours in spreadsheets and messages causes errors and rework. Apontamento de Horas brings entries, balances, calendar and requests into one system, with the right view for those who log, approve and decide.",
+    "Controlar la jornada en planillas y mensajes genera errores y retrabajo. Apontamento de Horas reúne registros, saldos, calendario y solicitudes en un solo sistema, con la vista adecuada para quien registra, quien aprueba y quien decide.",
   ],
-  "Empresas de projeto e engenharia que controlam horas por projeto e atividade.": [
-    "Design and engineering companies that track hours by project and activity.",
-    "Empresas de proyecto e ingeniería que controlan horas por proyecto y actividad.",
+  "Empresas de projeto e engenharia que controlam horas por projeto e atividade e precisam de saldos confiáveis.": [
+    "Design and engineering companies that track hours by project and activity and need reliable balances.",
+    "Empresas de proyecto e ingeniería que controlan horas por proyecto y actividad y necesitan saldos confiables.",
   ],
   "Três perfis: Colaborador, Supervisor e Diretoria/Administração": [
     "Three profiles: Employee, Supervisor and Director/Administration",
@@ -390,9 +390,9 @@ export const dictionary = {
   ],
 
   // ---------- Bolso ----------
-  "App para registrar receitas e despesas, consultar gastos por dia, estimar salário líquido e benefícios, simular investimentos e comparar meses, com conta individual para cada pessoa.": [
-    "An app to record income and expenses, check spending by day, estimate net salary and benefits, simulate investments and compare months, with an individual account for each person.",
-    "App para registrar ingresos y gastos, consultar gastos por día, estimar sueldo neto y beneficios, simular inversiones y comparar meses, con cuenta individual para cada persona.",
+  "Veja para onde vai o seu dinheiro: lance receitas e despesas, estime o salário líquido, simule investimentos e compare mês a mês.": [
+    "See where your money goes: log income and expenses, estimate your net salary, simulate investments and compare month by month.",
+    "Mira a dónde va tu dinero: registra ingresos y gastos, estima tu sueldo neto, simula inversiones y compara mes a mes.",
   ],
   "Receitas e despesas": ["Income and expenses", "Ingresos y gastos"],
   "Benefícios": ["Benefits", "Beneficios"],
@@ -402,13 +402,13 @@ export const dictionary = {
     "Bolso dashboard with total balance and a chart of the month's income and expenses",
     "Panel de Bolso con saldo total y gráfico del flujo de ingresos y gastos del mes",
   ],
-  "O Bolso organiza o que entra e o que sai, e ajuda a planejar o que vem depois. Cada pessoa tem sua própria conta, com registros privados.": [
-    "Bolso organizes what comes in and what goes out, and helps plan what comes next. Each person has their own account, with private records.",
-    "Bolso organiza lo que entra y lo que sale, y ayuda a planificar lo que viene. Cada persona tiene su propia cuenta, con registros privados.",
+  "O Bolso transforma o controle financeiro em uma rotina simples: você registra o que entra e o que sai e vê, em uma só tela, o saldo do mês e o que mudou em relação ao anterior. Cada pessoa tem a sua conta, com registros privados.": [
+    "Bolso turns money management into a simple routine: you log what comes in and what goes out and see, on one screen, the month's balance and what changed from the previous one. Each person has their own account, with private records.",
+    "Bolso convierte el control financiero en una rutina simple: registras lo que entra y lo que sale y ves, en una sola pantalla, el saldo del mes y qué cambió respecto al anterior. Cada persona tiene su cuenta, con registros privados.",
   ],
-  "Pessoas que querem clareza sobre o dinheiro do mês sem planilhas complicadas.": [
-    "People who want clarity about the month's money without complicated spreadsheets.",
-    "Personas que quieren claridad sobre el dinero del mes sin planillas complicadas.",
+  "Quem quer clareza sobre o dinheiro do mês sem depender de planilhas complicadas.": [
+    "Anyone who wants clarity about the month's money without relying on complicated spreadsheets.",
+    "Quien quiere claridad sobre el dinero del mes sin depender de planillas complicadas.",
   ],
   "Registro de receitas e despesas, com consulta por dia": [
     "Income and expense tracking, with daily lookup",
@@ -423,9 +423,9 @@ export const dictionary = {
   ],
 
   // ---------- Futebol Analytics ----------
-  "Estatísticas de futebol que combinam rastreamento por vídeo com sensores nos atletas (GPS e frequência cardíaca), gerando replay 2D, mapas de calor e relatórios físicos, técnicos e táticos por jogador.": [
-    "Football statistics that combine video tracking with athlete sensors (GPS and heart rate), producing 2D replay, heat maps and physical, technical and tactical reports per player.",
-    "Estadísticas de fútbol que combinan seguimiento por video con sensores en los atletas (GPS y frecuencia cardíaca), generando repetición 2D, mapas de calor e informes físicos, técnicos y tácticos por jugador.",
+  "Vídeo e sensores de GPS e frequência cardíaca reunidos em um painel por atleta: distância, velocidade, mapa de calor e relatório pronto para imprimir.": [
+    "Video and GPS and heart-rate sensors brought together in one dashboard per athlete: distance, speed, heat map and a print-ready report.",
+    "Video y sensores de GPS y frecuencia cardíaca reunidos en un panel por atleta: distancia, velocidad, mapa de calor e informe listo para imprimir.",
   ],
   "Visão computacional": ["Computer vision", "Visión por computadora"],
   "Sensores GPS e FC": ["GPS and heart-rate sensors", "Sensores GPS y FC"],
@@ -434,13 +434,13 @@ export const dictionary = {
     "Player dashboard in Futebol Analytics with physical KPIs, heat map and action map",
     "Panel del jugador en Futebol Analytics con KPIs físicos, mapa de calor y mapa de acciones",
   ],
-  "Plataforma de estatísticas que combina rastreamento por vídeo com sensores nos atletas para mostrar, jogador a jogador, quanto correu, onde atuou e como o corpo respondeu.": [
-    "A statistics platform that combines video tracking with athlete sensors to show, player by player, how far they ran, where they played and how their body responded.",
-    "Plataforma de estadísticas que combina seguimiento por video con sensores en los atletas para mostrar, jugador por jugador, cuánto corrió, dónde actuó y cómo respondió el cuerpo.",
+  "Número solto não ajuda a treinar. O Futebol Analytics cruza o vídeo da partida com os dados dos sensores para mostrar, jogador a jogador, quanto correu, onde atuou e como o corpo respondeu, sempre comparado com a média da posição. Por enquanto roda com uma partida simulada, para desenhar o produto antes dos dados reais.": [
+    "Isolated numbers don't help training. Futebol Analytics cross-checks match video with sensor data to show, player by player, how far they ran, where they played and how their body responded, always compared with the position average. For now it runs on a simulated match, to design the product before real data.",
+    "Un número suelto no ayuda a entrenar. Futebol Analytics cruza el video del partido con los datos de los sensores para mostrar, jugador por jugador, cuánto corrió, dónde actuó y cómo respondió el cuerpo, siempre comparado con el promedio de la posición. Por ahora funciona con un partido simulado, para diseñar el producto antes de tener datos reales.",
   ],
-  "Comissões técnicas, preparadores físicos e clubes de campo, society e futsal.": [
-    "Coaching staff, fitness trainers and clubs in football, 7-a-side and futsal.",
-    "Cuerpos técnicos, preparadores físicos y clubes de campo, fútbol 7 y futsal.",
+  "Comissões técnicas, preparadores físicos e clubes de campo, society e futsal que querem decidir com dados.": [
+    "Coaching staff, fitness trainers and clubs in football, 7-a-side and futsal that want to decide with data.",
+    "Cuerpos técnicos, preparadores físicos y clubes de campo, fútbol 7 y futsal que quieren decidir con datos.",
   ],
   "Painel do jogador com 12 indicadores comparados à média da posição": [
     "Player dashboard with 12 indicators compared to the position average",
@@ -462,9 +462,9 @@ export const dictionary = {
   "Cadastro de elenco com consentimento LGPD": ["Squad registration with LGPD consent", "Registro de plantel con consentimiento LGPD"],
 
   // ---------- LastOffice ----------
-  "Após a guerra, tudo muda. Governe a nação, tome decisões políticas e econômicas e sobreviva no Vault, acompanhando indicadores, orçamento e apoio do Congresso.": [
-    "After the war, everything changes. Govern the nation, make political and economic decisions and survive in the Vault, tracking indicators, budget and Congress support.",
-    "Tras la guerra, todo cambia. Gobierna la nación, toma decisiones políticas y económicas y sobrevive en el Vault, siguiendo indicadores, presupuesto y apoyo del Congreso.",
+  "Após a guerra, você governa o que restou. Equilibre o orçamento, negocie com o Congresso e mantenha o Vault de pé em um jogo de estratégia e sobrevivência.": [
+    "After the war, you govern what is left. Balance the budget, negotiate with Congress and keep the Vault standing in a strategy and survival game.",
+    "Tras la guerra, gobiernas lo que quedó. Equilibra el presupuesto, negocia con el Congreso y mantén en pie el Vault en un juego de estrategia y supervivencia.",
   ],
   "Estratégia": ["Strategy", "Estrategia"],
   "Partida salva automaticamente": ["Game saved automatically", "Partida guardada automáticamente"],
@@ -473,9 +473,9 @@ export const dictionary = {
     "LastOffice cover art: a survivor and his dog in front of a Vault door among ruins at sunset",
     "Arte de portada de LastOffice: un sobreviviente y su perro frente a la puerta de un Vault entre ruinas al atardecer",
   ],
-  "Após a guerra, tudo muda. No LastOffice você governa uma nação em ruínas, toma decisões difíceis e tenta manter o Vault de pé enquanto o mundo lá fora continua hostil.": [
-    "After the war, everything changes. In LastOffice you govern a nation in ruins, make hard decisions and try to keep the Vault standing while the world outside stays hostile.",
-    "Tras la guerra, todo cambia. En LastOffice gobiernas una nación en ruinas, tomas decisiones difíciles y tratas de mantener en pie el Vault mientras el mundo exterior sigue hostil.",
+  "No LastOffice, cada decisão pesa: imposto, leis, apoio político e a sobrevivência de quem vive no Vault. Você acompanha os indicadores mês a mês e arca com as consequências de cada escolha.": [
+    "In LastOffice every decision weighs: taxes, laws, political support and the survival of those living in the Vault. You follow the indicators month by month and live with the consequences of each choice.",
+    "En LastOffice cada decisión pesa: impuestos, leyes, apoyo político y la supervivencia de quienes viven en el Vault. Sigues los indicadores mes a mes y cargas con las consecuencias de cada elección.",
   ],
   "Quem gosta de estratégia, gestão e sobrevivência, em partidas que podem ser retomadas depois.": [
     "Anyone who likes strategy, management and survival, in games that can be resumed later.",

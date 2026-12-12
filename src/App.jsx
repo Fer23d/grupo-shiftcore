@@ -28,17 +28,17 @@ const products = [
     category: 'Software de engenharia',
     status: 'Em operação',
     description:
-      'Transforma imagens e referências técnicas em vetores CAD, arquivos DXF, SVG e modelos 3D dentro de um fluxo profissional.',
+      'Envie uma imagem e receba um desenho vetorial limpo, pronto para abrir no CAD, cortar a laser ou usinar no CNC.',
     tags: ['Imagem para vetor', 'DXF e SVG', 'Modelo 3D'],
     about: {
-      lead: 'Transformar uma imagem em desenho técnico editável costuma significar redesenhar tudo à mão. O VetorCAD faz esse trabalho por contorno e entrega arquivos prontos para CAD, CNC e corte a laser.',
-      audience: 'Projetistas, engenheiros, marcenarias, serralherias e oficinas de corte e gravação.',
+      lead: 'Redesenhar uma imagem à mão leva horas e quase sempre perde precisão. O VetorCAD segue os contornos do original, reconhece linhas, círculos e arcos e entrega SVG e DXF editáveis em poucos cliques.',
+      audience: 'Projetistas, engenheiros, marcenarias, serralherias e oficinas de corte e gravação que precisam levar um desenho da imagem para a máquina.',
       points: [
         'Converte PNG, JPG, WEBP, TIF e TIFF em SVG e DXF editáveis',
-        'Contornos nítidos, sem serrilhado, com reconhecimento de linhas, círculos e arcos',
-        'Calibração de escala a partir de uma medida conhecida do desenho',
-        'Ajuste de limpeza e simplificação para cada tipo de imagem',
-        'Fluxo com conta, histórico e planos de uso',
+        'Contornos nítidos e sem serrilhado, com linhas retas alinhadas e reconhecimento de círculos e arcos',
+        'Escala calibrada: informe uma medida conhecida do desenho e o arquivo sai no tamanho real',
+        'Controles de limpeza e simplificação para cada tipo de imagem',
+        'Conta própria, com histórico dos arquivos e planos de uso',
       ],
     },
     href: 'https://vetorcad.com.br',
@@ -55,10 +55,10 @@ const products = [
     category: 'Jogo de ação em mundo aberto',
     status: 'Disponível para jogar',
     description:
-      'Uma metrópole 2.5D viva para explorar de carro, moto, helicóptero e caça, com missões, polícia, bombeiros, SAMU e muito mais, direto no navegador.',
+      'Uma metrópole 2.5D para explorar de carro, moto, helicóptero e caça. Siga missões, trabalhe de plantão nos serviços de emergência ou construa seu império, direto no navegador.',
     tags: ['Mundo aberto 2.5D', 'Roda no navegador', 'Instalável como app'],
     about: {
-      lead: 'Metro Crime VI é um jogo de ação em mundo aberto visto de cima, com uma metrópole inteira para explorar. Você escolhe como jogar: seguir missões, trabalhar nos serviços de emergência ou construir seu império.',
+      lead: 'Metro Crime VI coloca uma cidade inteira nas suas mãos. Sem instalar nada, você dirige, voa, trabalha de plantão ou monta seus negócios, e pode instalar o jogo como app para jogar em tela cheia.',
       audience: 'Quem gosta de jogos de mundo aberto e quer jogar rápido, direto no navegador ou instalado como app.',
       points: [
         'Cidade de 18000 × 18000 com praia, aeroporto, porto e zona rural',
@@ -123,11 +123,11 @@ const solutions = [
     category: 'Gestão corporativa',
     status: 'Em operação',
     description:
-      'Plataforma para registrar e acompanhar horas de trabalho, com perfis de Colaborador, Supervisor e Diretoria, saldos, calendário com feriados, solicitações de folga e relatório RDO em PDF.',
+      'Registre as horas de cada projeto e atividade, acompanhe saldos e resolva folgas e ajustes de carga horária em um só lugar.',
     tags: ['Banco de horas', 'Três perfis de acesso', 'RDO em PDF'],
     about: {
-      lead: 'Sistema corporativo para registrar e acompanhar a jornada de trabalho. Cada pessoa lança suas horas, e supervisores e diretoria enxergam saldos e solicitações da equipe.',
-      audience: 'Empresas de projeto e engenharia que controlam horas por projeto e atividade.',
+      lead: 'Controlar jornada em planilhas e mensagens gera erro e retrabalho. O Apontamento de Horas reúne lançamentos, saldos, calendário e solicitações em um só sistema, com a visão certa para quem lança, para quem aprova e para quem decide.',
+      audience: 'Empresas de projeto e engenharia que controlam horas por projeto e atividade e precisam de saldos confiáveis.',
       points: [
         'Três perfis: Colaborador, Supervisor e Diretoria/Administração',
         'Apontamentos com saldos por dia, mês, período e total',
@@ -150,11 +150,11 @@ const solutions = [
     category: 'Finanças pessoais',
     status: 'Disponível',
     description:
-      'App para registrar receitas e despesas, consultar gastos por dia, estimar salário líquido e benefícios, simular investimentos e comparar meses, com conta individual para cada pessoa.',
+      'Veja para onde vai o seu dinheiro: lance receitas e despesas, estime o salário líquido, simule investimentos e compare mês a mês.',
     tags: ['Receitas e despesas', 'Benefícios', 'Investimentos'],
     about: {
-      lead: 'O Bolso organiza o que entra e o que sai, e ajuda a planejar o que vem depois. Cada pessoa tem sua própria conta, com registros privados.',
-      audience: 'Pessoas que querem clareza sobre o dinheiro do mês sem planilhas complicadas.',
+      lead: 'O Bolso transforma o controle financeiro em uma rotina simples: você registra o que entra e o que sai e vê, em uma só tela, o saldo do mês e o que mudou em relação ao anterior. Cada pessoa tem a sua conta, com registros privados.',
+      audience: 'Quem quer clareza sobre o dinheiro do mês sem depender de planilhas complicadas.',
       points: [
         'Registro de receitas e despesas, com consulta por dia',
         'Estimativa de salário líquido e de benefícios',
@@ -176,11 +176,11 @@ const solutions = [
     category: 'Análise esportiva',
     status: 'Protótipo funcional',
     description:
-      'Estatísticas de futebol que combinam rastreamento por vídeo com sensores nos atletas (GPS e frequência cardíaca), gerando replay 2D, mapas de calor e relatórios físicos, técnicos e táticos por jogador.',
+      'Vídeo e sensores de GPS e frequência cardíaca reunidos em um painel por atleta: distância, velocidade, mapa de calor e relatório pronto para imprimir.',
     tags: ['Visão computacional', 'Sensores GPS e FC', 'Relatórios por atleta'],
     about: {
-      lead: 'Plataforma de estatísticas que combina rastreamento por vídeo com sensores nos atletas para mostrar, jogador a jogador, quanto correu, onde atuou e como o corpo respondeu.',
-      audience: 'Comissões técnicas, preparadores físicos e clubes de campo, society e futsal.',
+      lead: 'Número solto não ajuda a treinar. O Futebol Analytics cruza o vídeo da partida com os dados dos sensores para mostrar, jogador a jogador, quanto correu, onde atuou e como o corpo respondeu, sempre comparado com a média da posição. Por enquanto roda com uma partida simulada, para desenhar o produto antes dos dados reais.',
+      audience: 'Comissões técnicas, preparadores físicos e clubes de campo, society e futsal que querem decidir com dados.',
       points: [
         'Painel do jogador com 12 indicadores comparados à média da posição',
         'Mapa de calor e mapa de ações (passes, finalizações, desarmes)',
@@ -206,10 +206,10 @@ const games = [
     category: 'Estratégia e sobrevivência',
     status: 'Jogável (MVP)',
     description:
-      'Após a guerra, tudo muda. Governe a nação, tome decisões políticas e econômicas e sobreviva no Vault, acompanhando indicadores, orçamento e apoio do Congresso.',
+      'Após a guerra, você governa o que restou. Equilibre o orçamento, negocie com o Congresso e mantenha o Vault de pé em um jogo de estratégia e sobrevivência.',
     tags: ['Estratégia', 'Roda no navegador', 'Partida salva automaticamente'],
     about: {
-      lead: 'Após a guerra, tudo muda. No LastOffice você governa uma nação em ruínas, toma decisões difíceis e tenta manter o Vault de pé enquanto o mundo lá fora continua hostil.',
+      lead: 'No LastOffice, cada decisão pesa: imposto, leis, apoio político e a sobrevivência de quem vive no Vault. Você acompanha os indicadores mês a mês e arca com as consequências de cada escolha.',
       audience: 'Quem gosta de estratégia, gestão e sobrevivência, em partidas que podem ser retomadas depois.',
       points: [
         'Orçamento mensal com controle de Imposto de Renda e IVA',
