@@ -612,6 +612,18 @@ export const dictionary = {
   "Solução": ["Solution", "Solución"],
   "Jogo": ["Game", "Juego"],
 
+
+  // ---------- Blog ----------
+  "Bastidores e aprendizados da nossa engenharia.": ["Behind the scenes and lessons from our engineering.", "Bastidores y aprendizajes de nuestra ingeniería."],
+  "Artigos curtos sobre como os produtos da Shiftcore funcionam e as decisões técnicas por trás deles.": [
+    "Short articles on how Shiftcore products work and the technical decisions behind them.",
+    "Artículos cortos sobre cómo funcionan los productos de Shiftcore y las decisiones técnicas detrás de ellos.",
+  ],
+  "min de leitura": ["min read", "min de lectura"],
+  "Ler artigo": ["Read article", "Leer artículo"],
+  "Voltar ao blog": ["Back to the blog", "Volver al blog"],
+  "Mais artigos": ["More articles", "Más artículos"],
+
   // ---------- Aviso das páginas legais ----------
   "Os documentos legais estão disponíveis somente em português. Em caso de divergência, prevalece a versão em português.": [
     "Legal documents are available in Portuguese only. In case of any discrepancy, the Portuguese version prevails.",

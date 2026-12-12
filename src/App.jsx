@@ -6,10 +6,16 @@ import bolsoCover from './assets/bolso-cover.jpg'
 import lastOfficeCover from './assets/lastoffice-cover.jpg'
 import apontamentoCover from './assets/apontamento-horas.jpg'
 import futebolCover from './assets/futebol-analytics.jpg'
+import metroCrimeClip from './assets/metro-crime-clip.mp4'
+import metroCrimePoster from './assets/metro-crime-poster.jpg'
+import vetorCadClip from './assets/vetorcad-clip.mp4'
+import vetorCadPoster from './assets/vetorcad-poster.jpg'
 import './App.css'
 import './products.css'
 import Flag from './Flag.jsx'
-import { LanguageProvider, useLang } from './i18n.jsx'
+import { LanguageProvider, splitPath, useLang } from './i18n.jsx'
+import { posts } from './blog.js'
+import { applySeo, findPost } from './seo.js'
 import { languages } from './translations.js'
 
 const vectorCadFeatures = [
@@ -45,6 +51,8 @@ const products = [
     cta: 'Abrir VetorCAD',
     anchor: '/#vectorcad',
     image: vectorCadProduct,
+    video: vetorCadClip,
+    poster: vetorCadPoster,
     imageAlt: 'Tela do VetorCAD convertendo uma imagem técnica em vetores CAD',
     accent: 'blue',
   },
@@ -73,6 +81,8 @@ const products = [
     cta: 'Jogar agora',
     anchor: '/#metro-crime',
     image: metroCrimeCity,
+    video: metroCrimeClip,
+    poster: metroCrimePoster,
     imageAlt: 'Cruzamento de uma praça no Metro Crime VI visto de cima, com carros e uma missão em destaque',
     accent: 'pink',
   },
@@ -739,13 +749,17 @@ function LanguageSelector() {
 }
 
 function Header({ isHome = false }) {
-  const { t, tr } = useLang()
+  const { lang, t, tr } = useLang()
   const [isSearchOpen, setIsSearchOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   const normalizedQuery = searchQuery.trim().toLowerCase()
-  const localizedItems = tr(searchItems)
+  const localizedItems = [
+    ...tr(searchItems).filter((item) => item.url !== '/blog'),
+    { title: 'Blog', description: t('Artigos curtos sobre como os produtos da Shiftcore funcionam e as decisões técnicas por trás deles.'), url: '/blog', type: 'Blog' },
+    ...posts.map((post) => ({ title: post[lang].title, description: post[lang].excerpt, url: `/blog/${post.slug}`, type: 'Blog' })),
+  ]
   const searchResults = normalizedQuery
     ? localizedItems.filter((item) =>
         `${item.title} ${item.description} ${item.type}`.toLowerCase().includes(normalizedQuery),
@@ -1190,6 +1204,44 @@ function VetorCADShowcase() {
   )
 }
 
+function usePrefersReducedMotion() {
+  const [reduced, setReduced] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
+
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const update = () => setReduced(query.matches)
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
+  }, [])
+
+  return reduced
+}
+
+// Mostra um clipe curto em loop quando o produto tem vídeo; cai para a imagem estática
+// para quem prefere menos movimento.
+function ProductMedia({ product, alt }) {
+  const reduced = usePrefersReducedMotion()
+
+  if (product.video && !reduced) {
+    return (
+      <video
+        src={product.video}
+        poster={product.poster || product.image}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-label={alt}
+      />
+    )
+  }
+
+  return <img src={product.image} alt={alt || ''} loading="lazy" decoding="async" />
+}
+
 function ProductCard({ product, index = 0 }) {
   const { t } = useLang()
   return (
@@ -1201,7 +1253,7 @@ function ProductCard({ product, index = 0 }) {
     >
       {product.image ? (
         <div className="product-card-media">
-          <img src={product.image} alt={product.imageAlt || ''} loading="lazy" decoding="async" />
+          <ProductMedia product={product} alt={product.imageAlt || ''} />
         </div>
       ) : (
         <div className="product-card-media product-card-art" aria-hidden="true">
@@ -1455,7 +1507,7 @@ function MetroCrimeShowcase() {
             <span>{t('Produto Shiftcore / Edição Definitiva')}</span>
           </div>
           <div className="metro-stage-screen">
-            <img src={product.image} alt={product.imageAlt} loading="lazy" decoding="async" />
+            <ProductMedia product={product} alt={product.imageAlt} />
           </div>
         </div>
 
@@ -1604,6 +1656,105 @@ function LegalPage({ page }) {
         </div>
       </div>
     </section>
+  )
+}
+
+function formatDate(date, lang) {
+  const locale = { pt: 'pt-BR', en: 'en-US', es: 'es-ES' }[lang] || 'pt-BR'
+  return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`))
+}
+
+const productLinks = {
+  VetorCAD: { href: 'https://vetorcad.com.br', label: 'Abrir VetorCAD' },
+  'Metro Crime VI': { href: 'https://fer23d.github.io/metro-crime-vi/', label: 'Jogar agora' },
+}
+
+function BlogIndexPage() {
+  const { lang, t } = useLang()
+
+  return (
+    <section className="catalog-page blog-page">
+      <div className="technical-grid" aria-hidden="true" />
+      <div className="container catalog-layout">
+        <div className="catalog-hero" data-reveal>
+          <span className="eyebrow">Blog</span>
+          <h1>{t('Bastidores e aprendizados da nossa engenharia.')}</h1>
+          <p>{t('Artigos curtos sobre como os produtos da Shiftcore funcionam e as decisões técnicas por trás deles.')}</p>
+        </div>
+
+        <div className="blog-list">
+          {posts.map((post) => (
+            <article className="blog-card" key={post.slug} data-reveal>
+              <div className="blog-card-meta">
+                <span>{post.product}</span>
+                <time dateTime={post.date}>{formatDate(post.date, lang)}</time>
+                <span>{post.minutes} {t('min de leitura')}</span>
+              </div>
+              <h2><a href={`/blog/${post.slug}`}>{post[lang].title}</a></h2>
+              <p>{post[lang].excerpt}</p>
+              <a className="product-more" href={`/blog/${post.slug}`}>{t('Ler artigo')} <span aria-hidden="true">→</span></a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function BlogPostPage({ post }) {
+  const { lang, t } = useLang()
+  const content = post[lang]
+  const link = productLinks[post.product]
+  const others = posts.filter((item) => item.slug !== post.slug)
+
+  return (
+    <article className="catalog-page blog-page blog-post">
+      <div className="technical-grid" aria-hidden="true" />
+      <div className="container blog-post-layout">
+        <a className="product-more blog-back" href="/blog">← {t('Voltar ao blog')}</a>
+
+        <header className="blog-post-header" data-reveal>
+          <div className="blog-card-meta">
+            <span>{post.product}</span>
+            <time dateTime={post.date}>{formatDate(post.date, lang)}</time>
+            <span>{post.minutes} {t('min de leitura')}</span>
+          </div>
+          <h1>{content.title}</h1>
+          <p className="blog-lead">{content.excerpt}</p>
+        </header>
+
+        <div className="blog-post-body">
+          {content.sections.map((section) => (
+            <section key={section.heading} data-reveal>
+              <h2>{section.heading}</h2>
+              {section.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </section>
+          ))}
+        </div>
+
+        {link ? (
+          <div className="blog-post-cta" data-reveal>
+            <strong>{post.product}</strong>
+            <a className="product-cta" href={link.href} target="_blank" rel="noopener noreferrer">
+              {t(link.label)} <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        ) : null}
+
+        <aside className="blog-more" data-reveal>
+          <h2>{t('Mais artigos')}</h2>
+          <ul>
+            {others.map((item) => (
+              <li key={item.slug}>
+                <a href={`/blog/${item.slug}`}>{item[lang].title}</a>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      </div>
+    </article>
   )
 }
 
@@ -1817,11 +1968,18 @@ function AppContent() {
   useScrollReveal()
   usePageMotion()
 
-  const currentPath = window.location.pathname.replace(/\/$/, '') || '/'
+  const { lang } = useLang()
+  const currentPath = splitPath().path
   const legalPage = legalPages[currentPath]
   const isContactPage = currentPath === '/contato'
   const catalogPage = catalogPages[currentPath]
-  const isHomePage = !isContactPage && !legalPage && !catalogPage
+  const blogPost = findPost(currentPath)
+  const isBlogPage = currentPath === '/blog' || Boolean(blogPost)
+  const isHomePage = !isContactPage && !legalPage && !catalogPage && !isBlogPage
+
+  useEffect(() => {
+    applySeo({ lang, path: currentPath, legalTitle: legalPage?.title })
+  }, [lang, currentPath, legalPage])
 
   return (
     <div id="shiftcore-product-focused">
@@ -1829,6 +1987,8 @@ function AppContent() {
       <main>
         {isContactPage ? (
           <ContactPage />
+        ) : isBlogPage ? (
+          blogPost ? <BlogPostPage post={blogPost} /> : <BlogIndexPage />
         ) : catalogPage ? (
           <CatalogPage page={catalogPage} />
         ) : legalPage ? (

@@ -6,9 +6,22 @@ const STORAGE_KEY = 'shiftcore-lang'
 const LANGUAGE_INDEX = { pt: -1, en: 0, es: 1 }
 
 // Chaves de objetos de dados que nunca devem ser traduzidas.
-const SKIP_KEYS = new Set(['id', 'href', 'image', 'accent', 'anchor', 'url', 'initials', 'ids', 'key'])
+const SKIP_KEYS = new Set(['id', 'href', 'image', 'accent', 'anchor', 'url', 'initials', 'ids', 'key', 'video', 'poster'])
+
+// Separa o prefixo de idioma da rota: /en/solucoes -> { prefix: 'en', path: '/solucoes' }.
+export function splitPath(pathname = window.location.pathname) {
+  const match = pathname.match(/^\/(en|es)(\/.*)?$/)
+  const prefix = match ? match[1] : null
+  const rest = match ? match[2] || '/' : pathname
+  return { prefix, path: rest.replace(/\/$/, '') || '/' }
+}
 
 function detectLanguage() {
+  const { prefix } = splitPath()
+  if (prefix) {
+    return prefix
+  }
+
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY)
     if (stored && LANGUAGE_INDEX[stored] !== undefined) {
@@ -66,7 +79,7 @@ const LanguageContext = createContext({
 })
 
 export function LanguageProvider({ children }) {
-  const [lang, setLangState] = useState(detectLanguage)
+  const [lang] = useState(detectLanguage)
 
   useEffect(() => {
     const current = languages.find((language) => language.code === lang) || languages[0]
@@ -74,13 +87,47 @@ export function LanguageProvider({ children }) {
   }, [lang])
 
   const setLang = useCallback((code) => {
-    setLangState(code)
     try {
       window.localStorage.setItem(STORAGE_KEY, code)
     } catch {
       // Sem persistência: a escolha vale só nesta sessão.
     }
+
+    // Cada idioma tem a sua URL (/en/..., /es/...), o que permite indexar e compartilhar por idioma.
+    const { path } = splitPath()
+    const suffix = `${window.location.search}${window.location.hash}`
+    const target = code === 'pt' ? path : `/${code}${path === '/' ? '' : path}`
+    window.location.assign(`${target || '/'}${suffix}`)
   }, [])
+
+  // Links internos mantêm o prefixo do idioma atual.
+  useEffect(() => {
+    if (lang === 'pt') {
+      return undefined
+    }
+
+    function keepLanguage(event) {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) {
+        return
+      }
+
+      const anchor = event.target.closest?.('a[href]')
+      const href = anchor?.getAttribute('href')
+      if (!anchor || !href || !href.startsWith('/') || href.startsWith('//') || anchor.target === '_blank') {
+        return
+      }
+
+      if (/^\/(en|es)(\/|#|\?|$)/.test(href) || /\.[a-z0-9]+(#|\?|$)/i.test(href)) {
+        return
+      }
+
+      event.preventDefault()
+      window.location.assign(`/${lang}${href === '/' ? '' : href}`)
+    }
+
+    document.addEventListener('click', keepLanguage)
+    return () => document.removeEventListener('click', keepLanguage)
+  }, [lang])
 
   const value = useMemo(
     () => ({
