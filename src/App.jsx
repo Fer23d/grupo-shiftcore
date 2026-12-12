@@ -8,6 +8,9 @@ import apontamentoCover from './assets/apontamento-horas.jpg'
 import futebolCover from './assets/futebol-analytics.jpg'
 import './App.css'
 import './products.css'
+import Flag from './Flag.jsx'
+import { LanguageProvider, useLang } from './i18n.jsx'
+import { languages } from './translations.js'
 
 const vectorCadFeatures = [
   'Imagem para vetor',
@@ -387,12 +390,6 @@ const searchItems = [
   },
 ]
 
-const languageOptions = [
-  { code: 'PT-BR', symbol: 'BR', label: 'Português (Brasil)', available: true },
-  { code: 'EN', symbol: 'US', label: 'English', available: false },
-  { code: 'ES', symbol: 'ES', label: 'Español', available: false },
-]
-
 const legalPages = {
   '/termos-de-uso': {
     eyebrow: 'Documento legal',
@@ -693,16 +690,12 @@ function usePageMotion() {
 
 function LanguageSelector() {
   const [isOpen, setIsOpen] = useState(false)
-  const [notice, setNotice] = useState('')
+  const { lang, setLang, t } = useLang()
+  const current = languages.find((language) => language.code === lang) || languages[0]
 
   function handleSelect(language) {
-    if (language.available) {
-      setNotice('')
-      setIsOpen(false)
-      return
-    }
-
-    setNotice(`${language.label} em breve.`)
+    setLang(language.code)
+    setIsOpen(false)
   }
 
   return (
@@ -712,32 +705,33 @@ function LanguageSelector() {
         type="button"
         aria-expanded={isOpen}
         aria-controls="shiftcore-language-menu"
+        aria-label={t('Selecionar idioma')}
         onClick={() => setIsOpen((currentState) => !currentState)}
       >
-        <span>PT-BR</span>
+        <Flag code={current.flag} />
+        <span>{current.short}</span>
         <i aria-hidden="true" />
       </button>
 
       {isOpen ? (
         <div className="language-menu technical-language-menu" id="shiftcore-language-menu" role="menu">
           <div className="language-menu-heading">
-            <span>Idioma do sistema</span>
+            <span>{t('Idioma do sistema')}</span>
             <small>Locale / 01</small>
           </div>
-          {languageOptions.map((language) => (
+          {languages.map((language) => (
             <button
-              className={language.available ? 'is-active' : ''}
+              className={language.code === lang ? 'is-active' : ''}
               type="button"
               role="menuitemradio"
-              aria-checked={language.available}
+              aria-checked={language.code === lang}
               key={language.code}
               onClick={() => handleSelect(language)}
             >
-              <span className="language-name"><i>{language.symbol}</i>{language.label}</span>
-              <small>{language.available ? 'Ativo' : 'Em breve'}</small>
+              <span className="language-name"><Flag code={language.flag} />{language.label}</span>
+              {language.code === lang ? <small>{t('Ativo')}</small> : null}
             </button>
           ))}
-          {notice ? <p className="language-notice" role="status">{notice}</p> : null}
         </div>
       ) : null}
     </div>
@@ -745,16 +739,18 @@ function LanguageSelector() {
 }
 
 function Header({ isHome = false }) {
+  const { t, tr } = useLang()
   const [isSearchOpen, setIsSearchOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   const normalizedQuery = searchQuery.trim().toLowerCase()
+  const localizedItems = tr(searchItems)
   const searchResults = normalizedQuery
-    ? searchItems.filter((item) =>
+    ? localizedItems.filter((item) =>
         `${item.title} ${item.description} ${item.type}`.toLowerCase().includes(normalizedQuery),
       )
-    : searchItems.slice(0, 4)
+    : localizedItems.slice(0, 4)
 
   function handleSearchSubmit(event) {
     event.preventDefault()
@@ -766,9 +762,9 @@ function Header({ isHome = false }) {
 
   return (
     <header className={`site-header ${isHome ? 'site-header-build' : ''}`}>
-      <div className="top-bar" aria-label="Barra institucional">
+      <div className="top-bar" aria-label={t('Barra institucional')}>
         <div className="container top-bar-content">
-          <a className="brand top-bar-brand" href="/#inicio" aria-label="Página inicial do Grupo Shiftcore">
+          <a className="brand top-bar-brand" href="/#inicio" aria-label={t('Página inicial do Grupo Shiftcore')}>
             <span>Shiftcore</span>
             {isHome ? <small>Engineering<br />Software<br />Systems</small> : null}
           </a>
@@ -776,21 +772,21 @@ function Header({ isHome = false }) {
           <nav
             id="shiftcore-main-nav"
             className={`top-bar-nav ${isMenuOpen ? 'is-open' : ''}`}
-            aria-label="Navegação institucional superior"
+            aria-label={t('Navegação institucional superior')}
             onClick={() => setIsMenuOpen(false)}
           >
-            <a href="/#inicio">Home</a>
-            <a href="/#sobre">Grupo</a>
-            <a href="/solucoes">Soluções</a>
-            <a href="/jogos">Jogos</a>
-            <a href="/contato">Contato</a>
+            <a href="/#inicio">{t('Home')}</a>
+            <a href="/#sobre">{t('Grupo')}</a>
+            <a href="/solucoes">{t('Soluções')}</a>
+            <a href="/jogos">{t('Jogos')}</a>
+            <a href="/contato">{t('Contato')}</a>
           </nav>
 
           <div className="top-bar-actions">
             <button
               className="menu-toggle"
               type="button"
-              aria-label={isMenuOpen ? 'Fechar menu' : 'Abrir menu'}
+              aria-label={isMenuOpen ? t('Fechar menu') : t('Abrir menu')}
               aria-expanded={isMenuOpen}
               aria-controls="shiftcore-main-nav"
               onClick={() => setIsMenuOpen((currentState) => !currentState)}
@@ -802,7 +798,7 @@ function Header({ isHome = false }) {
               <button
                 className="top-search"
                 type="button"
-                aria-label="Abrir busca"
+                aria-label={t('Abrir busca')}
                 aria-expanded={isSearchOpen}
                 onClick={() => setIsSearchOpen((currentState) => !currentState)}
               >
@@ -812,13 +808,13 @@ function Header({ isHome = false }) {
               {isSearchOpen ? (
                 <div className="search-panel">
                   <form className="search-form" onSubmit={handleSearchSubmit}>
-                    <label htmlFor="site-search">Buscar no site</label>
+                    <label htmlFor="site-search">{t('Buscar no site')}</label>
                     <input
                       id="site-search"
                       type="search"
                       value={searchQuery}
                       onChange={(event) => setSearchQuery(event.target.value)}
-                      placeholder="Buscar páginas, produtos ou artigos"
+                      placeholder={t('Buscar páginas, produtos ou artigos')}
                       autoComplete="off"
                       autoFocus
                     />
@@ -834,7 +830,7 @@ function Header({ isHome = false }) {
                         </a>
                       ))
                     ) : (
-                      <p>Nenhum resultado encontrado.</p>
+                      <p>{t('Nenhum resultado encontrado.')}</p>
                     )}
                   </div>
                 </div>
@@ -905,11 +901,12 @@ function SystemLabels({ variant }) {
 }
 
 function VectorCADReveal() {
+  const { t } = useLang()
   return (
     <div className="vectorcad-reveal">
-      <span>Saída do sistema</span>
+      <span>{t('Saída do sistema')}</span>
       <strong>VetorCAD</strong>
-      <small>Produto 01 / pronto</small>
+      <small>{t('Produto 01 / pronto')}</small>
     </div>
   )
 }
@@ -1014,6 +1011,7 @@ function BlueprintHeroScene() {
 }
 
 function BuildHero() {
+  const { t } = useLang()
   return (
     <section className="build-hero blueprint-hero build-scene" id="inicio" data-stage="00">
       <BlueprintHeroScene />
@@ -1021,28 +1019,28 @@ function BuildHero() {
       <div className="container blueprint-hero-interface">
         <div className="blueprint-hero-copy" data-reveal>
           <span>Grupo Shiftcore</span>
-          <h1>Engenharia que se transforma em software proprietário.</h1>
-          <p>VetorCAD e Metro Crime VI são os primeiros produtos construídos por esse sistema.</p>
+          <h1>{t('Engenharia que se transforma em software proprietário.')}</h1>
+          <p>{t('VetorCAD e Metro Crime VI são os primeiros produtos construídos por esse sistema.')}</p>
           <div className="hero-actions">
-            <a className="hero-action hero-action-primary" href="#produtos">Conhecer o portfólio</a>
-            <a className="hero-action" href="/contato">Falar com a Shiftcore</a>
+            <a className="hero-action hero-action-primary" href="#produtos">{t('Conhecer o portfólio')}</a>
+            <a className="hero-action" href="/contato">{t('Falar com a Shiftcore')}</a>
           </div>
         </div>
 
         <div className="blueprint-outputs" data-reveal>
           <a className="blueprint-output" href="#vectorcad">
-            <span>Saída do sistema</span>
+            <span>{t('Saída do sistema')}</span>
             <strong>VetorCAD</strong>
-            <small>Produto 01 / em operação</small>
+            <small>{t('Produto 01 / em operação')}</small>
           </a>
           <a className="blueprint-output blueprint-output-pink" href="#metro-crime">
-            <span>Saída do sistema</span>
+            <span>{t('Saída do sistema')}</span>
             <strong>Metro Crime VI</strong>
-            <small>Produto 02 / jogável</small>
+            <small>{t('Produto 02 / jogável')}</small>
           </a>
         </div>
 
-        <div className="blueprint-hero-status" aria-label="Status do sistema">
+        <div className="blueprint-hero-status" aria-label={t('Status do sistema')}>
           <span>System: Shiftcore</span>
           <span>Build: Active</span>
           <span>SC / 2026</span>
@@ -1053,31 +1051,31 @@ function BuildHero() {
 }
 
 function ShiftcoreManifesto() {
+  const { t } = useLang()
   return (
     <section className="build-manifesto build-scene" id="sobre" data-stage="01">
       <div className="container build-manifesto-layout">
         <div className="build-scene-index" data-reveal>
           <span>01</span>
-          <small>Dentro da Shiftcore</small>
+          <small>{t('Dentro da Shiftcore')}</small>
         </div>
 
         <div className="build-manifesto-copy" data-reveal>
-          <p className="build-overline">Não entregamos discurso sobre tecnologia.</p>
-          <h2>Transformamos conhecimento técnico em ferramentas que entram em operação.</h2>
+          <p className="build-overline">{t('Não entregamos discurso sobre tecnologia.')}</p>
+          <h2>{t('Transformamos conhecimento técnico em ferramentas que entram em operação.')}</h2>
         </div>
 
-        <div className="manifesto-system" data-reveal aria-label="Filosofia de construção da Shiftcore">
+        <div className="manifesto-system" data-reveal aria-label={t('Filosofia de construção da Shiftcore')}>
           {manifestoPhases.map((phase, index) => (
             <div className="manifesto-phase" key={phase}>
               <span>{String(index + 1).padStart(2, '0')}</span>
-              <strong>{phase}</strong>
+              <strong>{t(phase)}</strong>
             </div>
           ))}
         </div>
 
         <p className="build-manifesto-note" data-reveal>
-          A Shiftcore existe para projetar software próprio com precisão de engenharia,
-          visão de produto e capacidade de evolução contínua.
+          {t('A Shiftcore existe para projetar software próprio com precisão de engenharia, visão de produto e capacidade de evolução contínua.')}
         </p>
       </div>
     </section>
@@ -1085,6 +1083,7 @@ function ShiftcoreManifesto() {
 }
 
 function EngineeringTimeline() {
+  const { t, tr } = useLang()
   return (
     <section className="engineering-timeline build-scene" id="construimos" data-stage="02">
       <div className="container">
@@ -1093,12 +1092,12 @@ function EngineeringTimeline() {
             <span>02</span>
             <small>Build System</small>
           </div>
-          <h2>Um produto não começa na interface.</h2>
-          <p>Ele começa na leitura correta do problema e avança por um sistema disciplinado.</p>
+          <h2>{t('Um produto não começa na interface.')}</h2>
+          <p>{t('Ele começa na leitura correta do problema e avança por um sistema disciplinado.')}</p>
         </div>
 
         <ol className="engineering-sequence">
-          {buildStages.map((stage, index) => (
+          {tr(buildStages).map((stage, index) => (
             <li key={stage.id} data-reveal style={{ '--sequence-index': index }}>
               <div className="sequence-marker">
                 <span>{stage.id}</span>
@@ -1114,12 +1113,12 @@ function EngineeringTimeline() {
         <div className="timeline-geometry" data-reveal>
           <TechnicalCanvas variant="process" />
           <div className="timeline-readout">
-            <span>Entrada</span>
-            <strong>Problema técnico</strong>
+            <span>{t('Entrada')}</span>
+            <strong>{t('Problema técnico')}</strong>
           </div>
           <div className="timeline-readout timeline-readout-output">
-            <span>Saída</span>
-            <strong>Produto em operação</strong>
+            <span>{t('Saída')}</span>
+            <strong>{t('Produto em operação')}</strong>
           </div>
         </div>
       </div>
@@ -1128,18 +1127,18 @@ function EngineeringTimeline() {
 }
 
 function VetorCADShowcase() {
+  const { t } = useLang()
   return (
     <section className="vector-build-showcase build-scene" id="vectorcad" data-stage="04">
       <div className="container">
         <div className="vector-build-intro" data-reveal>
           <div className="build-scene-index">
             <span>04</span>
-            <small>Engenharia materializada</small>
+            <small>{t('Engenharia materializada')}</small>
           </div>
-          <h2>Este é o resultado da nossa engenharia.</h2>
+          <h2>{t('Este é o resultado da nossa engenharia.')}</h2>
           <p>
-            O VetorCAD transforma imagens e referências técnicas em vetores CAD,
-            arquivos DXF, SVG e modelos 3D dentro de um fluxo profissional.
+            {t('O VetorCAD transforma imagens e referências técnicas em vetores CAD, arquivos DXF, SVG e modelos 3D dentro de um fluxo profissional.')}
           </p>
         </div>
 
@@ -1149,11 +1148,11 @@ function VetorCADShowcase() {
               <span className="stage-state" />
               <strong>VetorCAD</strong>
             </div>
-            <span>Produto Shiftcore / Em operação</span>
+            <span>{t('Produto Shiftcore / Em operação')}</span>
           </div>
 
           <div className="vector-stage-screen">
-            <img src={vectorCadProduct} alt="Demonstração real do VetorCAD em um fluxo técnico de vetorização CAD" />
+            <img src={vectorCadProduct} alt={t('Demonstração real do VetorCAD em um fluxo técnico de vetorização CAD')} />
             <span className="vector-crosshair crosshair-a" aria-hidden="true" />
             <span className="vector-crosshair crosshair-b" aria-hidden="true" />
             <span className="vector-dimension dimension-x">1280 / viewport</span>
@@ -1161,20 +1160,20 @@ function VetorCADShowcase() {
           </div>
 
           <div className="vector-stage-readout">
-            <span>Imagem → geometria</span>
-            <span>Vetor → DXF / SVG</span>
-            <span>Geometria → modelo 3D</span>
+            <span>{t('Imagem → geometria')}</span>
+            <span>{t('Vetor → DXF / SVG')}</span>
+            <span>{t('Geometria → modelo 3D')}</span>
           </div>
         </div>
 
         <div className="vector-build-footer" data-reveal>
           <div>
-            <span>Primeiro produto proprietário</span>
+            <span>{t('Primeiro produto proprietário')}</span>
             <strong>VetorCAD</strong>
           </div>
           <ul className="vector-capability-list">
             {vectorCadFeatures.map((feature) => (
-              <li key={feature}>{feature}</li>
+              <li key={feature}>{t(feature)}</li>
             ))}
           </ul>
           <a
@@ -1183,7 +1182,7 @@ function VetorCADShowcase() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Abrir VetorCAD <span aria-hidden="true">↗</span>
+            {t('Abrir VetorCAD')} <span aria-hidden="true">↗</span>
           </a>
         </div>
       </div>
@@ -1192,6 +1191,7 @@ function VetorCADShowcase() {
 }
 
 function ProductCard({ product, index = 0 }) {
+  const { t } = useLang()
   return (
     <article
       className={`product-card product-card-${product.accent}`}
@@ -1233,9 +1233,9 @@ function ProductCard({ product, index = 0 }) {
               {product.cta} <span aria-hidden="true">↗</span>
             </a>
           ) : (
-            <span className="product-cta product-cta-disabled">{product.noLinkLabel || 'Em breve'}</span>
+            <span className="product-cta product-cta-disabled">{product.noLinkLabel || t('Em breve')}</span>
           )}
-          {product.anchor ? <a className="product-more" href={product.anchor}>Ver detalhes</a> : null}
+          {product.anchor ? <a className="product-more" href={product.anchor}>{t('Ver detalhes')}</a> : null}
         </div>
       </div>
     </article>
@@ -1243,23 +1243,24 @@ function ProductCard({ product, index = 0 }) {
 }
 
 function ProductAbout({ product }) {
+  const { t } = useLang()
   if (!product.about) {
     return null
   }
 
   return (
-    <aside className={`product-about product-card-${product.accent}`} aria-label={`Sobre ${product.name}`} data-reveal>
-      <span className="product-about-label">Sobre o projeto</span>
-      <h3>O que é o {product.name}</h3>
+    <aside className={`product-about product-card-${product.accent}`} aria-label={`${t('Sobre')} ${product.name}`} data-reveal>
+      <span className="product-about-label">{t('Sobre o projeto')}</span>
+      <h3>{t('O que é o')} {product.name}</h3>
       <p className="product-about-lead">{product.about.lead}</p>
 
       <div className="product-about-block">
-        <span>Para quem é</span>
+        <span>{t('Para quem é')}</span>
         <p>{product.about.audience}</p>
       </div>
 
       <div className="product-about-block">
-        <span>O que ele faz</span>
+        <span>{t('O que ele faz')}</span>
         <ul>
           {product.about.points.map((point) => (
             <li key={point}>{point}</li>
@@ -1290,7 +1291,9 @@ const catalogPages = {
   },
 }
 
-function CatalogPage({ page }) {
+function CatalogPage({ page: rawPage }) {
+  const { t, tr } = useLang()
+  const page = tr(rawPage)
   return (
     <section className="catalog-page">
       <div className="technical-grid" aria-hidden="true" />
@@ -1303,7 +1306,7 @@ function CatalogPage({ page }) {
 
         {page.groups ? (
           <>
-            <nav className="catalog-tabs" aria-label="Áreas">
+            <nav className="catalog-tabs" aria-label={t('Áreas')}>
               {page.groups.map((group) => (
                 <a href={`#${group.id}`} key={group.id}>{group.label}</a>
               ))}
@@ -1341,7 +1344,7 @@ function CatalogPage({ page }) {
         )}
 
         <div className="catalog-footer" data-reveal>
-          <a className="build-link" href="/contato">Falar com a Shiftcore <span aria-hidden="true">→</span></a>
+          <a className="build-link" href="/contato">{t('Falar com a Shiftcore')} <span aria-hidden="true">→</span></a>
           <a className="product-more" href={page.other.href}>{page.other.label}</a>
         </div>
       </div>
@@ -1350,25 +1353,29 @@ function CatalogPage({ page }) {
 }
 
 function ProductsOverview() {
+  const { t, tr } = useLang()
+  const solutionsT = tr(solutions)
+  const gamesT = tr(games)
+  const groupsT = tr(solutionGroups)
   const groups = [
     {
       key: 'solucoes',
-      label: 'Soluções',
-      title: 'Para trabalhar melhor',
-      text: 'Engenharia, gestão, finanças e análise esportiva em software próprio.',
-      items: solutions,
+      label: t('Soluções'),
+      title: t('Para trabalhar melhor'),
+      text: t('Engenharia, gestão, finanças e análise esportiva em software próprio.'),
+      items: solutionsT,
       href: '/solucoes',
-      cta: 'Ver todas as soluções',
+      cta: t('Ver todas as soluções'),
       accent: 'blue',
     },
     {
       key: 'jogos',
-      label: 'Jogos',
-      title: 'Para jogar',
-      text: 'Jogos autorais que rodam no navegador e no celular.',
-      items: games,
+      label: t('Jogos'),
+      title: t('Para jogar'),
+      text: t('Jogos autorais que rodam no navegador e no celular.'),
+      items: gamesT,
       href: '/jogos',
-      cta: 'Ver todos os jogos',
+      cta: t('Ver todos os jogos'),
       accent: 'pink',
     },
   ]
@@ -1379,12 +1386,11 @@ function ProductsOverview() {
         <div className="build-section-heading" data-reveal>
           <div className="build-scene-index">
             <span>03</span>
-            <small>Portfólio</small>
+            <small>{t('Portfólio')}</small>
           </div>
-          <h2>Soluções e jogos com o mesmo padrão de engenharia.</h2>
+          <h2>{t('Soluções e jogos com o mesmo padrão de engenharia.')}</h2>
           <p>
-            A Shiftcore cria software próprio, de ferramentas profissionais a experiências de
-            entretenimento, com a mesma disciplina de produto.
+            {t('A Shiftcore cria software próprio, de ferramentas profissionais a experiências de entretenimento, com a mesma disciplina de produto.')}
           </p>
         </div>
 
@@ -1404,7 +1410,7 @@ function ProductsOverview() {
                   <li key={item.id}>
                     <a href={`${group.href}#${item.id}`}>
                       <strong>{item.name}</strong>
-                      <small>{solutionGroups.find((g) => g.ids.includes(item.id))?.label || item.category}</small>
+                      <small>{groupsT.find((g) => g.ids.includes(item.id))?.label || item.category}</small>
                       <span className={`category-state ${item.href || item.noLinkLabel ? '' : 'is-soon'}`}>{item.status}</span>
                     </a>
                   </li>
@@ -1422,7 +1428,9 @@ function ProductsOverview() {
 }
 
 function MetroCrimeShowcase() {
-  const product = products[1]
+  const { t, tr } = useLang()
+  const product = tr(products[1])
+  const highlights = tr(metroCrimeHighlights)
 
   return (
     <section className="metro-showcase build-scene" id="metro-crime" data-stage="05">
@@ -1430,12 +1438,11 @@ function MetroCrimeShowcase() {
         <div className="vector-build-intro" data-reveal>
           <div className="build-scene-index">
             <span>05</span>
-            <small>Entretenimento</small>
+            <small>{t('Entretenimento')}</small>
           </div>
-          <h2>Uma cidade inteira, construída com a mesma engenharia.</h2>
+          <h2>{t('Uma cidade inteira, construída com a mesma engenharia.')}</h2>
           <p>
-            Metro Crime VI é um jogo de ação em mundo aberto 2.5D que roda direto no navegador,
-            sem instalação, e também pode ser instalado como app no celular ou no PC.
+            {t('Metro Crime VI é um jogo de ação em mundo aberto 2.5D que roda direto no navegador, sem instalação, e também pode ser instalado como app no celular ou no PC.')}
           </p>
         </div>
 
@@ -1445,7 +1452,7 @@ function MetroCrimeShowcase() {
               <img className="metro-icon" src={metroCrimeIcon} alt="" width="28" height="28" loading="lazy" />
               <strong>Metro Crime VI</strong>
             </div>
-            <span>Produto Shiftcore / Edição Definitiva</span>
+            <span>{t('Produto Shiftcore / Edição Definitiva')}</span>
           </div>
           <div className="metro-stage-screen">
             <img src={product.image} alt={product.imageAlt} loading="lazy" decoding="async" />
@@ -1453,7 +1460,7 @@ function MetroCrimeShowcase() {
         </div>
 
         <ul className="metro-highlights" data-reveal>
-          {metroCrimeHighlights.map((item) => (
+          {highlights.map((item) => (
             <li key={item.title}>
               <strong>{item.title}</strong>
               <p>{item.text}</p>
@@ -1463,14 +1470,14 @@ function MetroCrimeShowcase() {
 
         <div className="vector-build-footer metro-footer" data-reveal>
           <div>
-            <span>Segundo produto proprietário</span>
+            <span>{t('Segundo produto proprietário')}</span>
             <strong>Metro Crime VI</strong>
           </div>
           <p className="metro-install-note">
-            Abra o link no Chrome ou Edge e toque em <b>Baixar o app</b>. No iPhone, use Compartilhar → Adicionar à Tela de Início.
+            {t('Abra o link no Chrome ou Edge e toque em')} <b>{t('Baixar o app')}</b>. {t('No iPhone, use Compartilhar → Adicionar à Tela de Início.')}
           </p>
           <a className="build-link build-link-external" href={product.href} target="_blank" rel="noopener noreferrer">
-            Jogar agora <span aria-hidden="true">↗</span>
+            {t('Jogar agora')} <span aria-hidden="true">↗</span>
           </a>
         </div>
       </div>
@@ -1479,44 +1486,44 @@ function MetroCrimeShowcase() {
 }
 
 function FutureArchitecture() {
+  const { t } = useLang()
   return (
     <section className="build-future build-scene" id="futuro" data-stage="06">
       <div className="container build-future-layout">
         <div className="build-section-heading" data-reveal>
           <div className="build-scene-index">
             <span>06</span>
-            <small>Arquitetura futura</small>
+            <small>{t('Arquitetura futura')}</small>
           </div>
-          <h2>Um núcleo criado para continuar construindo.</h2>
+          <h2>{t('Um núcleo criado para continuar construindo.')}</h2>
           <p>
-            VetorCAD e Metro Crime VI inauguram uma arquitetura de produto preparada
-            para receber novas tecnologias quando elas estiverem prontas.
+            {t('VetorCAD e Metro Crime VI inauguram uma arquitetura de produto preparada para receber novas tecnologias quando elas estiverem prontas.')}
           </p>
         </div>
 
-        <div className="future-system-map" data-reveal aria-label="Arquitetura de produtos do Grupo Shiftcore">
+        <div className="future-system-map" data-reveal aria-label={t('Arquitetura de produtos do Grupo Shiftcore')}>
           <div className="future-system-node future-system-core">
             <span>Core</span>
             <strong>Grupo Shiftcore</strong>
-            <small>Engenharia / arquitetura / evolução</small>
+            <small>{t('Engenharia / arquitetura / evolução')}</small>
           </div>
           <div className="future-system-path" aria-hidden="true"><i /><i /><i /></div>
           <div className="future-system-node future-system-product">
-            <span>Produto 01</span>
+            <span>{t('Produto 01')}</span>
             <strong>VetorCAD</strong>
-            <small>Ativo / em operação</small>
+            <small>{t('Ativo / em operação')}</small>
           </div>
           <div className="future-system-path" aria-hidden="true"><i /><i /><i /></div>
           <div className="future-system-node future-system-product future-system-product-pink">
-            <span>Produto 02</span>
+            <span>{t('Produto 02')}</span>
             <strong>Metro Crime VI</strong>
-            <small>Ativo / jogável</small>
+            <small>{t('Ativo / jogável')}</small>
           </div>
           <div className="future-system-path future-system-path-open" aria-hidden="true"><i /><i /><i /></div>
           <div className="future-system-node future-system-open">
-            <span>Extensão</span>
-            <strong>Próximas tecnologias</strong>
-            <small>Arquitetura disponível</small>
+            <span>{t('Extensão')}</span>
+            <strong>{t('Próximas tecnologias')}</strong>
+            <small>{t('Arquitetura disponível')}</small>
           </div>
         </div>
       </div>
@@ -1525,6 +1532,7 @@ function FutureArchitecture() {
 }
 
 function ContactSection() {
+  const { t } = useLang()
   return (
     <section className="build-contact build-scene" data-stage="05">
       <div className="container build-contact-layout" data-reveal>
@@ -1532,11 +1540,11 @@ function ContactSection() {
           <span />
           <i />
         </div>
-        <span className="build-overline">Fim da linha / início da conversa</span>
-        <h2>Projetos sérios começam com uma conversa clara.</h2>
-        <p>Parcerias, tecnologia proprietária e oportunidades para construir produtos digitais.</p>
+        <span className="build-overline">{t('Fim da linha / início da conversa')}</span>
+        <h2>{t('Projetos sérios começam com uma conversa clara.')}</h2>
+        <p>{t('Parcerias, tecnologia proprietária e oportunidades para construir produtos digitais.')}</p>
         <a className="build-link" href="/contato">
-          Falar com a Shiftcore <span aria-hidden="true">→</span>
+          {t('Falar com a Shiftcore')} <span aria-hidden="true">→</span>
         </a>
       </div>
     </section>
@@ -1575,12 +1583,14 @@ function LegalSection({ section }) {
 }
 
 function LegalPage({ page }) {
+  const { lang, t } = useLang()
   return (
     <section className="legal-page">
       <div className="technical-grid" aria-hidden="true" />
 
       <div className="container legal-layout">
         <div className="legal-hero" data-reveal>
+          {lang !== 'pt' ? <p className="legal-language-notice" role="note">{t('Os documentos legais estão disponíveis somente em português. Em caso de divergência, prevalece a versão em português.')}</p> : null}
           <span className="eyebrow">{page.eyebrow}</span>
           <h1>{page.title}</h1>
           <p>{page.description}</p>
@@ -1598,6 +1608,7 @@ function LegalPage({ page }) {
 }
 
 function ContactPage() {
+  const { t, tr } = useLang()
   const [formData, setFormData] = useState(initialContactForm)
   const [status, setStatus] = useState({ type: 'idle', message: '' })
 
@@ -1611,7 +1622,7 @@ function ContactPage() {
 
   async function handleSubmit(event) {
     event.preventDefault()
-    setStatus({ type: 'loading', message: 'Enviando sua mensagem...' })
+    setStatus({ type: 'loading', message: t('Enviando sua mensagem...') })
 
     try {
       const response = await fetch('/api/contact', {
@@ -1631,12 +1642,12 @@ function ContactPage() {
       setFormData(initialContactForm)
       setStatus({
         type: 'success',
-        message: 'Mensagem enviada com sucesso. O Grupo Shiftcore retornará em breve.',
+        message: t('Mensagem enviada com sucesso. O Grupo Shiftcore retornará em breve.'),
       })
     } catch (error) {
       setStatus({
         type: 'error',
-        message: error.message,
+        message: t(error.message),
       })
     }
   }
@@ -1647,15 +1658,14 @@ function ContactPage() {
 
       <div className="container contact-layout">
         <div className="contact-copy" data-reveal>
-          <span className="eyebrow">Contato</span>
-          <h1>Vamos construir algo juntos?</h1>
+          <span className="eyebrow">{t('Contato')}</span>
+          <h1>{t('Vamos construir algo juntos?')}</h1>
           <p>
-            Entre em contato com o Grupo Shiftcore para falar sobre tecnologia,
-            parcerias, produtos digitais e novas oportunidades.
+            {t('Entre em contato com o Grupo Shiftcore para falar sobre tecnologia, parcerias, produtos digitais e novas oportunidades.')}
           </p>
 
           <div className="contact-cards">
-            {contactCards.map((card) => (
+            {tr(contactCards).map((card) => (
               <article className="contact-info-card" key={card.title} data-reveal>
                 <span>{card.title}</span>
                 {card.href ? (
@@ -1676,12 +1686,12 @@ function ContactPage() {
 
         <form className="contact-form-card" onSubmit={handleSubmit} data-reveal>
           <div className="form-heading">
-            <span className="eyebrow">Mensagem</span>
-            <h2>Envie uma mensagem</h2>
+            <span className="eyebrow">{t('Mensagem')}</span>
+            <h2>{t('Envie uma mensagem')}</h2>
           </div>
 
           <label>
-            <span>Nome</span>
+            <span>{t('Nome')}</span>
             <input
               name="name"
               type="text"
@@ -1693,7 +1703,7 @@ function ContactPage() {
           </label>
 
           <label>
-            <span>Email</span>
+            <span>{t('Email')}</span>
             <input
               name="email"
               type="email"
@@ -1705,7 +1715,7 @@ function ContactPage() {
           </label>
 
           <label>
-            <span>Empresa</span>
+            <span>{t('Empresa')}</span>
             <input
               name="company"
               type="text"
@@ -1716,18 +1726,18 @@ function ContactPage() {
           </label>
 
           <label>
-            <span>Assunto</span>
+            <span>{t('Assunto')}</span>
             <select name="subject" value={formData.subject} onChange={updateField} required>
               {subjectOptions.map((subject) => (
                 <option value={subject} key={subject}>
-                  {subject}
+                  {t(subject)}
                 </option>
               ))}
             </select>
           </label>
 
           <label>
-            <span>Mensagem</span>
+            <span>{t('Mensagem')}</span>
             <textarea
               name="message"
               value={formData.message}
@@ -1738,12 +1748,12 @@ function ContactPage() {
           </label>
 
           <button className="button button-primary" type="submit" disabled={status.type === 'loading'}>
-            {status.type === 'loading' ? 'Enviando...' : 'Enviar mensagem'}
+            {status.type === 'loading' ? t('Enviando...') : t('Enviar mensagem')}
           </button>
 
           <p className="privacy-notice">
-            Ao enviar este formulário, você concorda com o tratamento dos seus dados conforme nossa{' '}
-            <a href="/politica-de-privacidade">Política de Privacidade</a>.
+            {t('Ao enviar este formulário, você concorda com o tratamento dos seus dados conforme nossa')}{' '}
+            <a href="/politica-de-privacidade">{t('Política de Privacidade')}</a>.
           </p>
 
           {status.message ? (
@@ -1758,43 +1768,44 @@ function ContactPage() {
 }
 
 function Footer() {
+  const { t } = useLang()
   return (
     <footer className="site-footer" data-reveal>
       <div className="container footer-layout">
         <div className="footer-brand">
           <strong>Grupo Shiftcore</strong>
           <span className="footer-divider" aria-hidden="true" />
-          <p>Softwares próprios para engenharia, automação, entretenimento e produtos digitais.</p>
+          <p>{t('Softwares próprios para engenharia, automação, entretenimento e produtos digitais.')}</p>
         </div>
 
         <div className="footer-columns">
-          <nav className="footer-column" aria-label="Links institucionais">
-            <span>Institucional</span>
+          <nav className="footer-column" aria-label={t('Links institucionais')}>
+            <span>{t('Institucional')}</span>
             <a href="/blog">Blog</a>
-            <a href="/#sobre">Sobre</a>
-            <a href="/contato">Contato</a>
+            <a href="/#sobre">{t('Sobre')}</a>
+            <a href="/contato">{t('Contato')}</a>
           </nav>
 
-          <nav className="footer-column" aria-label="Portfólio">
-            <span>Portfólio</span>
-            <a href="/solucoes">Soluções</a>
-            <a href="/jogos">Jogos</a>
+          <nav className="footer-column" aria-label={t('Portfólio')}>
+            <span>{t('Portfólio')}</span>
+            <a href="/solucoes">{t('Soluções')}</a>
+            <a href="/jogos">{t('Jogos')}</a>
             <a href="https://vetorcad.com.br" target="_blank" rel="noopener noreferrer">VetorCAD</a>
             <a href="https://fer23d.github.io/metro-crime-vi/" target="_blank" rel="noopener noreferrer">Metro Crime VI</a>
           </nav>
 
-          <nav className="footer-column" aria-label="Links legais">
-            <span>Legal</span>
-            <a href="/termos-de-uso">Termos de Uso</a>
-            <a href="/politica-de-privacidade">Política de Privacidade</a>
-            <a href="/politica-de-cookies">Política de Cookies</a>
-            <a href="/contato">Contato</a>
+          <nav className="footer-column" aria-label={t('Links legais')}>
+            <span>{t('Legal')}</span>
+            <a href="/termos-de-uso">{t('Termos de Uso')}</a>
+            <a href="/politica-de-privacidade">{t('Política de Privacidade')}</a>
+            <a href="/politica-de-cookies">{t('Política de Cookies')}</a>
+            <a href="/contato">{t('Contato')}</a>
             <a href="/ads.txt">ads.txt</a>
           </nav>
         </div>
 
         <small className="footer-copy">
-          © {new Date().getFullYear()} Grupo Shiftcore. Todos os direitos reservados.
+          © {new Date().getFullYear()} Grupo Shiftcore. {t('Todos os direitos reservados.')}
         </small>
         <small className="footer-signature">Designed, engineered and evolved by Shiftcore.</small>
       </div>
@@ -1802,7 +1813,7 @@ function Footer() {
   )
 }
 
-export default function App() {
+function AppContent() {
   useScrollReveal()
   usePageMotion()
 
@@ -1837,5 +1848,13 @@ export default function App() {
       </main>
       <Footer />
     </div>
+  )
+}
+
+export default function App() {
+  return (
+    <LanguageProvider>
+      <AppContent />
+    </LanguageProvider>
   )
 }
