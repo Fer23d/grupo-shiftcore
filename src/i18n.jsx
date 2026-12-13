@@ -1,8 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { dictionary as baseDictionary, languages } from './translations.js'
 import { legalDictionary } from './legalDictionary.js'
+import { nerdDictionary } from './nerd.js'
 
-const dictionary = { ...baseDictionary, ...legalDictionary }
+const dictionary = { ...baseDictionary, ...legalDictionary, ...nerdDictionary }
 
 const STORAGE_KEY = 'shiftcore-lang'
 

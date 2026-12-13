@@ -15,6 +15,7 @@ import './products.css'
 import Flag from './Flag.jsx'
 import { LanguageProvider, splitPath, useLang } from './i18n.jsx'
 import { posts } from './blog.js'
+import { nerdFacts } from './nerd.js'
 import { applySeo, findPost } from './seo.js'
 import { languages } from './translations.js'
 
@@ -1301,6 +1302,7 @@ function ProductCard({ product, index = 0 }) {
 
 function ProductAbout({ product }) {
   const { t } = useLang()
+  const nerd = nerdFacts[product.name]
   if (!product.about) {
     return null
   }
@@ -1324,6 +1326,18 @@ function ProductAbout({ product }) {
           ))}
         </ul>
       </div>
+
+      {nerd ? (
+        <div className="product-about-block product-nerd">
+          <span>{t('Curiosidade nerd')}</span>
+          <ul className="product-stack" aria-label={t('Feito com')}>
+            {nerd.languages.map((language) => (
+              <li key={language}>{language}</li>
+            ))}
+          </ul>
+          <p>{t(nerd.fact)}</p>
+        </div>
+      ) : null}
     </aside>
   )
 }
