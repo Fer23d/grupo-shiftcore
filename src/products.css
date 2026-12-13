@@ -1267,3 +1267,32 @@
   color: #fff;
   border-color: var(--accent-blue);
 }
+
+/* ---------- Rodapé: três colunas lado a lado ---------- */
+.footer-columns {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  width: min(900px, 100%);
+}
+
+.footer-column {
+  align-content: start;
+  padding: 0 clamp(16px, 3vw, 40px);
+}
+
+@media (max-width: 640px) {
+  .footer-columns {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .footer-column {
+    padding: 0;
+  }
+
+  .footer-column + .footer-column {
+    padding-top: 30px;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+}
