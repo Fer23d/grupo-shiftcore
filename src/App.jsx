@@ -1639,15 +1639,15 @@ function LegalSection({ section }) {
   )
 }
 
-function LegalPage({ page }) {
-  const { lang, t } = useLang()
+function LegalPage({ page: rawPage }) {
+  const { tr } = useLang()
+  const page = tr(rawPage)
   return (
     <section className="legal-page">
       <div className="technical-grid" aria-hidden="true" />
 
       <div className="container legal-layout">
         <div className="legal-hero" data-reveal>
-          {lang !== 'pt' ? <p className="legal-language-notice" role="note">{t('Os documentos legais estão disponíveis somente em português. Em caso de divergência, prevalece a versão em português.')}</p> : null}
           <span className="eyebrow">{page.eyebrow}</span>
           <h1>{page.title}</h1>
           <p>{page.description}</p>
@@ -1973,7 +1973,7 @@ function AppContent() {
   useScrollReveal()
   usePageMotion()
 
-  const { lang } = useLang()
+  const { lang, tr } = useLang()
   const currentPath = splitPath().path
   const legalPage = legalPages[currentPath]
   const isContactPage = currentPath === '/contato'
@@ -1983,8 +1983,8 @@ function AppContent() {
   const isHomePage = !isContactPage && !legalPage && !catalogPage && !isBlogPage
 
   useEffect(() => {
-    applySeo({ lang, path: currentPath, legalTitle: legalPage?.title })
-  }, [lang, currentPath, legalPage])
+    applySeo({ lang, path: currentPath, legalTitle: legalPage ? tr(legalPage.title) : undefined })
+  }, [lang, currentPath, legalPage, tr])
 
   return (
     <div id="shiftcore-product-focused">

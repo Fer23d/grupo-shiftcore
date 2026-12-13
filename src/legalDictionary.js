@@ -1,0 +1,340 @@
+// Tradução (EN/ES) dos documentos legais. A chave é o texto original em português.
+// Formato de cada linha: [português, inglês, espanhol].
+// Os textos em português continuam sendo a versão de referência jurídica.
+const rows = [
+  // ---------- Cabeçalhos ----------
+  ['Documento legal', 'Legal document', 'Documento legal'],
+  ['Privacidade e dados', 'Privacy and data', 'Privacidad y datos'],
+  ['Privacidade e transparência', 'Privacy and transparency', 'Privacidad y transparencia'],
+  ['Termos de Uso', 'Terms of Use', 'Términos de Uso'],
+  ['Política de Privacidade', 'Privacy Policy', 'Política de Privacidad'],
+  ['Política de Cookies', 'Cookie Policy', 'Política de Cookies'],
+  ['Última atualização: agosto de 2026', 'Last updated: August 2026', 'Última actualización: agosto de 2026'],
+
+  // ---------- Termos de Uso ----------
+  [
+    'Estes termos regulam o acesso e a utilização dos produtos digitais desenvolvidos pelo Grupo Shiftcore, incluindo o VetorCAD.',
+    'These terms govern access to and use of the digital products developed by Grupo Shiftcore, including VetorCAD.',
+    'Estos términos regulan el acceso y el uso de los productos digitales desarrollados por Grupo Shiftcore, incluido VetorCAD.',
+  ],
+  ['1. Sobre o Grupo Shiftcore', '1. About Grupo Shiftcore', '1. Sobre Grupo Shiftcore'],
+  [
+    'O Grupo Shiftcore desenvolve softwares próprios e soluções digitais com foco em engenharia, automação, inteligência artificial e criação de produtos tecnológicos.',
+    'Grupo Shiftcore develops its own software and digital solutions focused on engineering, automation, artificial intelligence and the creation of technology products.',
+    'Grupo Shiftcore desarrolla software propio y soluciones digitales enfocados en ingeniería, automatización, inteligencia artificial y creación de productos tecnológicos.',
+  ],
+  [
+    'A empresa atua na construção de ferramentas digitais destinadas a resolver problemas reais por meio de interfaces técnicas, processamento de dados e fluxos profissionais.',
+    'The company builds digital tools designed to solve real problems through technical interfaces, data processing and professional workflows.',
+    'La empresa construye herramientas digitales destinadas a resolver problemas reales mediante interfaces técnicas, procesamiento de datos y flujos profesionales.',
+  ],
+  ['2. Sobre o VetorCAD', '2. About VetorCAD', '2. Sobre VetorCAD'],
+  [
+    'O VetorCAD, disponível em vetorcad.com.br, é uma plataforma digital criada para apoiar fluxos técnicos de conversão, vetorização e geração de arquivos utilizados em ambientes CAD.',
+    'VetorCAD, available at vetorcad.com.br, is a digital platform created to support technical workflows for converting, vectorizing and generating files used in CAD environments.',
+    'VetorCAD, disponible en vetorcad.com.br, es una plataforma digital creada para apoyar flujos técnicos de conversión, vectorización y generación de archivos utilizados en entornos CAD.',
+  ],
+  ['conversão de imagens;', 'image conversion;', 'conversión de imágenes;'],
+  ['vetorização inteligente;', 'intelligent vectorization;', 'vectorización inteligente;'],
+  ['geração e exportação de arquivos CAD;', 'generation and export of CAD files;', 'generación y exportación de archivos CAD;'],
+  ['exportação em SVG e DXF;', 'export to SVG and DXF;', 'exportación a SVG y DXF;'],
+  ['criação de modelos 3D;', 'creation of 3D models;', 'creación de modelos 3D;'],
+  ['ferramentas inteligentes de processamento visual.', 'intelligent visual processing tools.', 'herramientas inteligentes de procesamiento visual.'],
+  ['3. Aceitação dos termos', '3. Acceptance of the terms', '3. Aceptación de los términos'],
+  [
+    'Ao acessar ou utilizar os serviços, sites, plataformas e produtos digitais do Grupo Shiftcore, o usuário declara que leu, compreendeu e concorda com estes Termos de Uso.',
+    'By accessing or using the services, websites, platforms and digital products of Grupo Shiftcore, the user declares that they have read, understood and agree to these Terms of Use.',
+    'Al acceder o utilizar los servicios, sitios, plataformas y productos digitales de Grupo Shiftcore, el usuario declara que ha leído, comprendido y aceptado estos Términos de Uso.',
+  ],
+  [
+    'Caso não concorde com qualquer condição apresentada, o usuário deve interromper o uso dos serviços.',
+    'If the user does not agree with any of the conditions presented, they must stop using the services.',
+    'Si el usuario no está de acuerdo con alguna de las condiciones presentadas, debe dejar de usar los servicios.',
+  ],
+  ['4. Responsabilidades do usuário', '4. User responsibilities', '4. Responsabilidades del usuario'],
+  [
+    'O usuário é responsável por utilizar as plataformas de forma correta, ética e compatível com a legislação aplicável.',
+    'The user is responsible for using the platforms correctly, ethically and in accordance with applicable law.',
+    'El usuario es responsable de utilizar las plataformas de forma correcta, ética y conforme a la legislación aplicable.',
+  ],
+  [
+    'Também é de responsabilidade do usuário garantir que possui autorização para enviar, processar ou converter arquivos utilizados nos serviços.',
+    'It is also the user’s responsibility to ensure they are authorized to upload, process or convert the files used in the services.',
+    'También es responsabilidad del usuario garantizar que tiene autorización para enviar, procesar o convertir los archivos utilizados en los servicios.',
+  ],
+  [
+    'não utilizar os produtos para atividades ilegais, abusivas ou fraudulentas;',
+    'not to use the products for illegal, abusive or fraudulent activities;',
+    'no utilizar los productos para actividades ilegales, abusivas o fraudulentas;',
+  ],
+  [
+    'não tentar interferir na segurança, infraestrutura ou funcionamento das plataformas;',
+    'not to attempt to interfere with the security, infrastructure or operation of the platforms;',
+    'no intentar interferir en la seguridad, la infraestructura o el funcionamiento de las plataformas;',
+  ],
+  [
+    'manter a confidencialidade de seus dados de acesso, quando houver conta de usuário;',
+    'to keep their access credentials confidential, where a user account exists;',
+    'mantener la confidencialidad de sus datos de acceso, cuando exista una cuenta de usuario;',
+  ],
+  [
+    'assumir responsabilidade pelos arquivos, imagens, projetos e conteúdos enviados.',
+    'to take responsibility for the files, images, projects and content uploaded.',
+    'asumir la responsabilidad por los archivos, imágenes, proyectos y contenidos enviados.',
+  ],
+  ['5. Propriedade intelectual', '5. Intellectual property', '5. Propiedad intelectual'],
+  [
+    'A marca Grupo Shiftcore, a marca VetorCAD, os softwares, códigos, interfaces, elementos visuais, textos, fluxos de produto, tecnologias e demais ativos digitais pertencem ao Grupo Shiftcore ou a seus licenciadores.',
+    'The Grupo Shiftcore brand, the VetorCAD brand, the software, code, interfaces, visual elements, texts, product flows, technologies and other digital assets belong to Grupo Shiftcore or its licensors.',
+    'La marca Grupo Shiftcore, la marca VetorCAD, el software, el código, las interfaces, los elementos visuales, los textos, los flujos de producto, las tecnologías y demás activos digitales pertenecen a Grupo Shiftcore o a sus licenciantes.',
+  ],
+  [
+    'Nenhum conteúdo das plataformas pode ser copiado, reproduzido, distribuído, modificado ou explorado comercialmente sem autorização prévia e expressa.',
+    'No content of the platforms may be copied, reproduced, distributed, modified or commercially exploited without prior express authorization.',
+    'Ningún contenido de las plataformas puede ser copiado, reproducido, distribuido, modificado ni explotado comercialmente sin autorización previa y expresa.',
+  ],
+  ['6. Disponibilidade do serviço', '6. Service availability', '6. Disponibilidad del servicio'],
+  [
+    'O Grupo Shiftcore trabalha para manter seus serviços disponíveis, seguros e atualizados, mas não garante funcionamento contínuo, livre de interrupções ou erros.',
+    'Grupo Shiftcore works to keep its services available, secure and up to date, but does not guarantee continuous operation free of interruptions or errors.',
+    'Grupo Shiftcore trabaja para mantener sus servicios disponibles, seguros y actualizados, pero no garantiza un funcionamiento continuo, libre de interrupciones o errores.',
+  ],
+  [
+    'Podem ocorrer manutenções, atualizações, melhorias técnicas, ajustes de infraestrutura ou indisponibilidades temporárias necessárias para evolução dos produtos.',
+    'Maintenance, updates, technical improvements, infrastructure adjustments or temporary unavailability may occur as needed for the evolution of the products.',
+    'Pueden ocurrir mantenimientos, actualizaciones, mejoras técnicas, ajustes de infraestructura o indisponibilidades temporales necesarios para la evolución de los productos.',
+  ],
+  ['7. Alterações dos termos', '7. Changes to the terms', '7. Cambios en los términos'],
+  [
+    'Estes Termos de Uso podem ser atualizados a qualquer momento para refletir melhorias nos produtos, mudanças operacionais, exigências legais ou novos recursos.',
+    'These Terms of Use may be updated at any time to reflect product improvements, operational changes, legal requirements or new features.',
+    'Estos Términos de Uso pueden actualizarse en cualquier momento para reflejar mejoras en los productos, cambios operativos, exigencias legales o nuevos recursos.',
+  ],
+  [
+    'A versão publicada nesta página será considerada a versão vigente.',
+    'The version published on this page will be considered the current version.',
+    'La versión publicada en esta página se considerará la versión vigente.',
+  ],
+  ['8. Contato', '8. Contact', '8. Contacto'],
+  [
+    'Em caso de dúvidas sobre estes Termos de Uso, o usuário pode entrar em contato pelo email contato@shiftcore.com.br.',
+    'If you have questions about these Terms of Use, you can contact us at contato@shiftcore.com.br.',
+    'Si tiene dudas sobre estos Términos de Uso, el usuario puede ponerse en contacto a través del correo contato@shiftcore.com.br.',
+  ],
+
+  // ---------- Política de Privacidade ----------
+  [
+    'Esta política explica como o Grupo Shiftcore trata dados relacionados aos seus sites, plataformas e produtos digitais, incluindo o VetorCAD.',
+    'This policy explains how Grupo Shiftcore handles data related to its websites, platforms and digital products, including VetorCAD.',
+    'Esta política explica cómo Grupo Shiftcore trata los datos relacionados con sus sitios, plataformas y productos digitales, incluido VetorCAD.',
+  ],
+  ['1. Introdução', '1. Introduction', '1. Introducción'],
+  [
+    'O Grupo Shiftcore valoriza a privacidade dos usuários e adota medidas para proteger os dados tratados em seus produtos digitais.',
+    'Grupo Shiftcore values user privacy and adopts measures to protect the data processed in its digital products.',
+    'Grupo Shiftcore valora la privacidad de los usuarios y adopta medidas para proteger los datos tratados en sus productos digitales.',
+  ],
+  [
+    'Esta Política de Privacidade se aplica ao Grupo Shiftcore e ao VetorCAD, incluindo suas funcionalidades, páginas, fluxos de cadastro, processamento de arquivos e canais de atendimento.',
+    'This Privacy Policy applies to Grupo Shiftcore and VetorCAD, including their features, pages, sign-up flows, file processing and support channels.',
+    'Esta Política de Privacidad se aplica a Grupo Shiftcore y a VetorCAD, incluidas sus funcionalidades, páginas, flujos de registro, procesamiento de archivos y canales de atención.',
+  ],
+  ['2. Dados coletados', '2. Data collected', '2. Datos recopilados'],
+  [
+    'Podemos coletar dados necessários para o funcionamento das plataformas, autenticação, suporte, segurança e melhoria contínua dos serviços.',
+    'We may collect data necessary for the operation of the platforms, authentication, support, security and continuous improvement of the services.',
+    'Podemos recopilar los datos necesarios para el funcionamiento de las plataformas, la autenticación, el soporte, la seguridad y la mejora continua de los servicios.',
+  ],
+  ['Dados de cadastro', 'Registration data', 'Datos de registro'],
+  ['nome;', 'name;', 'nombre;'],
+  ['email;', 'email;', 'correo electrónico;'],
+  ['informações da conta.', 'account information.', 'información de la cuenta.'],
+  ['Dados coletados pelo formulário', 'Data collected through the form', 'Datos recopilados mediante el formulario'],
+  ['empresa;', 'company;', 'empresa;'],
+  ['assunto;', 'subject;', 'asunto;'],
+  ['mensagem.', 'message.', 'mensaje.'],
+  ['Dados de uso', 'Usage data', 'Datos de uso'],
+  ['projetos criados;', 'projects created;', 'proyectos creados;'],
+  ['arquivos enviados;', 'files uploaded;', 'archivos enviados;'],
+  ['histórico de utilização.', 'usage history.', 'historial de uso.'],
+  ['Dados técnicos', 'Technical data', 'Datos técnicos'],
+  ['navegador;', 'browser;', 'navegador;'],
+  ['dispositivo;', 'device;', 'dispositivo;'],
+  ['informações de acesso;', 'access information;', 'información de acceso;'],
+  ['endereço IP;', 'IP address;', 'dirección IP;'],
+  ['user-agent/navegador.', 'user agent/browser.', 'user-agent/navegador.'],
+  ['3. Finalidade do tratamento', '3. Purpose of processing', '3. Finalidad del tratamiento'],
+  [
+    'Os dados são utilizados para permitir a operação adequada dos produtos, melhorar a experiência do usuário e manter a segurança das plataformas.',
+    'Data is used to enable the proper operation of the products, improve the user experience and maintain the security of the platforms.',
+    'Los datos se utilizan para permitir el funcionamiento adecuado de los productos, mejorar la experiencia del usuario y mantener la seguridad de las plataformas.',
+  ],
+  ['funcionamento da plataforma;', 'operation of the platform;', 'funcionamiento de la plataforma;'],
+  ['autenticação e gestão de conta;', 'authentication and account management;', 'autenticación y gestión de la cuenta;'],
+  ['processamento dos arquivos enviados;', 'processing of uploaded files;', 'procesamiento de los archivos enviados;'],
+  ['melhoria dos serviços e recursos;', 'improvement of services and features;', 'mejora de los servicios y recursos;'],
+  ['suporte técnico e comunicação com o usuário;', 'technical support and communication with the user;', 'soporte técnico y comunicación con el usuario;'],
+  [
+    'atendimento e resposta a mensagens enviadas pelo formulário;',
+    'handling and answering messages sent through the form;',
+    'atención y respuesta a los mensajes enviados mediante el formulario;',
+  ],
+  [
+    'comunicação institucional, comercial ou técnica solicitada pelo usuário;',
+    'institutional, commercial or technical communication requested by the user;',
+    'comunicación institucional, comercial o técnica solicitada por el usuario;',
+  ],
+  ['prevenção de fraude, abuso ou uso indevido;', 'prevention of fraud, abuse or misuse;', 'prevención de fraude, abuso o uso indebido;'],
+  [
+    'segurança e prevenção de abuso nos canais de contato.',
+    'security and abuse prevention in the contact channels.',
+    'seguridad y prevención de abusos en los canales de contacto.',
+  ],
+  ['4. Armazenamento', '4. Storage', '4. Almacenamiento'],
+  [
+    'Os dados são armazenados em ambientes com medidas técnicas e organizacionais de segurança compatíveis com a natureza dos serviços prestados.',
+    'Data is stored in environments with technical and organizational security measures appropriate to the nature of the services provided.',
+    'Los datos se almacenan en entornos con medidas técnicas y organizativas de seguridad acordes con la naturaleza de los servicios prestados.',
+  ],
+  [
+    'O Grupo Shiftcore busca utilizar práticas adequadas de controle de acesso, proteção de infraestrutura e gestão segura das informações.',
+    'Grupo Shiftcore seeks to use appropriate practices for access control, infrastructure protection and secure information management.',
+    'Grupo Shiftcore busca utilizar prácticas adecuadas de control de acceso, protección de la infraestructura y gestión segura de la información.',
+  ],
+  ['5. Retenção dos dados', '5. Data retention', '5. Conservación de los datos'],
+  [
+    'Os dados enviados pelo formulário de contato serão mantidos pelo tempo necessário para atendimento, comunicação, registro histórico da solicitação, cumprimento de obrigações legais e proteção dos interesses legítimos do Grupo Shiftcore.',
+    'Data sent through the contact form will be kept for as long as necessary for support, communication, a historical record of the request, compliance with legal obligations and protection of the legitimate interests of Grupo Shiftcore.',
+    'Los datos enviados mediante el formulario de contacto se conservarán durante el tiempo necesario para la atención, la comunicación, el registro histórico de la solicitud, el cumplimiento de obligaciones legales y la protección de los intereses legítimos de Grupo Shiftcore.',
+  ],
+  [
+    'Quando os dados deixarem de ser necessários para essas finalidades, poderão ser eliminados, anonimizados ou mantidos apenas quando houver obrigação legal, regulatória ou necessidade de preservação de direitos.',
+    'When the data is no longer needed for these purposes, it may be deleted, anonymized or retained only where there is a legal or regulatory obligation or a need to preserve rights.',
+    'Cuando los datos dejen de ser necesarios para estas finalidades, podrán ser eliminados, anonimizados o conservados solo cuando exista una obligación legal o regulatoria, o la necesidad de preservar derechos.',
+  ],
+  ['6. Compartilhamento', '6. Sharing', '6. Compartición'],
+  [
+    'O Grupo Shiftcore não vende dados pessoais dos usuários.',
+    'Grupo Shiftcore does not sell users’ personal data.',
+    'Grupo Shiftcore no vende los datos personales de los usuarios.',
+  ],
+  [
+    'Alguns dados podem ser tratados por fornecedores necessários para viabilizar a operação dos serviços, como infraestrutura, pagamentos, autenticação, análise técnica, hospedagem e suporte.',
+    'Some data may be processed by suppliers needed to make the services work, such as infrastructure, payments, authentication, technical analysis, hosting and support.',
+    'Algunos datos pueden ser tratados por proveedores necesarios para hacer viable la operación de los servicios, como infraestructura, pagos, autenticación, análisis técnico, alojamiento y soporte.',
+  ],
+  [
+    'Quando houver compartilhamento operacional, ele será limitado ao necessário para a prestação dos serviços.',
+    'Where operational sharing occurs, it will be limited to what is necessary to provide the services.',
+    'Cuando exista una compartición operativa, se limitará a lo necesario para la prestación de los servicios.',
+  ],
+  ['7. Direitos do usuário', '7. User rights', '7. Derechos del usuario'],
+  [
+    'Nos termos da Lei Geral de Proteção de Dados (LGPD), o usuário pode solicitar informações relacionadas ao tratamento de seus dados pessoais.',
+    'Under the Brazilian General Data Protection Law (LGPD), the user may request information about the processing of their personal data.',
+    'De acuerdo con la Ley General de Protección de Datos de Brasil (LGPD), el usuario puede solicitar información relacionada con el tratamiento de sus datos personales.',
+  ],
+  ['acesso aos dados tratados;', 'access to the data processed;', 'acceso a los datos tratados;'],
+  [
+    'correção de dados incompletos, inexatos ou desatualizados;',
+    'correction of incomplete, inaccurate or outdated data;',
+    'corrección de datos incompletos, inexactos o desactualizados;',
+  ],
+  ['exclusão de dados, quando aplicável;', 'deletion of data, where applicable;', 'eliminación de datos, cuando corresponda;'],
+  [
+    'informações sobre o tratamento e eventuais compartilhamentos;',
+    'information about the processing and any sharing;',
+    'información sobre el tratamiento y eventuales comparticiones;',
+  ],
+  [
+    'revogação de consentimento, quando o tratamento depender dele.',
+    'withdrawal of consent, where the processing depends on it.',
+    'revocación del consentimiento, cuando el tratamiento dependa de él.',
+  ],
+  ['8. Cookies', '8. Cookies', '8. Cookies'],
+  [
+    'Atualmente, o site institucional do Grupo Shiftcore não utiliza cookies de análise, publicidade ou rastreamento de terceiros.',
+    'Currently, the Grupo Shiftcore institutional website does not use analytics, advertising or third-party tracking cookies.',
+    'Actualmente, el sitio institucional de Grupo Shiftcore no utiliza cookies de análisis, publicidad ni seguimiento de terceros.',
+  ],
+  [
+    'Cookies necessários podem ser utilizados apenas quando indispensáveis para funcionamento técnico, segurança, navegação, preferências básicas ou recursos essenciais do site.',
+    'Necessary cookies may be used only when indispensable for technical operation, security, navigation, basic preferences or essential features of the site.',
+    'Las cookies necesarias solo podrán utilizarse cuando sean indispensables para el funcionamiento técnico, la seguridad, la navegación, las preferencias básicas o los recursos esenciales del sitio.',
+  ],
+  [
+    'Caso ferramentas de análise, marketing ou rastreamento sejam adicionadas futuramente, esta política será atualizada para informar categorias, finalidades e opções de gerenciamento aplicáveis.',
+    'If analytics, marketing or tracking tools are added in the future, this policy will be updated to state the categories, purposes and applicable management options.',
+    'Si en el futuro se añaden herramientas de análisis, marketing o seguimiento, esta política se actualizará para informar las categorías, finalidades y opciones de gestión aplicables.',
+  ],
+  [
+    'O usuário também pode gerenciar cookies diretamente nas configurações do navegador, ciente de que alguns recursos podem depender dessas tecnologias para funcionar corretamente.',
+    'Users can also manage cookies directly in their browser settings, aware that some features may depend on these technologies to work properly.',
+    'El usuario también puede gestionar las cookies directamente en la configuración del navegador, sabiendo que algunos recursos pueden depender de estas tecnologías para funcionar correctamente.',
+  ],
+  ['9. Contato', '9. Contact', '9. Contacto'],
+  [
+    'Para solicitações relacionadas à privacidade, proteção de dados ou exercício de direitos previstos na LGPD, entre em contato pelo email privacidade.gruposhiftcore@gmail.com.',
+    'For requests related to privacy, data protection or the exercise of rights under the LGPD, contact us at privacidade.gruposhiftcore@gmail.com.',
+    'Para solicitudes relacionadas con la privacidad, la protección de datos o el ejercicio de los derechos previstos en la LGPD, escriba a privacidade.gruposhiftcore@gmail.com.',
+  ],
+
+  // ---------- Política de Cookies ----------
+  [
+    'Esta política explica como o site institucional do Grupo Shiftcore trata cookies e tecnologias semelhantes.',
+    'This policy explains how the Grupo Shiftcore institutional website handles cookies and similar technologies.',
+    'Esta política explica cómo el sitio institucional de Grupo Shiftcore trata las cookies y tecnologías similares.',
+  ],
+  ['1. Uso atual de cookies', '1. Current use of cookies', '1. Uso actual de cookies'],
+  [
+    'Atualmente, o site institucional do Grupo Shiftcore não utiliza cookies de publicidade, pixels, analytics ou rastreamento comportamental.',
+    'Currently, the Grupo Shiftcore institutional website does not use advertising cookies, pixels, analytics or behavioral tracking.',
+    'Actualmente, el sitio institucional de Grupo Shiftcore no utiliza cookies de publicidad, píxeles, analytics ni seguimiento de comportamiento.',
+  ],
+  [
+    'Também não foram implementadas ferramentas como pixels de marketing, tags de publicidade, plataformas externas de analytics ou tecnologias de perfilamento comportamental no site institucional.',
+    'Nor have tools such as marketing pixels, advertising tags, external analytics platforms or behavioral profiling technologies been implemented on the institutional website.',
+    'Tampoco se han implementado en el sitio institucional herramientas como píxeles de marketing, etiquetas de publicidad, plataformas externas de analytics o tecnologías de perfilado de comportamiento.',
+  ],
+  ['2. Cookies necessários', '2. Necessary cookies', '2. Cookies necesarias'],
+  [
+    'Cookies necessários são tecnologias usadas para permitir funcionamento técnico, segurança, navegação, preferências básicas ou recursos essenciais de um site.',
+    'Necessary cookies are technologies used to enable technical operation, security, navigation, basic preferences or essential features of a website.',
+    'Las cookies necesarias son tecnologías utilizadas para permitir el funcionamiento técnico, la seguridad, la navegación, las preferencias básicas o los recursos esenciales de un sitio.',
+  ],
+  [
+    'Caso algum recurso essencial venha a exigir cookies técnicos, esses cookies serão utilizados apenas para a finalidade necessária ao funcionamento do serviço.',
+    'If an essential feature comes to require technical cookies, those cookies will be used only for the purpose necessary for the service to work.',
+    'Si algún recurso esencial llegara a requerir cookies técnicas, estas se utilizarán solo para la finalidad necesaria para el funcionamiento del servicio.',
+  ],
+  ['3. Ferramentas futuras', '3. Future tools', '3. Herramientas futuras'],
+  [
+    'Se o Grupo Shiftcore adicionar futuramente ferramentas de análise, publicidade, medição de audiência ou rastreamento de terceiros, esta política será atualizada.',
+    'If Grupo Shiftcore adds analytics, advertising, audience measurement or third-party tracking tools in the future, this policy will be updated.',
+    'Si Grupo Shiftcore añade en el futuro herramientas de análisis, publicidad, medición de audiencia o seguimiento de terceros, esta política se actualizará.',
+  ],
+  [
+    'Quando aplicável, serão informadas as categorias de cookies, finalidades, fornecedores envolvidos e opções de gerenciamento de consentimento.',
+    'Where applicable, the cookie categories, purposes, suppliers involved and consent management options will be disclosed.',
+    'Cuando corresponda, se informarán las categorías de cookies, las finalidades, los proveedores involucrados y las opciones de gestión del consentimiento.',
+  ],
+  ['4. Gerenciamento pelo navegador', '4. Managing cookies in your browser', '4. Gestión desde el navegador'],
+  [
+    'O usuário pode bloquear, remover ou gerenciar cookies diretamente nas configurações do navegador utilizado.',
+    'Users can block, remove or manage cookies directly in the settings of the browser they use.',
+    'El usuario puede bloquear, eliminar o gestionar las cookies directamente en la configuración del navegador que utilice.',
+  ],
+  [
+    'A desativação de cookies necessários pode afetar o funcionamento de recursos técnicos ou preferências básicas do site.',
+    'Disabling necessary cookies may affect the operation of technical features or basic preferences of the site.',
+    'Desactivar las cookies necesarias puede afectar el funcionamiento de recursos técnicos o las preferencias básicas del sitio.',
+  ],
+  ['5. Contato', '5. Contact', '5. Contacto'],
+  [
+    'Em caso de dúvidas sobre cookies, privacidade ou tratamento de dados, entre em contato pelo email privacidade.gruposhiftcore@gmail.com.',
+    'If you have questions about cookies, privacy or data processing, contact us at privacidade.gruposhiftcore@gmail.com.',
+    'Si tiene dudas sobre cookies, privacidad o tratamiento de datos, escriba a privacidade.gruposhiftcore@gmail.com.',
+  ],
+]
+
+export const legalDictionary = Object.fromEntries(rows.map(([pt, en, es]) => [pt, [en, es]]))
