@@ -280,6 +280,11 @@ const contactCards = [
     href: 'mailto:contato@shiftcore.com.br',
   },
   {
+    title: 'PRIVACIDADE',
+    content: 'privacidade.gruposhiftcore@gmail.com',
+    href: 'mailto:privacidade.gruposhiftcore@gmail.com',
+  },
+  {
     title: 'PARCERIAS',
     content: 'Soluções digitais, integrações e projetos tecnológicos.',
     href: null,
@@ -586,7 +591,7 @@ const legalPages = {
       {
         title: '9. Contato',
         body: [
-          'Para solicitações relacionadas à privacidade, proteção de dados ou exercício de direitos previstos na LGPD, entre em contato pelo email contato@shiftcore.com.br.',
+          'Para solicitações relacionadas à privacidade, proteção de dados ou exercício de direitos previstos na LGPD, entre em contato pelo email privacidade.gruposhiftcore@gmail.com.',
         ],
       },
     ],
@@ -629,7 +634,7 @@ const legalPages = {
       {
         title: '5. Contato',
         body: [
-          'Em caso de dúvidas sobre cookies, privacidade ou tratamento de dados, entre em contato pelo email contato@shiftcore.com.br.',
+          'Em caso de dúvidas sobre cookies, privacidade ou tratamento de dados, entre em contato pelo email privacidade.gruposhiftcore@gmail.com.',
         ],
       },
     ],

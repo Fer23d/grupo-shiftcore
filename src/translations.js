@@ -512,6 +512,7 @@ export const dictionary = {
     "Get in touch with Grupo Shiftcore to talk about technology, partnerships, digital products and new opportunities.",
     "Ponte en contacto con Grupo Shiftcore para hablar de tecnología, alianzas, productos digitales y nuevas oportunidades.",
   ],
+  "PRIVACIDADE": ["PRIVACY", "PRIVACIDAD"],
   "PARCERIAS": ["PARTNERSHIPS", "ALIANZAS"],
   "TECNOLOGIA": ["TECHNOLOGY", "TECNOLOGÍA"],
   "Soluções digitais, integrações e projetos tecnológicos.": [
