@@ -1949,3 +1949,97 @@
     opacity: 1;
   }
 }
+
+/* ---------- Mar sob o barco ---------- */
+#shiftcore-product-focused .sea {
+  opacity: 0;
+  animation: ship-fade 1.6s 1.6s ease forwards;
+}
+
+#shiftcore-product-focused .sea-body {
+  transform: translate(calc(var(--px) * 4px), 0);
+}
+
+#shiftcore-product-focused .sea-reflection {
+  transform: translate(calc(var(--px) * 14px), 0);
+}
+
+#shiftcore-product-focused .sea-reflection path {
+  vector-effect: non-scaling-stroke;
+}
+
+#shiftcore-product-focused .sea-glints path {
+  stroke: #ffb35c;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.7;
+  filter: drop-shadow(0 0 4px #ff9a3d);
+  animation: glint 3.2s ease-in-out infinite;
+}
+
+#shiftcore-product-focused .sea-glints path { transform: translate(calc(var(--px) * 14px), 0); }
+
+@keyframes glint {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.85; }
+}
+
+#shiftcore-product-focused .wave {
+  fill: none;
+  stroke: rgba(120, 175, 255, 0.5);
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+  animation: wave-drift 14s linear infinite;
+}
+
+#shiftcore-product-focused .wave-back {
+  stroke: rgba(120, 175, 255, 0.32);
+  animation-duration: 22s;
+}
+
+#shiftcore-product-focused .wave-mid {
+  stroke: rgba(130, 185, 255, 0.45);
+  animation-duration: 17s;
+  animation-direction: reverse;
+}
+
+#shiftcore-product-focused .wave-front {
+  stroke: rgba(170, 210, 255, 0.6);
+  animation-duration: 12s;
+}
+
+#shiftcore-product-focused .wave-low {
+  stroke: rgba(120, 175, 255, 0.3);
+  animation-duration: 16s;
+  animation-direction: reverse;
+}
+
+@keyframes wave-drift {
+  from { transform: translateX(-640px); }
+  to { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #shiftcore-product-focused .sea,
+  #shiftcore-product-focused .sea-glints path,
+  #shiftcore-product-focused .wave {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* Mar mais visível: o degradê escuro de baixo só começa perto da borda */
+#shiftcore-product-focused .blueprint-hero-scene::after {
+  background:
+    linear-gradient(90deg, #04080d 0%, #04080d 30%, rgba(4, 8, 13, 0.82) 46%, rgba(4, 8, 13, 0) 68%),
+    linear-gradient(to bottom, rgba(2, 6, 10, 0) 86%, rgba(8, 9, 11, 0.9) 100%);
+}
+
+#shiftcore-product-focused .sea-body {
+  filter: brightness(1.5);
+}
+
+#shiftcore-product-focused .wave-back { stroke: rgba(120, 175, 255, 0.5); }
+#shiftcore-product-focused .wave-mid { stroke: rgba(140, 195, 255, 0.65); }
+#shiftcore-product-focused .wave-front { stroke: rgba(190, 225, 255, 0.85); stroke-width: 1.8; }
+#shiftcore-product-focused .wave-low { stroke: rgba(130, 185, 255, 0.5); }

@@ -956,6 +956,15 @@ function BlueprintMetadata() {
   )
 }
 
+// Onda senoidal repetitiva: o conjunto desliza na horizontal para parecer mar em movimento.
+function seaWave(y, amplitude, length, width) {
+  let d = `M0 ${y}`
+  for (let x = 0; x < width; x += length) {
+    d += ` q${length / 4} ${-amplitude} ${length / 2} 0 t${length / 2} 0`
+  }
+  return d
+}
+
 function BlueprintHeroScene() {
   const sceneRef = useRef(null)
 
@@ -984,6 +993,18 @@ function BlueprintHeroScene() {
           <pattern id="technical-grid" width="64" height="64" patternUnits="userSpaceOnUse">
             <path d="M64 0H0V64" stroke="currentColor" strokeWidth="1" />
           </pattern>
+          <linearGradient id="sea-fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#1d5fd6" stopOpacity="0.38" />
+            <stop offset="0.5" stopColor="#0d2b66" stopOpacity="0.22" />
+            <stop offset="1" stopColor="#050912" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="sea-mask-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#fff" stopOpacity="0.55" />
+            <stop offset="1" stopColor="#fff" stopOpacity="0" />
+          </linearGradient>
+          <mask id="sea-fade" maskUnits="userSpaceOnUse" x="0" y="740" width="1600" height="260">
+            <rect x="0" y="740" width="1600" height="260" fill="url(#sea-mask-grad)" />
+          </mask>
           <radialGradient id="hull-glow" cx="50%" cy="50%" r="50%">
             <stop offset="0" stopColor="#4d7cfe" stopOpacity="0.55" />
             <stop offset="1" stopColor="#4d7cfe" stopOpacity="0" />
@@ -1005,11 +1026,21 @@ function BlueprintHeroScene() {
 
         <rect className="blueprint-grid" width="1600" height="1000" fill="url(#technical-grid)" />
         <ellipse className="hull-halo" cx="715" cy="690" rx="520" ry="120" fill="url(#hull-glow)" />
-        <g className="blueprint-water">
-          <path d="M240 770H1190" />
-          <path d="M310 792H1120" />
-          <path d="M390 814H1030" />
-          <path d="M470 836H950" />
+        <g className="sea">
+          <rect className="sea-body" x="0" y="748" width="1600" height="260" fill="url(#sea-fill)" />
+          <g className="sea-reflection" mask="url(#sea-fade)">
+            <path d="M318 820H1121L1060 748H422L318 820Z" fill="url(#hull-fill)" stroke="rgba(190,210,238,0.5)" strokeWidth="1" />
+            <path d="M446 820L531 896H897L1004 820 M522 896V985H784V896" stroke="rgba(190,210,238,0.35)" strokeWidth="1" />
+          </g>
+          <g className="sea-glints">
+            <path d="M560 770H600 M612 780H652 M668 770H708 M590 792H636 M650 804H690" />
+          </g>
+          <g className="sea-waves">
+            <path className="wave wave-back" d={seaWave(776, 6, 160, 3200)} />
+            <path className="wave wave-mid" d={seaWave(806, 9, 220, 3200)} />
+            <path className="wave wave-front" d={seaWave(846, 12, 300, 3200)} />
+            <path className="wave wave-front wave-low" d={seaWave(900, 14, 380, 3200)} />
+          </g>
         </g>
         <g className="blueprint-geometry blueprint-geometry-construction">
           <path className="construction-line arc" d="M215 677A520 520 0 0 1 1100 240" />
