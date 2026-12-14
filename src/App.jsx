@@ -866,83 +866,6 @@ function Header({ isHome = false }) {
   )
 }
 
-function CADConstructionAnimation() {
-  return (
-    <svg className="cad-construction-animation" viewBox="0 0 1000 620" role="presentation">
-        <g className="build-grid-lines">
-          <path d="M70 60V560M215 60V560M360 60V560M505 60V560M650 60V560M795 60V560M930 60V560" />
-          <path d="M42 110H958M42 230H958M42 350H958M42 470H958" />
-        </g>
-        <g className="cad-axis-lines">
-          <path d="M94 520H930" />
-          <path d="M94 520V76" />
-        </g>
-        <g className="build-geometry">
-          <path className="system-stroke system-stroke-a" d="M138 442H252V352H374V238H506" />
-          <path className="system-stroke system-stroke-b" d="M506 238H646V330H770V184H912" />
-          <path className="system-stroke system-stroke-c" d="M252 352L374 442H646L770 330" />
-          <path className="system-stroke system-stroke-d" d="M374 238V142H646V238" />
-          <path className="system-stroke system-stroke-e" d="M428 442V352H586V442M506 238V352" />
-          <circle className="cad-radius system-stroke system-stroke-f" cx="506" cy="352" r="46" />
-          <circle className="system-node node-a" cx="138" cy="442" r="7" />
-          <circle className="system-node node-b" cx="374" cy="238" r="7" />
-          <circle className="system-node node-c" cx="506" cy="238" r="7" />
-          <circle className="system-node node-d" cx="646" cy="330" r="7" />
-          <circle className="system-node node-e" cx="770" cy="330" r="7" />
-          <circle className="system-node node-f" cx="912" cy="184" r="7" />
-        </g>
-        <g className="build-measurements">
-          <path d="M138 478V504M138 492H374M374 478V504" />
-          <path d="M870 184H940M928 184V330M870 330H940" />
-          <path d="M374 116V152M374 128H646M646 116V152" />
-        </g>
-        <g className="cad-center-mark">
-          <path d="M488 352H524M506 334V370" />
-        </g>
-      </svg>
-  )
-}
-
-function SystemLabels({ variant }) {
-  return (
-    <div className={`system-labels system-labels-${variant}`}>
-      <dl className="system-identity">
-        <div><dt>System</dt><dd>Shiftcore</dd></div>
-        <div><dt>Project</dt><dd>{variant === 'hero' ? 'VetorCAD' : 'Build process'}</dd></div>
-        <div><dt>State</dt><dd>Processing</dd></div>
-      </dl>
-      <div className="system-coordinates">
-        <span>X: 1280.00</span>
-        <span>Y: 720.00</span>
-        <span>Z: 0.00</span>
-      </div>
-      <span className="system-revision">REV 01.06 / SC-BUILD</span>
-    </div>
-  )
-}
-
-function VectorCADReveal() {
-  const { t } = useLang()
-  return (
-    <div className="vectorcad-reveal">
-      <span>{t('Saída do sistema')}</span>
-      <strong>VetorCAD</strong>
-      <small>{t('Produto 01 / pronto')}</small>
-    </div>
-  )
-}
-
-function TechnicalCanvas({ variant = 'hero' }) {
-  return (
-    <div className={`technical-canvas build-system-canvas build-system-canvas-${variant}`} aria-hidden="true">
-      <CADConstructionAnimation />
-      <SystemLabels variant={variant} />
-      {variant === 'hero' ? <VectorCADReveal /> : null}
-      <div className="canvas-build-progress"><span /></div>
-    </div>
-  )
-}
-
 function BlueprintMetadata() {
   return (
     <div className="blueprint-metadata" aria-hidden="true">
@@ -1166,7 +1089,15 @@ function BlueprintHeroScene() {
           <path className="vessel-detail" pathLength="1" d="M540 600V676 M600 600V676 M660 600V676 M720 600V676 M780 600V676" />
           <path className="vessel-detail" pathLength="1" d="M560 530V600 M610 530V600 M660 530V600 M710 530V600 M760 530V600" />
           <path className="vessel-detail" pathLength="1" d="M330 676V610 M330 610H420 M420 610V676 M345 610V560 M345 560H405" />
-          <path className="vessel-detail" pathLength="1" d={railPath(430, 1110, 662, 20)} />
+          <path className="vessel-detail" pathLength="1" d={railPath(430, 910, 662, 20)} />
+          <path className="vessel-detail" pathLength="1" d={Array.from({ length: 18 }, (_, i) => `M${396 + i * 41} 708a4.5 4.5 0 1 0 0.1 0`).join(' ')} />
+          <path className="vessel-detail" pathLength="1" d="M586 500H566V514H586 M736 500H756V514H736 M590 465V452H604" />
+          <path className="vessel-detail" pathLength="1" d="M798 534H850 M800 560H848" />
+          <path className="vessel-detail" pathLength="1" d="M545 530V510 M528 506Q545 484 562 506Z M545 510L560 498" />
+          <path className="vessel-detail" pathLength="1" d="M440 600V566 M440 566Q444 552 452 548 M452 548V540" />
+          <path className="vessel-detail" pathLength="1" d="M660 330V318L684 324L660 330" />
+          <path className="vessel-detail" pathLength="1" d="M318 748V774Q312 782 306 774 M344 748L334 782 M334 782H350" />
+          <path className="vessel-detail" pathLength="1" d="M1255 748Q1272 752 1266 768Q1246 770 1226 748" />
           <path className="vessel-detail" pathLength="1" d="M1130 690H1215 M1150 706H1230" />
         </g>
         <g className="blueprint-geometry blueprint-geometry-primary">
@@ -1180,6 +1111,9 @@ function BlueprintHeroScene() {
           <path className="vessel-outline light radar-bar" pathLength="1" d="M638 358H682" />
           <path className="vessel-outline light" pathLength="1" d="M330 676V560H345 M420 676V610H330" />
           <path className="vessel-outline light" pathLength="1" d="M586 500H736 M586 514H736" />
+          <path className="vessel-outline" pathLength="1" d="M930 676V656H1110V676 M930 656H1110 M950 676V656 M1090 676V656" />
+          <path className="vessel-outline light" pathLength="1" d="M978 636Q978 618 1002 618H1030Q1048 618 1054 630L1076 634V638H1054Q1048 650 1028 650H1002Q978 650 978 636Z M960 606H1096 M1018 606V618 M1076 634L1104 624" />
+          <path className="vessel-outline light" pathLength="1" d="M470 640Q494 656 530 640Z M476 640V622Q476 614 486 614 M560 640Q584 656 620 640Z M566 640V622Q566 614 576 614" />
         </g>
         <g className="ship-lights">
           <circle cx="604" cy="507" r="15" fill="url(#window-glow)" />
@@ -1191,11 +1125,6 @@ function BlueprintHeroScene() {
           <circle className="nav-light nav-green" cx="1200" cy="682" r="4.5" />
           <circle className="nav-light nav-red" cx="306" cy="668" r="4.5" />
           <path className="engine-glow" d="M310 748H560" />
-          <g className="smoke">
-            <circle cx="824" cy="506" r="9" />
-            <circle cx="824" cy="506" r="9" />
-            <circle cx="824" cy="506" r="9" />
-          </g>
         </g>
         <g className="blueprint-dimensions">
           <path d="M300 760H1255 M300 760V790 M520 760V790 M860 760V790 M1060 760V790 M1255 760V790" />
@@ -1206,8 +1135,7 @@ function BlueprintHeroScene() {
         <g className="blueprint-labels">
           <text x="408" y="800">3200</text><text x="660" y="800">6800</text><text x="930" y="800">2400</text><text x="1110" y="800">3100</text>
           <text x="150" y="716">1900</text><text x="1340" y="550">11200</text>
-          <text x="300" y="540">AFT_01</text><text x="470" y="440">BRIDGE</text><text x="772" y="440">RADAR</text>
-          <text x="850" y="660">FRAME_04</text>
+          <text x="300" y="540">AFT_01</text><text x="470" y="440">BRIDGE</text><text x="772" y="440">RADAR</text><text x="990" y="596">HELIPAD</text><text x="478" y="492">SAT-COM</text>
         </g>
       </svg>
       <span className="blueprint-scan-line" />
@@ -1318,13 +1246,23 @@ function EngineeringTimeline() {
           ))}
         </ol>
 
-        <div className="timeline-geometry" data-reveal>
-          <TechnicalCanvas variant="process" />
-          <div className="timeline-readout">
+        <div className="pipeline" data-reveal>
+          <div className="pipeline-end">
             <span>{t('Entrada')}</span>
             <strong>{t('Problema técnico')}</strong>
           </div>
-          <div className="timeline-readout timeline-readout-output">
+
+          <ol className="pipeline-track" aria-hidden="true">
+            {tr(buildStages).map((stage) => (
+              <li className="pipeline-node" key={stage.id}>
+                <b>{stage.id}</b>
+                <small>{stage.title}</small>
+              </li>
+            ))}
+            <i className="pipeline-pulse" />
+          </ol>
+
+          <div className="pipeline-end pipeline-end-out">
             <span>{t('Saída')}</span>
             <strong>{t('Produto em operação')}</strong>
           </div>
