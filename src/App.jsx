@@ -1241,7 +1241,6 @@ function EngineeringTimeline() {
                 <small>{stage.title}</small>
               </li>
             ))}
-            <i className="pipeline-pulse" />
           </ol>
 
           <div className="pipeline-end pipeline-end-out">

@@ -2281,184 +2281,6 @@
   }
 }
 
-/* ---------- Linha de produção: do problema técnico ao produto em operação ---------- */
-.pipeline {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: clamp(18px, 3vw, 40px);
-  margin-top: clamp(36px, 5vw, 64px);
-  padding: clamp(24px, 3.4vw, 40px);
-  border: 1px solid rgba(232, 237, 244, 0.14);
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(88, 144, 255, 0.12), transparent 65%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.005));
-}
-
-.pipeline-end {
-  display: grid;
-  gap: 6px;
-  max-width: 190px;
-}
-
-.pipeline-end span {
-  color: #8f9bb0;
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  font-size: 0.64rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.pipeline-end strong {
-  color: #f3f6fa;
-  font-size: 1.08rem;
-  line-height: 1.25;
-}
-
-.pipeline-end-out {
-  text-align: right;
-}
-
-.pipeline-end-out strong {
-  background: linear-gradient(90deg, #8fb4ff, #ffb35c);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.pipeline-track {
-  position: relative;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.pipeline-track::before {
-  content: "";
-  position: absolute;
-  top: 19px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, rgba(88, 144, 255, 0.15), rgba(88, 144, 255, 0.7) 60%, rgba(255, 138, 31, 0.8));
-}
-
-.pipeline-node {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  justify-items: center;
-  gap: 10px;
-  min-width: 0;
-}
-
-.pipeline-node b {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 1px solid rgba(143, 180, 255, 0.7);
-  background: #070b14;
-  color: #cfe0ff;
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  font-size: 0.78rem;
-  box-shadow: 0 0 18px rgba(88, 144, 255, 0.25);
-}
-
-.pipeline-node b {
-  /* o losango gira, o número volta ao normal */
-  writing-mode: horizontal-tb;
-}
-
-.pipeline-node small {
-  color: #aeb8c8;
-  font-size: 0.78rem;
-  text-align: center;
-}
-
-.pipeline-pulse {
-  position: absolute;
-  top: 14px;
-  left: 0;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 14px 4px rgba(120, 180, 255, 0.9), 0 0 30px 10px rgba(88, 144, 255, 0.45);
-  animation: pipeline-run 5s cubic-bezier(0.45, 0, 0.3, 1) infinite;
-}
-
-@keyframes pipeline-run {
-  0% { left: 0; opacity: 0; }
-  8% { opacity: 1; }
-  92% { opacity: 1; }
-  100% { left: calc(100% - 12px); opacity: 0; }
-}
-
-@media (max-width: 860px) {
-  .pipeline {
-    grid-template-columns: 1fr;
-    gap: 22px;
-  }
-
-  .pipeline-end,
-  .pipeline-end-out {
-    max-width: none;
-    text-align: left;
-  }
-
-  .pipeline-track {
-    flex-direction: column;
-    gap: 22px;
-    padding-left: 4px;
-  }
-
-  .pipeline-track::before {
-    top: 0;
-    bottom: 0;
-    left: 23px;
-    right: auto;
-    width: 2px;
-    height: auto;
-    background: linear-gradient(180deg, rgba(88, 144, 255, 0.15), rgba(88, 144, 255, 0.7) 60%, rgba(255, 138, 31, 0.8));
-  }
-
-  .pipeline-node {
-    grid-template-columns: 40px 1fr;
-    align-items: center;
-    justify-items: start;
-    gap: 18px;
-  }
-
-  .pipeline-node small {
-    font-size: 0.92rem;
-    text-align: left;
-  }
-
-  .pipeline-pulse {
-    top: 0;
-    left: 18px;
-    animation-name: pipeline-run-vertical;
-  }
-}
-
-@keyframes pipeline-run-vertical {
-  0% { top: 0; opacity: 0; }
-  8% { opacity: 1; }
-  92% { opacity: 1; }
-  100% { top: calc(100% - 12px); opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pipeline-pulse {
-    animation: none;
-    display: none;
-  }
-}
-
 /* O barco fica parado: sem parallax e sem radar girando */
 #shiftcore-product-focused .blueprint-geometry-primary,
 #shiftcore-product-focused .blueprint-geometry-secondary,
@@ -2487,4 +2309,133 @@
   stroke: rgba(159, 208, 255, 0.55);
   stroke-width: 1;
   stroke-dasharray: 3 3;
+}
+
+/* ---------- Linha de produção: limpa e moderna ---------- */
+.pipeline {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  margin-top: clamp(40px, 5vw, 72px);
+  padding: clamp(28px, 3.6vw, 44px) 0;
+  border-top: 1px solid rgba(232, 237, 244, 0.14);
+  border-bottom: 1px solid rgba(232, 237, 244, 0.14);
+}
+
+.pipeline-end {
+  display: grid;
+  gap: 8px;
+}
+
+.pipeline-end span {
+  color: #7f8ca1;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pipeline-end strong {
+  color: #f3f6fa;
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.pipeline-end-out {
+  text-align: right;
+}
+
+.pipeline-track {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pipeline-track::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(143, 180, 255, 0.15), rgba(143, 180, 255, 0.55), rgba(143, 180, 255, 0.15));
+}
+
+.pipeline-node {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.pipeline-node::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #05070c;
+  border: 1.5px solid #8fb4ff;
+}
+
+.pipeline-node b {
+  color: #7f8ca1;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.pipeline-node small {
+  color: #d3dbe8;
+  font-size: 0.86rem;
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .pipeline {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .pipeline-end-out {
+    text-align: left;
+  }
+
+  .pipeline-track {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .pipeline-track::before {
+    top: 0;
+    bottom: 0;
+    left: 4px;
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
+
+  .pipeline-node {
+    grid-template-columns: 9px 28px 1fr;
+    align-items: center;
+    justify-items: start;
+    gap: 14px;
+  }
+
+  .pipeline-node small {
+    text-align: left;
+    font-size: 0.95rem;
+  }
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
 }
