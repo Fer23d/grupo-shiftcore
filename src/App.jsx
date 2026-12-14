@@ -1813,6 +1813,52 @@ function BlogPostPage({ post }) {
   )
 }
 
+function CopyButton({ text }) {
+  const { t } = useLang()
+  const [copied, setCopied] = useState(false)
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(text)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 1800)
+    } catch {
+      // Sem permissão de área de transferência: o link mailto continua disponível.
+    }
+  }
+
+  return (
+    <button type="button" className="copy-button" onClick={copy} aria-live="polite">
+      {copied ? t('Copiado') : t('Copiar')}
+    </button>
+  )
+}
+
+function SaoPauloClock() {
+  const { t, lang } = useLang()
+  const [now, setNow] = useState(() => new Date())
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(new Date()), 30000)
+    return () => window.clearInterval(timer)
+  }, [])
+
+  const locale = { pt: 'pt-BR', en: 'en-US', es: 'es-ES' }[lang] || 'pt-BR'
+  const time = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' }).format(now)
+
+  return (
+    <div className="contact-status" role="status">
+      <span className="status-dot" aria-hidden="true" />
+      <div>
+        <strong>{t('Canal aberto')}</strong>
+        <small>{t('Horário em São Paulo')}: <time>{time}</time></small>
+      </div>
+    </div>
+  )
+}
+
+const MESSAGE_LIMIT = 4000
+
 function ContactPage() {
   const { t, tr } = useLang()
   const [formData, setFormData] = useState(initialContactForm)
@@ -1861,6 +1907,7 @@ function ContactPage() {
   return (
     <section className="contact-page">
       <div className="technical-grid" aria-hidden="true" />
+      <NetworkCanvas />
 
       <div className="container contact-layout">
         <div className="contact-copy" data-reveal>
@@ -1870,18 +1917,23 @@ function ContactPage() {
             {t('Entre em contato com o Grupo Shiftcore para falar sobre tecnologia, parcerias, produtos digitais e novas oportunidades.')}
           </p>
 
+          <SaoPauloClock />
+
           <div className="contact-cards">
             {tr(contactCards).map((card) => (
               <article className="contact-info-card" key={card.title} data-reveal>
                 <span>{card.title}</span>
                 {card.href ? (
-                  <a
-                    href={card.href}
-                    target={card.href.startsWith('http') ? '_blank' : undefined}
-                    rel={card.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  >
-                    {card.content}
-                  </a>
+                  <div className="contact-info-row">
+                    <a
+                      href={card.href}
+                      target={card.href.startsWith('http') ? '_blank' : undefined}
+                      rel={card.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    >
+                      {card.content}
+                    </a>
+                    {card.href.startsWith('mailto:') ? <CopyButton text={card.content} /> : null}
+                  </div>
                 ) : (
                   <p>{card.content}</p>
                 )}
@@ -1890,6 +1942,17 @@ function ContactPage() {
           </div>
         </div>
 
+        {status.type === 'success' ? (
+          <div className="contact-form-card contact-success" role="status">
+            <span className="success-mark" aria-hidden="true">✓</span>
+            <span className="eyebrow">{t('Mensagem recebida')}</span>
+            <h2>{t('Obrigado pelo contato!')}</h2>
+            <p>{status.message}</p>
+            <button className="button button-primary" type="button" onClick={() => setStatus({ type: 'idle', message: '' })}>
+              {t('Enviar outra mensagem')}
+            </button>
+          </div>
+        ) : (
         <form className="contact-form-card" onSubmit={handleSubmit} data-reveal>
           <div className="form-heading">
             <span className="eyebrow">{t('Mensagem')}</span>
@@ -1931,16 +1994,23 @@ function ContactPage() {
             />
           </label>
 
-          <label>
-            <span>{t('Assunto')}</span>
-            <select name="subject" value={formData.subject} onChange={updateField} required>
+          <fieldset className="subject-picker">
+            <legend>{t('Assunto')}</legend>
+            <div role="radiogroup" aria-label={t('Assunto')}>
               {subjectOptions.map((subject) => (
-                <option value={subject} key={subject}>
-                  {t(subject)}
-                </option>
+                <label className={`subject-chip ${formData.subject === subject ? 'is-active' : ''}`} key={subject}>
+                  <input
+                    type="radio"
+                    name="subject"
+                    value={subject}
+                    checked={formData.subject === subject}
+                    onChange={updateField}
+                  />
+                  <span>{t(subject)}</span>
+                </label>
               ))}
-            </select>
-          </label>
+            </div>
+          </fieldset>
 
           <label>
             <span>{t('Mensagem')}</span>
@@ -1949,11 +2019,19 @@ function ContactPage() {
               value={formData.message}
               onChange={updateField}
               rows="6"
+              minLength={12}
+              maxLength={MESSAGE_LIMIT}
               required
             />
+            <small className={`char-counter ${formData.message.length > 0 && formData.message.length < 12 ? 'is-short' : ''}`}>
+              {formData.message.length < 12
+                ? t('Mínimo de 12 caracteres')
+                : `${formData.message.length} / ${MESSAGE_LIMIT}`}
+            </small>
           </label>
 
           <button className="button button-primary" type="submit" disabled={status.type === 'loading'}>
+            {status.type === 'loading' ? <span className="spinner" aria-hidden="true" /> : null}
             {status.type === 'loading' ? t('Enviando...') : t('Enviar mensagem')}
           </button>
 
@@ -1968,6 +2046,7 @@ function ContactPage() {
             </p>
           ) : null}
         </form>
+        )}
       </div>
     </section>
   )
