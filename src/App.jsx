@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import vectorCadProduct from './assets/vectorcad-product.png'
 import metroCrimeCity from './assets/metro-crime-city.jpg'
 import metroCrimeIcon from './assets/metro-crime-icon.png'
@@ -939,29 +939,10 @@ function seaWave(y, amplitude, length, width) {
 }
 
 function BlueprintHeroScene() {
-  const sceneRef = useRef(null)
   const sky = useSkyPhase()
 
-  // Parallax suave: o casco acompanha levemente o mouse.
-  useEffect(() => {
-    const scene = sceneRef.current
-    const hero = scene?.parentElement
-    if (!scene || !hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return undefined
-    }
-
-    function onMove(event) {
-      const rect = hero.getBoundingClientRect()
-      scene.style.setProperty('--px', (((event.clientX - rect.left) / rect.width) - 0.5).toFixed(3))
-      scene.style.setProperty('--py', (((event.clientY - rect.top) / rect.height) - 0.5).toFixed(3))
-    }
-
-    hero.addEventListener('pointermove', onMove)
-    return () => hero.removeEventListener('pointermove', onMove)
-  }, [])
-
   return (
-    <div className="blueprint-hero-scene" aria-hidden="true" ref={sceneRef} data-time={sky.mode}>
+    <div className="blueprint-hero-scene" aria-hidden="true" data-time={sky.mode}>
       <svg className="blueprint-drawing" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <pattern id="technical-grid" width="64" height="64" patternUnits="userSpaceOnUse">
@@ -1092,7 +1073,6 @@ function BlueprintHeroScene() {
           <path className="vessel-detail" pathLength="1" d={railPath(430, 910, 662, 20)} />
           <path className="vessel-detail" pathLength="1" d={Array.from({ length: 18 }, (_, i) => `M${396 + i * 41} 708a4.5 4.5 0 1 0 0.1 0`).join(' ')} />
           <path className="vessel-detail" pathLength="1" d="M586 500H566V514H586 M736 500H756V514H736 M590 465V452H604" />
-          <path className="vessel-detail" pathLength="1" d="M798 534H850 M800 560H848" />
           <path className="vessel-detail" pathLength="1" d="M545 530V510 M528 506Q545 484 562 506Z M545 510L560 498" />
           <path className="vessel-detail" pathLength="1" d="M440 600V566 M440 566Q444 552 452 548 M452 548V540" />
           <path className="vessel-detail" pathLength="1" d="M660 330V318L684 324L660 330" />
@@ -1106,13 +1086,15 @@ function BlueprintHeroScene() {
           <path className="vessel-outline" pathLength="1" d="M500 600L532 530H772L806 600" />
           <path className="vessel-outline" pathLength="1" d="M560 530L586 465H736L762 530" />
           <path className="vessel-outline" pathLength="1" d="M632 465A28 28 0 0 1 688 465" />
-          <path className="vessel-outline" pathLength="1" d="M796 600V548H852V600 M792 548L806 516H842L856 548" />
           <path className="vessel-outline light" pathLength="1" d="M660 437V330 M628 392H692 M652 330H668" />
           <path className="vessel-outline light radar-bar" pathLength="1" d="M638 358H682" />
           <path className="vessel-outline light" pathLength="1" d="M330 676V560H345 M420 676V610H330" />
           <path className="vessel-outline light" pathLength="1" d="M586 500H736 M586 514H736" />
           <path className="vessel-outline" pathLength="1" d="M930 676V656H1110V676 M930 656H1110 M950 676V656 M1090 676V656" />
-          <path className="vessel-outline light" pathLength="1" d="M978 636Q978 618 1002 618H1030Q1048 618 1054 630L1076 634V638H1054Q1048 650 1028 650H1002Q978 650 978 636Z M960 606H1096 M1018 606V618 M1076 634L1104 624" />
+          <path className="vessel-outline" pathLength="1" d="M968 640Q968 616 996 612H1040Q1066 612 1076 632L1078 646Q1076 650 1060 650H984Q968 650 968 640Z" />
+          <path className="vessel-outline light" pathLength="1" d="M1042 618Q1064 620 1072 636H1042Z M1000 616V648 M1020 616V648 M968 630L918 624 M918 624L906 604H916L934 626 M1018 612V598 M946 600Q1018 592 1090 600 M972 654H1066 M984 654V650 M1054 654V650" />
+          <circle className="heli-rotor-hub" cx="1018" cy="597" r="3.5" />
+          <circle className="heli-tail-rotor" cx="911" cy="613" r="8" />
           <path className="vessel-outline light" pathLength="1" d="M470 640Q494 656 530 640Z M476 640V622Q476 614 486 614 M560 640Q584 656 620 640Z M566 640V622Q566 614 576 614" />
         </g>
         <g className="ship-lights">

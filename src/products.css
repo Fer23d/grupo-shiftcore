@@ -2458,3 +2458,33 @@
     display: none;
   }
 }
+
+/* O barco fica parado: sem parallax e sem radar girando */
+#shiftcore-product-focused .blueprint-geometry-primary,
+#shiftcore-product-focused .blueprint-geometry-secondary,
+#shiftcore-product-focused .ship-lights,
+#shiftcore-product-focused .hull-halo,
+#shiftcore-product-focused .sea-body,
+#shiftcore-product-focused .sea-reflection,
+#shiftcore-product-focused .sea-glints path {
+  transform: none;
+  transition: none;
+}
+
+#shiftcore-product-focused .radar-bar {
+  animation: ship-draw 2.2s 0.5s forwards;
+}
+
+/* Helicóptero */
+#shiftcore-product-focused .heli-rotor-hub {
+  fill: #9fd0ff;
+  stroke: rgba(255, 255, 255, 0.8);
+  stroke-width: 1;
+}
+
+#shiftcore-product-focused .heli-tail-rotor {
+  fill: none;
+  stroke: rgba(159, 208, 255, 0.55);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
