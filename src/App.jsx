@@ -975,7 +975,7 @@ function getSkyPhase(date) {
   }
 
   const x = 790 + 430 * progress
-  const y = 470 - 250 * Math.sin(Math.PI * progress)
+  const y = (isSun ? 470 : 360) - 250 * Math.sin(Math.PI * progress)
   return { mode, isSun, x: Math.round(x), y: Math.round(y) }
 }
 
@@ -1165,7 +1165,6 @@ function BlueprintHeroScene() {
           <path className="vessel-detail" pathLength="1" d="M470 640H850 M486 620H836 M520 580H790 M540 560H772" />
           <path className="vessel-detail" pathLength="1" d="M540 600V676 M600 600V676 M660 600V676 M720 600V676 M780 600V676" />
           <path className="vessel-detail" pathLength="1" d="M560 530V600 M610 530V600 M660 530V600 M710 530V600 M760 530V600" />
-          <path className="vessel-detail" pathLength="1" d="M1000 540V596 M1060 560V596" />
           <path className="vessel-detail" pathLength="1" d="M330 676V610 M330 610H420 M420 610V676 M345 610V560 M345 560H405" />
           <path className="vessel-detail" pathLength="1" d={railPath(430, 1110, 662, 20)} />
           <path className="vessel-detail" pathLength="1" d="M1130 690H1215 M1150 706H1230" />
@@ -1179,16 +1178,8 @@ function BlueprintHeroScene() {
           <path className="vessel-outline" pathLength="1" d="M796 600V548H852V600 M792 548L806 516H842L856 548" />
           <path className="vessel-outline light" pathLength="1" d="M660 437V330 M628 392H692 M652 330H668" />
           <path className="vessel-outline light radar-bar" pathLength="1" d="M638 358H682" />
-          <path className="vessel-outline light" pathLength="1" d="M1000 596V540 M1000 540L1118 590 M1118 590V676" />
           <path className="vessel-outline light" pathLength="1" d="M330 676V560H345 M420 676V610H330" />
           <path className="vessel-outline light" pathLength="1" d="M586 500H736 M586 514H736" />
-        </g>
-        <g className="ship-cargo">
-          <rect className="box box-a" x="922" y="648" width="48" height="28" />
-          <rect className="box box-b" x="972" y="648" width="48" height="28" />
-          <rect className="box box-c" x="1022" y="648" width="48" height="28" />
-          <rect className="box box-b" x="930" y="620" width="48" height="28" />
-          <rect className="box box-a" x="980" y="620" width="48" height="28" />
         </g>
         <g className="ship-lights">
           <circle cx="604" cy="507" r="15" fill="url(#window-glow)" />
@@ -1215,7 +1206,7 @@ function BlueprintHeroScene() {
         <g className="blueprint-labels">
           <text x="408" y="800">3200</text><text x="660" y="800">6800</text><text x="930" y="800">2400</text><text x="1110" y="800">3100</text>
           <text x="150" y="716">1900</text><text x="1340" y="550">11200</text>
-          <text x="300" y="540">AFT_01</text><text x="470" y="440">BRIDGE</text><text x="772" y="440">RADAR</text><text x="1008" y="520">CRANE</text>
+          <text x="300" y="540">AFT_01</text><text x="470" y="440">BRIDGE</text><text x="772" y="440">RADAR</text>
           <text x="850" y="660">FRAME_04</text>
         </g>
       </svg>
