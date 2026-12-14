@@ -2439,3 +2439,51 @@
 
 @media (prefers-reduced-motion: reduce) {
 }
+
+/* ---------- Celular: o barco ganha uma faixa própria embaixo do texto ---------- */
+@media (max-width: 860px) {
+  #shiftcore-product-focused .blueprint-hero,
+  #shiftcore-product-focused .blueprint-hero-interface {
+    min-height: 0;
+  }
+
+  #shiftcore-product-focused .blueprint-hero-interface {
+    padding-bottom: 400px;
+  }
+
+  #shiftcore-product-focused .blueprint-hero-scene .blueprint-drawing {
+    top: auto;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    width: 100%;
+    max-width: 100%;
+    height: 400px;
+    margin-left: 0;
+    opacity: 1;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 22%);
+  }
+
+  #shiftcore-product-focused .blueprint-hero-scene::after {
+    background: linear-gradient(to bottom, rgba(4, 8, 13, 0.9) 0%, rgba(4, 8, 13, 0.55) 45%, rgba(4, 8, 13, 0) 70%);
+  }
+}
+
+/* Celular: seletor de idioma e e-mails sem quebra feia */
+.language-indicator span {
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .contact-info-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .contact-info-row a {
+    font-size: clamp(0.82rem, 3.7vw, 1rem);
+    overflow-wrap: anywhere;
+  }
+}
