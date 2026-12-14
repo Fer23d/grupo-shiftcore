@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import vectorCadProduct from './assets/vectorcad-product.png'
 import metroCrimeCity from './assets/metro-crime-city.jpg'
 import metroCrimeIcon from './assets/metro-crime-icon.png'
@@ -957,13 +957,46 @@ function BlueprintMetadata() {
 }
 
 function BlueprintHeroScene() {
+  const sceneRef = useRef(null)
+
+  // Parallax suave: o casco acompanha levemente o mouse.
+  useEffect(() => {
+    const scene = sceneRef.current
+    const hero = scene?.parentElement
+    if (!scene || !hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return undefined
+    }
+
+    function onMove(event) {
+      const rect = hero.getBoundingClientRect()
+      scene.style.setProperty('--px', (((event.clientX - rect.left) / rect.width) - 0.5).toFixed(3))
+      scene.style.setProperty('--py', (((event.clientY - rect.top) / rect.height) - 0.5).toFixed(3))
+    }
+
+    hero.addEventListener('pointermove', onMove)
+    return () => hero.removeEventListener('pointermove', onMove)
+  }, [])
+
   return (
-    <div className="blueprint-hero-scene" aria-hidden="true">
+    <div className="blueprint-hero-scene" aria-hidden="true" ref={sceneRef}>
       <svg className="blueprint-drawing" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <pattern id="technical-grid" width="64" height="64" patternUnits="userSpaceOnUse">
             <path d="M64 0H0V64" stroke="currentColor" strokeWidth="1" />
           </pattern>
+          <radialGradient id="hull-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stopColor="#4d7cfe" stopOpacity="0.55" />
+            <stop offset="1" stopColor="#4d7cfe" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id="hull-fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#7fb0ff" stopOpacity="0.2" />
+            <stop offset="1" stopColor="#4d7cfe" stopOpacity="0.03" />
+          </linearGradient>
+          <radialGradient id="window-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stopColor="#ffd08a" stopOpacity="1" />
+            <stop offset="0.45" stopColor="#ff9a3d" stopOpacity="0.8" />
+            <stop offset="1" stopColor="#ff7a1a" stopOpacity="0" />
+          </radialGradient>
           <filter id="active-node" x="-80%" y="-80%" width="260%" height="260%">
             <feGaussianBlur stdDeviation="5" result="blur" />
             <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
@@ -971,6 +1004,13 @@ function BlueprintHeroScene() {
         </defs>
 
         <rect className="blueprint-grid" width="1600" height="1000" fill="url(#technical-grid)" />
+        <ellipse className="hull-halo" cx="715" cy="690" rx="520" ry="120" fill="url(#hull-glow)" />
+        <g className="blueprint-water">
+          <path d="M240 770H1190" />
+          <path d="M310 792H1120" />
+          <path d="M390 814H1030" />
+          <path d="M470 836H950" />
+        </g>
         <g className="blueprint-geometry blueprint-geometry-construction">
           <path className="construction-line arc" d="M215 677A520 520 0 0 1 1100 240" />
           <path className="construction-line axis" d="M705 138V816 M155 562H1315" />
@@ -979,25 +1019,32 @@ function BlueprintHeroScene() {
           <path className="construction-line centerline" d="M130 750H1450 M655 158V815" />
         </g>
         <g className="blueprint-geometry blueprint-geometry-secondary">
-          <path className="vessel-detail" d="M318 693H1121 M353 710H1085 M389 727H1049 M468 676V748 M530 676V748 M592 676V748 M718 676V748 M780 676V748 M842 676V748 M904 676V748" />
-          <path className="vessel-detail" d="M489 676L531 600 M531 600L557 511 M557 511L622 429 M622 429L655 324" />
-          <path className="vessel-detail" d="M920 676L897 600 M897 600L741 511 M741 511L686 429 M686 429L655 324" />
-          <path className="vessel-detail" d="M494 641H1000 M514 657H981 M530 471H769 M568 452H740 M605 392H705" />
-          <path className="vessel-detail" d="M585 601V676 M625 601V676 M665 601V676 M705 601V676 M745 601V676" />
-          <path className="vessel-detail hatch" d="M434 687L471 748 M462 680L499 748 M1001 680L964 748 M1030 687L993 748" />
+          <path className="vessel-detail" pathLength="1" d="M318 693H1121 M353 710H1085 M389 727H1049 M468 676V748 M530 676V748 M592 676V748 M718 676V748 M780 676V748 M842 676V748 M904 676V748" />
+          <path className="vessel-detail" pathLength="1" d="M489 676L531 600 M531 600L557 511 M557 511L622 429 M622 429L655 324" />
+          <path className="vessel-detail" pathLength="1" d="M920 676L897 600 M897 600L741 511 M741 511L686 429 M686 429L655 324" />
+          <path className="vessel-detail" pathLength="1" d="M494 641H1000 M514 657H981 M530 471H769 M568 452H740 M605 392H705" />
+          <path className="vessel-detail" pathLength="1" d="M585 601V676 M625 601V676 M665 601V676 M705 601V676 M745 601V676" />
+          <path className="vessel-detail hatch" pathLength="1" d="M434 687L471 748 M462 680L499 748 M1001 680L964 748 M1030 687L993 748" />
         </g>
         <g className="blueprint-geometry blueprint-geometry-primary">
-          <path className="vessel-outline" d="M318 676H1121L1060 748H422L318 676Z" />
-          <path className="vessel-outline" d="M446 676L531 600H897L1004 676" />
-          <path className="vessel-outline" d="M522 600V511H784V600 M557 511V429H741V511 M622 429V324H686V429" />
-          <path className="vessel-outline light" d="M475 625H976 M523 580H786 M557 470H742 M599 408H706 M630 324L655 272L680 324 M655 272V201" />
-          <path className="vessel-outline light" d="M429 706L501 742 M1091 706L1036 742 M519 642H789 M846 642H1018" />
-          <path className="vessel-detail" d="M551 548H753 M551 566H753 M596 511V599 M649 511V599 M700 511V599" />
-          <path className="vessel-detail" d="M579 538a12 12 0 1 0 0.1 0 M633 538a12 12 0 1 0 0.1 0 M688 538a12 12 0 1 0 0.1 0" />
-          <path className="vessel-detail" d="M551 617H753 M597 617V676 M649 617V676 M700 617V676" />
-          <path className="vessel-detail" d="M528 478H772 M543 490H757 M620 373H690" />
-          <path className="vessel-detail" d="M655 201V158 M641 184H669 M641 201H669" />
-          <path className="vessel-detail" d="M250 676H320 M1120 676H1210 M216 754H423" />
+          <path className="vessel-outline" pathLength="1" d="M318 676H1121L1060 748H422L318 676Z" />
+          <path className="vessel-outline" pathLength="1" d="M446 676L531 600H897L1004 676" />
+          <path className="vessel-outline" pathLength="1" d="M522 600V511H784V600 M557 511V429H741V511 M622 429V324H686V429" />
+          <path className="vessel-outline light" pathLength="1" d="M475 625H976 M523 580H786 M557 470H742 M599 408H706 M630 324L655 272L680 324 M655 272V201" />
+          <path className="vessel-outline light" pathLength="1" d="M429 706L501 742 M1091 706L1036 742 M519 642H789 M846 642H1018" />
+          <path className="vessel-detail" pathLength="1" d="M551 548H753 M551 566H753 M596 511V599 M649 511V599 M700 511V599" />
+          <path className="vessel-detail" pathLength="1" d="M579 538a12 12 0 1 0 0.1 0 M633 538a12 12 0 1 0 0.1 0 M688 538a12 12 0 1 0 0.1 0" />
+          <path className="vessel-detail" pathLength="1" d="M551 617H753 M597 617V676 M649 617V676 M700 617V676" />
+          <path className="vessel-detail" pathLength="1" d="M528 478H772 M543 490H757 M620 373H690" />
+          <path className="vessel-detail" pathLength="1" d="M655 201V158 M641 184H669 M641 201H669" />
+          <path className="vessel-detail" pathLength="1" d="M250 676H320 M1120 676H1210 M216 754H423" />
+        </g>
+        <g className="ship-lights">
+          <circle cx="579" cy="538" r="22" fill="url(#window-glow)" />
+          <circle cx="633" cy="538" r="22" fill="url(#window-glow)" />
+          <circle cx="688" cy="538" r="22" fill="url(#window-glow)" />
+          <circle className="beacon" cx="655" cy="158" r="9" />
+          <path className="engine-glow" d="M430 748H1050" />
         </g>
         <g className="blueprint-dimensions">
           <path d="M82 754H1320 M82 784H1320 M130 752V887 M345 752V887 M855 752V887 M1075 752V887 M1320 752V887" />

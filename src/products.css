@@ -1781,3 +1781,171 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Nave: apresentação do desenho técnico ---------- */
+#shiftcore-product-focused .blueprint-hero-scene {
+  --px: 0;
+  --py: 0;
+}
+
+#shiftcore-product-focused .blueprint-hero-scene .blueprint-drawing {
+  opacity: 1;
+}
+
+#shiftcore-product-focused .blueprint-grid {
+  color: rgba(102, 119, 142, 0.07);
+  mask-image: radial-gradient(ellipse at 52% 55%, #000 25%, transparent 72%);
+}
+
+/* O casco "se constrói" linha a linha */
+#shiftcore-product-focused .vessel-outline,
+#shiftcore-product-focused .vessel-detail {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: ship-draw 2.2s cubic-bezier(0.5, 0, 0.2, 1) forwards;
+}
+
+#shiftcore-product-focused .vessel-outline {
+  stroke: #eaf1fb;
+  stroke-width: 1.8;
+  animation-delay: 0.5s;
+  filter: drop-shadow(0 0 4px rgba(127, 176, 255, 0.55));
+}
+
+#shiftcore-product-focused .vessel-outline.light {
+  stroke: rgba(190, 210, 238, 0.75);
+  filter: none;
+  animation-delay: 0.9s;
+}
+
+#shiftcore-product-focused .vessel-detail {
+  stroke: rgba(160, 190, 230, 0.62);
+  animation-delay: 1.4s;
+  animation-duration: 2.6s;
+}
+
+#shiftcore-product-focused .vessel-outline:not(.light) {
+  fill: url(#hull-fill);
+}
+
+@keyframes ship-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+#shiftcore-product-focused .blueprint-geometry-primary,
+#shiftcore-product-focused .blueprint-geometry-secondary,
+#shiftcore-product-focused .ship-lights,
+#shiftcore-product-focused .hull-halo {
+  transform: translate(calc(var(--px) * 14px), calc(var(--py) * 8px));
+  transition: transform 300ms ease-out;
+}
+
+#shiftcore-product-focused .hull-halo {
+  opacity: 0;
+  animation: ship-fade 1.6s 1.4s ease forwards;
+}
+
+/* Luzes das janelas e farol */
+#shiftcore-product-focused .ship-lights circle:not(.beacon) {
+  opacity: 0;
+  animation: ship-fade 1s 2.2s ease forwards, window-flicker 5s 3.4s ease-in-out infinite;
+}
+
+#shiftcore-product-focused .ship-lights circle:nth-child(2) { animation-delay: 2.4s, 3.8s; }
+#shiftcore-product-focused .ship-lights circle:nth-child(3) { animation-delay: 2.6s, 4.2s; }
+
+#shiftcore-product-focused .beacon {
+  fill: #ff9a3d;
+  filter: drop-shadow(0 0 8px #ff9a3d);
+  opacity: 0;
+  animation: ship-fade 0.6s 2s forwards, beacon-blink 1.8s 2.6s ease-in-out infinite;
+}
+
+#shiftcore-product-focused .engine-glow {
+  stroke: #ff9a3d;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0;
+  filter: drop-shadow(0 0 10px #ff7a1a);
+  animation: ship-fade 1.4s 2.4s forwards, engine-pulse 3s 3.8s ease-in-out infinite;
+}
+
+#shiftcore-product-focused .blueprint-water path {
+  stroke: rgba(120, 170, 255, 0.35);
+  stroke-width: 1;
+  stroke-dasharray: 6 10;
+  opacity: 0;
+  animation: ship-fade 1.2s 2s forwards, water-flow 6s 2s linear infinite;
+}
+
+#shiftcore-product-focused .blueprint-water path:nth-child(2) { animation-duration: 1.2s, 7s; opacity: 0; }
+#shiftcore-product-focused .blueprint-water path:nth-child(3) { animation-duration: 1.2s, 8s; }
+#shiftcore-product-focused .blueprint-water path:nth-child(4) { animation-duration: 1.2s, 9s; }
+
+@keyframes ship-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes window-flicker {
+  0%, 100% { opacity: 1; }
+  48% { opacity: 0.78; }
+  52% { opacity: 1; }
+  80% { opacity: 0.88; }
+}
+
+@keyframes beacon-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.15; }
+}
+
+@keyframes engine-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+@keyframes water-flow {
+  to {
+    stroke-dashoffset: -64;
+  }
+}
+
+/* Anotações técnicas visíveis, discretas */
+#shiftcore-product-focused .blueprint-hero-scene .blueprint-labels {
+  display: block;
+  opacity: 0;
+  animation: ship-fade 1.2s 2.6s forwards;
+}
+
+#shiftcore-product-focused .blueprint-labels text {
+  fill: rgba(150, 190, 255, 0.8);
+  font-size: 13px;
+  letter-spacing: 1.4px;
+}
+
+@media (max-width: 860px) {
+  #shiftcore-product-focused .blueprint-hero-scene .blueprint-labels {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #shiftcore-product-focused .vessel-outline,
+  #shiftcore-product-focused .vessel-detail {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  #shiftcore-product-focused .ship-lights circle,
+  #shiftcore-product-focused .engine-glow,
+  #shiftcore-product-focused .beacon,
+  #shiftcore-product-focused .hull-halo,
+  #shiftcore-product-focused .blueprint-water path,
+  #shiftcore-product-focused .blueprint-hero-scene .blueprint-labels {
+    animation: none;
+    opacity: 1;
+  }
+}
