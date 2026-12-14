@@ -2043,3 +2043,240 @@
 #shiftcore-product-focused .wave-mid { stroke: rgba(140, 195, 255, 0.65); }
 #shiftcore-product-focused .wave-front { stroke: rgba(190, 225, 255, 0.85); stroke-width: 1.8; }
 #shiftcore-product-focused .wave-low { stroke: rgba(130, 185, 255, 0.5); }
+
+/* ---------- Céu: sol, lua, estrelas e nuvens (conforme o horário local) ---------- */
+#shiftcore-product-focused .blueprint-hero-scene[data-time="day"] {
+  --sky-top: rgba(70, 140, 240, 0.34);
+  --sky-bottom: rgba(150, 200, 255, 0.07);
+}
+
+#shiftcore-product-focused .blueprint-hero-scene[data-time="dusk"] {
+  --sky-top: rgba(110, 70, 170, 0.34);
+  --sky-bottom: rgba(255, 130, 60, 0.2);
+}
+
+#shiftcore-product-focused .blueprint-hero-scene[data-time="night"] {
+  --sky-top: rgba(8, 20, 60, 0.45);
+  --sky-bottom: rgba(20, 50, 110, 0.05);
+}
+
+#shiftcore-product-focused .sky-stop-top {
+  stop-color: var(--sky-top);
+}
+
+#shiftcore-product-focused .sky-stop-bottom {
+  stop-color: var(--sky-bottom);
+}
+
+#shiftcore-product-focused .sky-tint {
+  opacity: 0;
+  animation: ship-fade 1.6s 0.2s ease forwards;
+}
+
+#shiftcore-product-focused .celestial {
+  transition: transform 4s ease-in-out;
+  opacity: 0;
+  animation: ship-fade 1.8s 0.8s ease forwards;
+}
+
+#shiftcore-product-focused .sun-rays path {
+  stroke: #ffc866;
+  stroke-width: 3;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px #ff9a3d);
+}
+
+#shiftcore-product-focused .sun-rays {
+  animation: sun-spin 90s linear infinite;
+}
+
+#shiftcore-product-focused .sun circle:nth-child(3) {
+  filter: drop-shadow(0 0 22px rgba(255, 170, 60, 0.85));
+}
+
+#shiftcore-product-focused .moon circle:nth-child(2) {
+  filter: drop-shadow(0 0 20px rgba(150, 190, 255, 0.8));
+}
+
+#shiftcore-product-focused .celestial-ring {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.4);
+  stroke-width: 1;
+}
+
+#shiftcore-product-focused .crater {
+  fill: rgba(120, 150, 200, 0.35);
+}
+
+@keyframes sun-spin {
+  to { transform: rotate(360deg); }
+}
+
+#shiftcore-product-focused .blueprint-hero-scene[data-time="dusk"] .sun circle:nth-child(3) {
+  fill: #ff7a3a;
+}
+
+#shiftcore-product-focused .sky-stars circle {
+  fill: #cfe0ff;
+  opacity: 0;
+  animation: star-twinkle 3.6s ease-in-out infinite;
+}
+
+#shiftcore-product-focused .blueprint-hero-scene[data-time="day"] .sky-stars {
+  display: none;
+}
+
+#shiftcore-product-focused .blueprint-hero-scene[data-time="dusk"] .sky-stars {
+  opacity: 0.5;
+}
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
+#shiftcore-product-focused .sky-clouds {
+  display: none;
+}
+
+#shiftcore-product-focused .blueprint-hero-scene[data-time="day"] .sky-clouds,
+#shiftcore-product-focused .blueprint-hero-scene[data-time="dusk"] .sky-clouds {
+  display: block;
+}
+
+#shiftcore-product-focused .cloud {
+  fill: rgba(255, 255, 255, 0.05);
+  stroke: rgba(220, 235, 255, 0.5);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+#shiftcore-product-focused .cloud-a {
+  transform: translate(980px, 210px);
+  animation: cloud-a 70s ease-in-out infinite alternate;
+}
+
+#shiftcore-product-focused .cloud-b {
+  transform: translate(1320px, 140px);
+  animation: cloud-b 90s ease-in-out infinite alternate;
+}
+
+@keyframes cloud-a {
+  from { transform: translate(940px, 210px); }
+  to { transform: translate(1180px, 210px); }
+}
+
+@keyframes cloud-b {
+  from { transform: translate(1260px, 130px); }
+  to { transform: translate(1100px, 130px); }
+}
+
+/* Mar e luzes do barco mudam com o horário */
+#shiftcore-product-focused .blueprint-hero-scene[data-time="day"] .sea-body {
+  filter: brightness(2.1) saturate(1.2);
+}
+
+#shiftcore-product-focused .blueprint-hero-scene[data-time="dusk"] .sea-body {
+  filter: brightness(1.7) hue-rotate(-18deg);
+}
+
+#shiftcore-product-focused .blueprint-hero-scene[data-time="day"] .ship-lights circle:not(.beacon):not(.nav-light) {
+  animation: none;
+  opacity: 0.2;
+}
+
+#shiftcore-product-focused .blueprint-hero-scene[data-time="day"] .sea-glints,
+#shiftcore-product-focused .blueprint-hero-scene[data-time="day"] .engine-glow {
+  opacity: 0.35;
+}
+
+/* Detalhes novos do barco */
+#shiftcore-product-focused .ship-cargo .box {
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+#shiftcore-product-focused .ship-cargo .box-a { fill: rgba(255, 138, 31, 0.22); stroke: rgba(255, 170, 90, 0.8); }
+#shiftcore-product-focused .ship-cargo .box-b { fill: rgba(88, 144, 255, 0.22); stroke: rgba(140, 180, 255, 0.85); }
+#shiftcore-product-focused .ship-cargo .box-c { fill: rgba(34, 211, 238, 0.18); stroke: rgba(120, 225, 245, 0.8); }
+
+#shiftcore-product-focused .ship-cargo {
+  opacity: 0;
+  animation: ship-fade 1s 2s forwards;
+  transform: translate(calc(var(--px) * 14px), calc(var(--py) * 8px));
+}
+
+#shiftcore-product-focused .radar-bar {
+  transform-box: fill-box;
+  transform-origin: center;
+  stroke: #9fd0ff;
+  stroke-width: 3;
+  animation: ship-draw 2.2s 0.5s forwards, radar-turn 3.4s 3s ease-in-out infinite;
+}
+
+@keyframes radar-turn {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.12); }
+}
+
+#shiftcore-product-focused .nav-light {
+  opacity: 0;
+  animation: ship-fade 0.6s 2.2s forwards, beacon-blink 2.4s 3s ease-in-out infinite;
+}
+
+#shiftcore-product-focused .nav-green { fill: #4ade80; filter: drop-shadow(0 0 7px #4ade80); }
+#shiftcore-product-focused .nav-red { fill: #ff4d5e; filter: drop-shadow(0 0 7px #ff4d5e); animation-delay: 2.2s, 3.4s; }
+
+#shiftcore-product-focused .smoke circle {
+  fill: rgba(190, 205, 230, 0.35);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: smoke-rise 4.5s ease-out infinite;
+}
+
+#shiftcore-product-focused .smoke circle:nth-child(2) { animation-delay: 1.5s; }
+#shiftcore-product-focused .smoke circle:nth-child(3) { animation-delay: 3s; }
+
+@keyframes smoke-rise {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.6); }
+  15% { opacity: 0.6; }
+  100% { opacity: 0; transform: translate(-46px, -120px) scale(3); }
+}
+
+#shiftcore-product-focused .sea-wake path {
+  stroke: rgba(200, 225, 255, 0.55);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-dasharray: 10 14;
+  vector-effect: non-scaling-stroke;
+  animation: wake-flow 2.4s linear infinite;
+}
+
+#shiftcore-product-focused .sea-wake path:nth-child(3) {
+  animation-direction: reverse;
+}
+
+@keyframes wake-flow {
+  to { stroke-dashoffset: -48; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #shiftcore-product-focused .sun-rays,
+  #shiftcore-product-focused .cloud,
+  #shiftcore-product-focused .sky-stars circle,
+  #shiftcore-product-focused .radar-bar,
+  #shiftcore-product-focused .nav-light,
+  #shiftcore-product-focused .smoke circle,
+  #shiftcore-product-focused .sea-wake path,
+  #shiftcore-product-focused .ship-cargo,
+  #shiftcore-product-focused .celestial,
+  #shiftcore-product-focused .sky-tint {
+    animation: none;
+    opacity: 1;
+  }
+
+  #shiftcore-product-focused .smoke {
+    display: none;
+  }
+}

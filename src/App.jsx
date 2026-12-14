@@ -956,6 +956,56 @@ function BlueprintMetadata() {
   )
 }
 
+// Céu de acordo com o horário local de quem acessa: sol de dia, lua e estrelas à noite.
+function getSkyPhase(date) {
+  // ?hora=14 (ou 14.5) permite visualizar o céu em outro horário, útil para testes.
+  const forced = Number(new URLSearchParams(window.location.search).get('hora'))
+  const hasForced = new URLSearchParams(window.location.search).has('hora') && forced >= 0 && forced < 24
+  const hour = hasForced ? forced : date.getHours() + date.getMinutes() / 60
+  const isSun = hour >= 5.5 && hour < 18.5
+  const progress = isSun
+    ? (hour - 5.5) / 13
+    : ((hour >= 18.5 ? hour - 18.5 : hour + 5.5)) / 11
+
+  let mode = 'night'
+  if (hour >= 6.5 && hour < 17.5) {
+    mode = 'day'
+  } else if ((hour >= 5 && hour < 6.5) || (hour >= 17.5 && hour < 19)) {
+    mode = 'dusk'
+  }
+
+  const x = 790 + 430 * progress
+  const y = 470 - 250 * Math.sin(Math.PI * progress)
+  return { mode, isSun, x: Math.round(x), y: Math.round(y) }
+}
+
+function useSkyPhase() {
+  const [phase, setPhase] = useState(() => getSkyPhase(new Date()))
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setPhase(getSkyPhase(new Date())), 60000)
+    return () => window.clearInterval(timer)
+  }, [])
+
+  return phase
+}
+
+// Estrelas em posições fixas (pseudoaleatórias determinísticas) para não mudar a cada render.
+const skyStars = Array.from({ length: 46 }, (_, index) => {
+  const seed = (index + 1) * 9301 + 49297
+  const a = (seed * 233280) % 1000
+  const b = (seed * 7919) % 1000
+  return { x: 40 + (a / 1000) * 1520, y: 30 + (b / 1000) * 470, r: 0.8 + ((a + b) % 3) * 0.5, delay: ((a % 40) / 10).toFixed(1) }
+})
+
+function railPath(from, to, y, step) {
+  let d = `M${from} ${y}H${to}`
+  for (let x = from; x <= to; x += step) {
+    d += ` M${x} ${y}V${y + 14}`
+  }
+  return d
+}
+
 // Onda senoidal repetitiva: o conjunto desliza na horizontal para parecer mar em movimento.
 function seaWave(y, amplitude, length, width) {
   let d = `M0 ${y}`
@@ -967,6 +1017,7 @@ function seaWave(y, amplitude, length, width) {
 
 function BlueprintHeroScene() {
   const sceneRef = useRef(null)
+  const sky = useSkyPhase()
 
   // Parallax suave: o casco acompanha levemente o mouse.
   useEffect(() => {
@@ -987,12 +1038,33 @@ function BlueprintHeroScene() {
   }, [])
 
   return (
-    <div className="blueprint-hero-scene" aria-hidden="true" ref={sceneRef}>
+    <div className="blueprint-hero-scene" aria-hidden="true" ref={sceneRef} data-time={sky.mode}>
       <svg className="blueprint-drawing" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <pattern id="technical-grid" width="64" height="64" patternUnits="userSpaceOnUse">
             <path d="M64 0H0V64" stroke="currentColor" strokeWidth="1" />
           </pattern>
+          <linearGradient id="sky-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop className="sky-stop-top" offset="0" />
+            <stop className="sky-stop-bottom" offset="1" />
+          </linearGradient>
+          <radialGradient id="sun-core" cx="42%" cy="40%" r="65%">
+            <stop offset="0" stopColor="#fff6c9" />
+            <stop offset="0.6" stopColor="#ffc247" />
+            <stop offset="1" stopColor="#ff8a1f" />
+          </radialGradient>
+          <radialGradient id="sun-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stopColor="#ffd37a" stopOpacity="0.55" />
+            <stop offset="1" stopColor="#ff9a3d" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id="moon-core" cx="40%" cy="38%" r="70%">
+            <stop offset="0" stopColor="#ffffff" />
+            <stop offset="1" stopColor="#b9cdf0" />
+          </radialGradient>
+          <radialGradient id="moon-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stopColor="#9fc2ff" stopOpacity="0.4" />
+            <stop offset="1" stopColor="#5890ff" stopOpacity="0" />
+          </radialGradient>
           <linearGradient id="sea-fill" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#1d5fd6" stopOpacity="0.38" />
             <stop offset="0.5" stopColor="#0d2b66" stopOpacity="0.22" />
@@ -1024,7 +1096,41 @@ function BlueprintHeroScene() {
           </filter>
         </defs>
 
+        <rect className="sky-tint" width="1600" height="748" fill="url(#sky-grad)" />
         <rect className="blueprint-grid" width="1600" height="1000" fill="url(#technical-grid)" />
+        <g className="sky-stars">
+          {skyStars.map((star, index) => (
+            <circle key={index} cx={star.x} cy={star.y} r={star.r} style={{ animationDelay: `${star.delay}s` }} />
+          ))}
+        </g>
+        <g className="sky-clouds">
+          <path className="cloud cloud-a" d="M0 46q0-34 38-34 14-26 52-18 40-12 56 22 34-4 34 30z" />
+          <path className="cloud cloud-b" d="M0 36q0-26 30-26 11-20 41-14 31-9 44 17 27-3 27 23z" />
+        </g>
+        <g className="celestial" style={{ transform: `translate(${sky.x}px, ${sky.y}px)` }}>
+          {sky.isSun ? (
+            <g className="sun">
+              <circle r="150" fill="url(#sun-glow)" />
+              <g className="sun-rays">
+                {Array.from({ length: 16 }, (_, index) => (
+                  <path key={index} d="M0 -66V-88" transform={`rotate(${index * 22.5})`} />
+                ))}
+              </g>
+              <circle r="46" fill="url(#sun-core)" />
+              <circle r="46" className="celestial-ring" />
+            </g>
+          ) : (
+            <g className="moon">
+              <circle r="130" fill="url(#moon-glow)" />
+              <circle r="40" fill="url(#moon-core)" />
+              <circle cx="-12" cy="-8" r="7" className="crater" />
+              <circle cx="14" cy="10" r="9" className="crater" />
+              <circle cx="4" cy="-20" r="4.5" className="crater" />
+              <circle cx="-18" cy="16" r="4" className="crater" />
+              <circle r="40" className="celestial-ring" />
+            </g>
+          )}
+        </g>
         <ellipse className="hull-halo" cx="780" cy="690" rx="600" ry="130" fill="url(#hull-glow)" />
         <g className="sea">
           <rect className="sea-body" x="0" y="748" width="1600" height="260" fill="url(#sea-fill)" />
@@ -1034,6 +1140,11 @@ function BlueprintHeroScene() {
           </g>
           <g className="sea-glints">
             <path d="M560 770H600 M612 780H652 M668 770H708 M590 792H636 M650 804H690" />
+          </g>
+          <g className="sea-wake">
+            <path d="M300 756H60" />
+            <path d="M330 770H140" />
+            <path d="M1255 752q26-10 50 0 M1262 764q22-8 44 0" />
           </g>
           <g className="sea-waves">
             <path className="wave wave-back" d={seaWave(776, 6, 160, 3200)} />
@@ -1054,9 +1165,10 @@ function BlueprintHeroScene() {
           <path className="vessel-detail" pathLength="1" d="M470 640H850 M486 620H836 M520 580H790 M540 560H772" />
           <path className="vessel-detail" pathLength="1" d="M540 600V676 M600 600V676 M660 600V676 M720 600V676 M780 600V676" />
           <path className="vessel-detail" pathLength="1" d="M560 530V600 M610 530V600 M660 530V600 M710 530V600 M760 530V600" />
-          <path className="vessel-detail" pathLength="1" d="M930 676V610 M990 676V610 M1050 676V610 M960 676V640 M1020 676V640" />
-          <path className="vessel-detail" pathLength="1" d="M1000 540V610 M1000 560H1120 M1060 560V610" />
+          <path className="vessel-detail" pathLength="1" d="M1000 540V596 M1060 560V596" />
           <path className="vessel-detail" pathLength="1" d="M330 676V610 M330 610H420 M420 610V676 M345 610V560 M345 560H405" />
+          <path className="vessel-detail" pathLength="1" d={railPath(430, 1110, 662, 20)} />
+          <path className="vessel-detail" pathLength="1" d="M1130 690H1215 M1150 706H1230" />
         </g>
         <g className="blueprint-geometry blueprint-geometry-primary">
           <path className="vessel-outline" pathLength="1" d="M300 676H1120Q1195 676 1255 748H362Q318 748 300 676Z" />
@@ -1064,11 +1176,19 @@ function BlueprintHeroScene() {
           <path className="vessel-outline" pathLength="1" d="M500 600L532 530H772L806 600" />
           <path className="vessel-outline" pathLength="1" d="M560 530L586 465H736L762 530" />
           <path className="vessel-outline" pathLength="1" d="M632 465A28 28 0 0 1 688 465" />
-          <path className="vessel-outline light" pathLength="1" d="M660 437V330 M628 392H692 M640 356H680 M652 330H668" />
-          <path className="vessel-outline" pathLength="1" d="M920 676V620H1070V676 M930 620V596H1060V620" />
+          <path className="vessel-outline" pathLength="1" d="M796 600V548H852V600 M792 548L806 516H842L856 548" />
+          <path className="vessel-outline light" pathLength="1" d="M660 437V330 M628 392H692 M652 330H668" />
+          <path className="vessel-outline light radar-bar" pathLength="1" d="M638 358H682" />
           <path className="vessel-outline light" pathLength="1" d="M1000 596V540 M1000 540L1118 590 M1118 590V676" />
           <path className="vessel-outline light" pathLength="1" d="M330 676V560H345 M420 676V610H330" />
           <path className="vessel-outline light" pathLength="1" d="M586 500H736 M586 514H736" />
+        </g>
+        <g className="ship-cargo">
+          <rect className="box box-a" x="922" y="648" width="48" height="28" />
+          <rect className="box box-b" x="972" y="648" width="48" height="28" />
+          <rect className="box box-c" x="1022" y="648" width="48" height="28" />
+          <rect className="box box-b" x="930" y="620" width="48" height="28" />
+          <rect className="box box-a" x="980" y="620" width="48" height="28" />
         </g>
         <g className="ship-lights">
           <circle cx="604" cy="507" r="15" fill="url(#window-glow)" />
@@ -1077,7 +1197,14 @@ function BlueprintHeroScene() {
           <circle cx="694" cy="507" r="15" fill="url(#window-glow)" />
           <circle cx="724" cy="507" r="15" fill="url(#window-glow)" />
           <circle className="beacon" cx="660" cy="330" r="9" />
+          <circle className="nav-light nav-green" cx="1200" cy="682" r="4.5" />
+          <circle className="nav-light nav-red" cx="306" cy="668" r="4.5" />
           <path className="engine-glow" d="M310 748H560" />
+          <g className="smoke">
+            <circle cx="824" cy="506" r="9" />
+            <circle cx="824" cy="506" r="9" />
+            <circle cx="824" cy="506" r="9" />
+          </g>
         </g>
         <g className="blueprint-dimensions">
           <path d="M300 760H1255 M300 760V790 M520 760V790 M860 760V790 M1060 760V790 M1255 760V790" />
@@ -1090,13 +1217,6 @@ function BlueprintHeroScene() {
           <text x="150" y="716">1900</text><text x="1340" y="550">11200</text>
           <text x="300" y="540">AFT_01</text><text x="470" y="440">BRIDGE</text><text x="772" y="440">RADAR</text><text x="1008" y="520">CRANE</text>
           <text x="850" y="660">FRAME_04</text>
-        </g>
-        <g className="blueprint-active-path">
-          <path d="M660 330H900V250H1180V400H1450" />
-        </g>
-        <g className="blueprint-nodes" filter="url(#active-node)">
-          <circle cx="900" cy="330" r="12" /><circle cx="900" cy="250" r="12" /><circle cx="1180" cy="250" r="12" />
-          <circle cx="1180" cy="400" r="12" /><circle cx="1450" cy="400" r="12" />
         </g>
       </svg>
       <span className="blueprint-scan-line" />
