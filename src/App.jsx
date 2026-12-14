@@ -1025,12 +1025,12 @@ function BlueprintHeroScene() {
         </defs>
 
         <rect className="blueprint-grid" width="1600" height="1000" fill="url(#technical-grid)" />
-        <ellipse className="hull-halo" cx="715" cy="690" rx="520" ry="120" fill="url(#hull-glow)" />
+        <ellipse className="hull-halo" cx="780" cy="690" rx="600" ry="130" fill="url(#hull-glow)" />
         <g className="sea">
           <rect className="sea-body" x="0" y="748" width="1600" height="260" fill="url(#sea-fill)" />
           <g className="sea-reflection" mask="url(#sea-fade)">
-            <path d="M318 820H1121L1060 748H422L318 820Z" fill="url(#hull-fill)" stroke="rgba(190,210,238,0.5)" strokeWidth="1" />
-            <path d="M446 820L531 896H897L1004 820 M522 896V985H784V896" stroke="rgba(190,210,238,0.35)" strokeWidth="1" />
+            <path d="M300 820H1120Q1195 820 1255 748H362Q318 748 300 820Z" fill="url(#hull-fill)" stroke="rgba(190,210,238,0.5)" strokeWidth="1" />
+            <path d="M430 820L476 896H830L890 820 M500 896L532 966H772L806 896" stroke="rgba(190,210,238,0.35)" strokeWidth="1" />
           </g>
           <g className="sea-glints">
             <path d="M560 770H600 M612 780H652 M668 770H708 M590 792H636 M650 804H690" />
@@ -1043,63 +1043,60 @@ function BlueprintHeroScene() {
           </g>
         </g>
         <g className="blueprint-geometry blueprint-geometry-construction">
-          <path className="construction-line arc" d="M215 677A520 520 0 0 1 1100 240" />
-          <path className="construction-line axis" d="M705 138V816 M155 562H1315" />
-          <path className="construction-line" d="M270 676H1115 M316 598H1160 M473 440H930 M522 511H784 M622 324H686" />
-          <path className="construction-line" d="M317 676L705 138L1122 676 M446 602L705 324L1004 676" />
-          <path className="construction-line centerline" d="M130 750H1450 M655 158V815" />
+          <path className="construction-line arc" d="M300 676A560 560 0 0 1 1220 560" />
+          <path className="construction-line axis" d="M660 300V790 M240 676H1300" />
+          <path className="construction-line" d="M300 748H1300 M430 600H900 M500 530H800 M560 465H760" />
+          <path className="construction-line centerline" d="M200 790H1400 M660 330V800" />
         </g>
         <g className="blueprint-geometry blueprint-geometry-secondary">
-          <path className="vessel-detail" pathLength="1" d="M318 693H1121 M353 710H1085 M389 727H1049 M468 676V748 M530 676V748 M592 676V748 M718 676V748 M780 676V748 M842 676V748 M904 676V748" />
-          <path className="vessel-detail" pathLength="1" d="M489 676L531 600 M531 600L557 511 M557 511L622 429 M622 429L655 324" />
-          <path className="vessel-detail" pathLength="1" d="M920 676L897 600 M897 600L741 511 M741 511L686 429 M686 429L655 324" />
-          <path className="vessel-detail" pathLength="1" d="M494 641H1000 M514 657H981 M530 471H769 M568 452H740 M605 392H705" />
-          <path className="vessel-detail" pathLength="1" d="M585 601V676 M625 601V676 M665 601V676 M705 601V676 M745 601V676" />
-          <path className="vessel-detail hatch" pathLength="1" d="M434 687L471 748 M462 680L499 748 M1001 680L964 748 M1030 687L993 748" />
+          <path className="vessel-detail" pathLength="1" d="M330 735H1236 M318 706H1150 M345 722H1210" />
+          <path className="vessel-detail" pathLength="1" d="M380 676V748 M450 676V748 M520 676V748 M590 676V748 M660 676V748 M730 676V748 M800 676V748 M870 676V748 M940 676V748 M1010 676V748 M1080 676V748 M1150 676V744" />
+          <path className="vessel-detail" pathLength="1" d="M470 640H850 M486 620H836 M520 580H790 M540 560H772" />
+          <path className="vessel-detail" pathLength="1" d="M540 600V676 M600 600V676 M660 600V676 M720 600V676 M780 600V676" />
+          <path className="vessel-detail" pathLength="1" d="M560 530V600 M610 530V600 M660 530V600 M710 530V600 M760 530V600" />
+          <path className="vessel-detail" pathLength="1" d="M930 676V610 M990 676V610 M1050 676V610 M960 676V640 M1020 676V640" />
+          <path className="vessel-detail" pathLength="1" d="M1000 540V610 M1000 560H1120 M1060 560V610" />
+          <path className="vessel-detail" pathLength="1" d="M330 676V610 M330 610H420 M420 610V676 M345 610V560 M345 560H405" />
         </g>
         <g className="blueprint-geometry blueprint-geometry-primary">
-          <path className="vessel-outline" pathLength="1" d="M318 676H1121L1060 748H422L318 676Z" />
-          <path className="vessel-outline" pathLength="1" d="M446 676L531 600H897L1004 676" />
-          <path className="vessel-outline" pathLength="1" d="M522 600V511H784V600 M557 511V429H741V511 M622 429V324H686V429" />
-          <path className="vessel-outline light" pathLength="1" d="M475 625H976 M523 580H786 M557 470H742 M599 408H706 M630 324L655 272L680 324 M655 272V201" />
-          <path className="vessel-outline light" pathLength="1" d="M429 706L501 742 M1091 706L1036 742 M519 642H789 M846 642H1018" />
-          <path className="vessel-detail" pathLength="1" d="M551 548H753 M551 566H753 M596 511V599 M649 511V599 M700 511V599" />
-          <path className="vessel-detail" pathLength="1" d="M579 538a12 12 0 1 0 0.1 0 M633 538a12 12 0 1 0 0.1 0 M688 538a12 12 0 1 0 0.1 0" />
-          <path className="vessel-detail" pathLength="1" d="M551 617H753 M597 617V676 M649 617V676 M700 617V676" />
-          <path className="vessel-detail" pathLength="1" d="M528 478H772 M543 490H757 M620 373H690" />
-          <path className="vessel-detail" pathLength="1" d="M655 201V158 M641 184H669 M641 201H669" />
-          <path className="vessel-detail" pathLength="1" d="M250 676H320 M1120 676H1210 M216 754H423" />
+          <path className="vessel-outline" pathLength="1" d="M300 676H1120Q1195 676 1255 748H362Q318 748 300 676Z" />
+          <path className="vessel-outline" pathLength="1" d="M430 676L476 600H830L890 676" />
+          <path className="vessel-outline" pathLength="1" d="M500 600L532 530H772L806 600" />
+          <path className="vessel-outline" pathLength="1" d="M560 530L586 465H736L762 530" />
+          <path className="vessel-outline" pathLength="1" d="M632 465A28 28 0 0 1 688 465" />
+          <path className="vessel-outline light" pathLength="1" d="M660 437V330 M628 392H692 M640 356H680 M652 330H668" />
+          <path className="vessel-outline" pathLength="1" d="M920 676V620H1070V676 M930 620V596H1060V620" />
+          <path className="vessel-outline light" pathLength="1" d="M1000 596V540 M1000 540L1118 590 M1118 590V676" />
+          <path className="vessel-outline light" pathLength="1" d="M330 676V560H345 M420 676V610H330" />
+          <path className="vessel-outline light" pathLength="1" d="M586 500H736 M586 514H736" />
         </g>
         <g className="ship-lights">
-          <circle cx="579" cy="538" r="22" fill="url(#window-glow)" />
-          <circle cx="633" cy="538" r="22" fill="url(#window-glow)" />
-          <circle cx="688" cy="538" r="22" fill="url(#window-glow)" />
-          <circle className="beacon" cx="655" cy="158" r="9" />
-          <path className="engine-glow" d="M430 748H1050" />
+          <circle cx="604" cy="507" r="15" fill="url(#window-glow)" />
+          <circle cx="634" cy="507" r="15" fill="url(#window-glow)" />
+          <circle cx="664" cy="507" r="15" fill="url(#window-glow)" />
+          <circle cx="694" cy="507" r="15" fill="url(#window-glow)" />
+          <circle cx="724" cy="507" r="15" fill="url(#window-glow)" />
+          <circle className="beacon" cx="660" cy="330" r="9" />
+          <path className="engine-glow" d="M310 748H560" />
         </g>
         <g className="blueprint-dimensions">
-          <path d="M82 754H1320 M82 784H1320 M130 752V887 M345 752V887 M855 752V887 M1075 752V887 M1320 752V887" />
-          <path d="M130 862H1320 M130 852V872 M345 852V872 M855 852V872 M1075 852V872 M1320 852V872" />
-          <path d="M88 497V750 M78 497H98 M78 750H98 M75 497L88 512 M101 497L88 512 M75 750L88 735 M101 750L88 735" />
-          <path d="M1353 435V622 M1343 435H1363 M1343 622H1363 M1340 435L1353 450 M1366 435L1353 450 M1340 622L1353 607 M1366 622L1353 607" />
-          <path d="M355 754V693 M490 754V693 M675 754V693 M855 754V693 M1075 754V693" strokeDasharray="7 9" />
-          <path d="M446 602H398V676 M1004 676H1052V602 M522 511H486V600 M784 511H820V600" />
-          <path d="M557 429H522V511 M741 429H776V511 M622 324H588V429 M686 324H720V429" />
+          <path d="M300 760H1255 M300 760V790 M520 760V790 M860 760V790 M1060 760V790 M1255 760V790" />
+          <path d="M300 776H1255 M290 784L300 768 M1245 784L1255 768" />
+          <path d="M240 676V748 M230 676H250 M230 748H250" />
+          <path d="M1325 330V748 M1315 330H1335 M1315 748H1335" />
         </g>
         <g className="blueprint-labels">
-          <text x="170" y="486">X: 1280.00</text><text x="170" y="509">Y: 720.00</text><text x="170" y="532">Z: 0.00</text>
-          <text x="210" y="826">3200</text><text x="535" y="826">6800</text><text x="942" y="826">2400</text><text x="1186" y="826">3100</text>
-          <text x="41" y="632">4200</text><text x="1370" y="536">2800</text><text x="1088" y="395">R 1800</text>
-          <text x="238" y="635">+ DECK_01</text><text x="484" y="586">A-01</text><text x="810" y="586">A-02</text>
-          <text x="560" y="292">CL-01</text><text x="1004" y="657">FRAME_04</text>
+          <text x="408" y="800">3200</text><text x="660" y="800">6800</text><text x="930" y="800">2400</text><text x="1110" y="800">3100</text>
+          <text x="150" y="716">1900</text><text x="1340" y="550">11200</text>
+          <text x="300" y="540">AFT_01</text><text x="470" y="440">BRIDGE</text><text x="772" y="440">RADAR</text><text x="1008" y="520">CRANE</text>
+          <text x="850" y="660">FRAME_04</text>
         </g>
         <g className="blueprint-active-path">
-          <path d="M130 750H260V676H446V602H784V510H930V598H1130V435H1288V620H1450" />
+          <path d="M660 330H900V250H1180V400H1450" />
         </g>
         <g className="blueprint-nodes" filter="url(#active-node)">
-          <circle cx="130" cy="750" r="12" /><circle cx="260" cy="676" r="12" />
-          <circle cx="446" cy="602" r="12" /><circle cx="784" cy="510" r="12" />
-          <circle cx="1130" cy="620" r="12" /><circle cx="1288" cy="435" r="12" /><circle cx="1450" cy="620" r="12" />
+          <circle cx="900" cy="330" r="12" /><circle cx="900" cy="250" r="12" /><circle cx="1180" cy="250" r="12" />
+          <circle cx="1180" cy="400" r="12" /><circle cx="1450" cy="400" r="12" />
         </g>
       </svg>
       <span className="blueprint-scan-line" />
