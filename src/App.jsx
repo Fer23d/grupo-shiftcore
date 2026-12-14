@@ -16,6 +16,7 @@ import Flag from './Flag.jsx'
 import { LanguageProvider, splitPath, useLang } from './i18n.jsx'
 import { posts } from './blog.js'
 import { nerdFacts } from './nerd.js'
+import { CountUp, NetworkCanvas, ScrollProgressBar, useCardSpotlight } from './effects.jsx'
 import { applySeo, findPost } from './seo.js'
 import { languages } from './translations.js'
 
@@ -1035,6 +1036,7 @@ function BuildHero() {
   return (
     <section className="build-hero blueprint-hero build-scene" id="inicio" data-stage="00">
       <BlueprintHeroScene />
+      <NetworkCanvas />
 
       <div className="container blueprint-hero-interface">
         <div className="blueprint-hero-copy" data-reveal>
@@ -1418,6 +1420,40 @@ function CatalogPage({ page: rawPage }) {
           <a className="build-link" href="/contato">{t('Falar com a Shiftcore')} <span aria-hidden="true">→</span></a>
           <a className="product-more" href={page.other.href}>{page.other.label}</a>
         </div>
+      </div>
+    </section>
+  )
+}
+
+function TechPulse() {
+  const { t } = useLang()
+  const stack = [...new Set(Object.values(nerdFacts).flatMap((item) => item.languages))]
+  const stats = [
+    { value: solutions.length + games.length, label: t('Produtos') },
+    { value: solutions.length, label: t('Soluções') },
+    { value: games.length, label: t('Jogos') },
+    { value: languages.length, label: t('Idiomas') },
+  ]
+
+  return (
+    <section className="tech-pulse" aria-label={t('Shiftcore em números')}>
+      <div className="container">
+        <ul className="tech-stats">
+          {stats.map((stat) => (
+            <li className="tech-stat" key={stat.label}>
+              <strong><CountUp to={stat.value} /></strong>
+              <span>{stat.label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="tech-marquee" aria-label={t('Tecnologias que usamos')}>
+        <ul className="tech-marquee-track">
+          {[...stack, ...stack].map((name, index) => (
+            <li key={`${name}-${index}`} aria-hidden={index >= stack.length ? 'true' : undefined}>{name}</li>
+          ))}
+        </ul>
       </div>
     </section>
   )
@@ -1986,6 +2022,7 @@ function Footer() {
 function AppContent() {
   useScrollReveal()
   usePageMotion()
+  useCardSpotlight()
 
   const { lang, tr } = useLang()
   const currentPath = splitPath().path
@@ -2002,6 +2039,7 @@ function AppContent() {
 
   return (
     <div id="shiftcore-product-focused">
+      <ScrollProgressBar />
       <Header isHome={isHomePage} />
       <main>
         {isContactPage ? (
@@ -2015,6 +2053,7 @@ function AppContent() {
         ) : (
           <div className="build-home">
             <BuildHero />
+            <TechPulse />
             <ShiftcoreManifesto />
             <EngineeringTimeline />
             <ProductsOverview />

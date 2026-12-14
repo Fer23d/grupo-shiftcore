@@ -30,6 +30,10 @@ export const nerdFacts = {
 const rows = [
   ['Curiosidade nerd', 'Nerd fact', 'Curiosidad nerd'],
   ['Feito com', 'Built with', 'Hecho con'],
+  ['Produtos', 'Products', 'Productos'],
+  ['Idiomas', 'Languages', 'Idiomas'],
+  ['Shiftcore em números', 'Shiftcore in numbers', 'Shiftcore en números'],
+  ['Tecnologias que usamos', 'Technologies we use', 'Tecnologías que usamos'],
   [nerdFacts.VetorCAD.fact,
     'The outline is not traced along the pixel edges: VetorCAD interpolates the exact point where the edge crosses each cell of the image, which is why the DXF comes out without the staircase jaggedness. The 3D viewer runs right in the browser with Three.js.',
     'El contorno no se traza por el borde de los píxeles: VetorCAD interpola el punto exacto donde el borde cruza cada celda de la imagen, por eso el DXF sale sin el dentado en escalera. El visor 3D funciona directo en el navegador con Three.js.'],
